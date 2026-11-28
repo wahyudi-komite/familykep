@@ -68,6 +68,9 @@ tmp/
 *.db-journal
 *.dump
 
+# ---------- Local uploads ----------
+uploads/
+
 # ---------- OS ----------
 .DS_Store
 Thumbs.db
