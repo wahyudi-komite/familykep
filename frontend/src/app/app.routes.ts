@@ -36,60 +36,50 @@ export const routes: Routes = [
       {
         path: '',
         loadComponent: () =>
-          import('./public/home/public-home-shell.component').then(
-            (m) => m.PublicHomeShellComponent,
+          import('./public/home/public-home.component').then(
+            (m) => m.PublicHomeComponent,
           ),
       },
       {
         path: 'batches',
-        data: {
-          title: 'All Batches',
-          description:
-            'Katalog seluruh Batch dan Sub-batch yang dipublikasikan akan tersedia pada Stage 5.',
-          icon: 'grid',
-        },
         loadComponent: () =>
-          import('./public/shared/public-section-placeholder.component').then(
-            (m) => m.PublicSectionPlaceholderComponent,
+          import('./public/batches/batches-list.component').then(
+            (m) => m.BatchesListComponent,
+          ),
+      },
+      {
+        path: 'batches/:batchId',
+        loadComponent: () =>
+          import('./public/batches/batch-detail.component').then(
+            (m) => m.BatchDetailComponent,
+          ),
+      },
+      {
+        path: 'sub-batches/:subBatchId',
+        loadComponent: () =>
+          import('./public/sub-batches/sub-batch-detail.component').then(
+            (m) => m.SubBatchDetailComponent,
           ),
       },
       {
         path: 'information',
-        data: {
-          title: 'Event Information',
-          description:
-            'Informasi umum, FAQ, tata tertib, dan kontak resmi akan tersedia pada Stage 4 & 5.',
-          icon: 'info',
-        },
         loadComponent: () =>
-          import('./public/shared/public-section-placeholder.component').then(
-            (m) => m.PublicSectionPlaceholderComponent,
+          import('./public/information/public-information.component').then(
+            (m) => m.PublicInformationComponent,
           ),
       },
       {
         path: 'activities',
-        data: {
-          title: 'Aktivitas Acara',
-          description:
-            'Daftar aktivitas per Batch dan Sub-batch akan tersedia pada Stage 4 & 5.',
-          icon: 'sparkles',
-        },
         loadComponent: () =>
-          import('./public/shared/public-section-placeholder.component').then(
-            (m) => m.PublicSectionPlaceholderComponent,
+          import('./public/activities/public-activities.component').then(
+            (m) => m.PublicActivitiesComponent,
           ),
       },
       {
         path: 'my-schedule',
-        data: {
-          title: 'My Sub-batch / Jadwal Saya',
-          description:
-            'Login peserta menggunakan Participant Code + PIN dan tampilan jadwal pribadi akan tersedia pada Stage 3 & 5.',
-          icon: 'user',
-        },
         loadComponent: () =>
-          import('./public/shared/public-section-placeholder.component').then(
-            (m) => m.PublicSectionPlaceholderComponent,
+          import('./participant/my-schedule/my-schedule.component').then(
+            (m) => m.MyScheduleComponent,
           ),
       },
     ],

@@ -4,6 +4,7 @@ import { AppIconComponent, AppIconName } from '../icon/app-icon.component';
 export type BadgeStatusKind =
   | 'Active'
   | 'Upcoming'
+  | 'Ongoing'
   | 'Previous'
   | 'Archived'
   | 'Draft'
@@ -25,6 +26,11 @@ const BADGE_MAP: Record<BadgeStatusKind, BadgeStyleConfig> = {
     label: 'Upcoming',
     icon: 'calendar',
     classes: 'bg-sky-50 text-sky-800 border-sky-200',
+  },
+  Ongoing: {
+    label: 'Ongoing',
+    icon: 'clock',
+    classes: 'bg-teal-50 text-teal-800 border-teal-200',
   },
   Previous: {
     label: 'Previous',

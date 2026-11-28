@@ -24,7 +24,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         error instanceof HttpErrorResponse &&
         error.status === 401 &&
         isApiRequest &&
-        !req.url.endsWith('/auth/admin/login')
+        !req.url.endsWith('/auth/admin/login') &&
+        !req.url.endsWith('/auth/participant/login')
       ) {
         authService.clearSession();
       }

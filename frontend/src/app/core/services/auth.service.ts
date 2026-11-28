@@ -10,6 +10,7 @@ import {
   AuthUser,
   RoleCode,
 } from '../models/domain.models';
+import { ParticipantLoginRequest } from '../models/public.models';
 
 const TOKEN_STORAGE_KEY = 'adm_fv_access_token';
 const USER_STORAGE_KEY = 'adm_fv_auth_user';
@@ -38,11 +39,25 @@ export class AuthService {
   readonly isSuperAdmin = computed(() =>
     (this.userSignal()?.roles ?? []).includes(RoleCode.SUPER_ADMIN),
   );
+  readonly isParticipant = computed(
+    () =>
+      this.userSignal()?.subjectType === 'PARTICIPANT' ||
+      (this.userSignal()?.roles ?? []).includes(RoleCode.PARTICIPANT),
+  );
 
   loginAdmin(payload: AdminLoginRequest): Observable<AdminLoginResponse> {
     return this.http
       .post<AdminLoginResponse>(
         `${environment.apiBaseUrl}/auth/admin/login`,
+        payload,
+      )
+      .pipe(tap((response) => this.persistSession(response.accessToken, response.user)));
+  }
+
+  loginParticipant(payload: ParticipantLoginRequest): Observable<AdminLoginResponse> {
+    return this.http
+      .post<AdminLoginResponse>(
+        `${environment.apiBaseUrl}/auth/participant/login`,
         payload,
       )
       .pipe(tap((response) => this.persistSession(response.accessToken, response.user)));

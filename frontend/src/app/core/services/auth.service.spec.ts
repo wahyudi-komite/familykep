@@ -53,4 +53,32 @@ describe('AuthService', () => {
     expect(service.isAuthenticated()).toBe(false);
     expect(service.accessToken()).toBeNull();
   });
+
+  it('persists session and sets isParticipant on participant Code + PIN login', () => {
+    service
+      .loginParticipant({ participantCode: 'ADM-1001', pin: '482910' })
+      .subscribe((res) => {
+        expect(res.accessToken).toBe('jwt-part');
+      });
+
+    const req = httpMock.expectOne(`${environment.apiBaseUrl}/auth/participant/login`);
+    expect(req.request.method).toBe('POST');
+    req.flush({
+      accessToken: 'jwt-part',
+      expiresIn: '12h',
+      user: {
+        id: 'p-1',
+        email: null,
+        fullName: 'Peserta Uji',
+        roles: [RoleCode.PARTICIPANT],
+        subjectType: 'PARTICIPANT',
+        participantId: 'p-1',
+        participantCode: 'ADM-1001',
+      },
+    });
+
+    expect(service.isAuthenticated()).toBe(true);
+    expect(service.isParticipant()).toBe(true);
+    expect(service.isAdmin()).toBe(false);
+  });
 });
