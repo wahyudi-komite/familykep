@@ -13,8 +13,10 @@ import { BatchesController } from '../src/batches/batches.controller.js';
 import { BatchesService } from '../src/batches/batches.service.js';
 import { PublishStatus, RoleCode } from '../src/common/enums/domain.enums.js';
 import { HttpExceptionFilter } from '../src/common/filters/http-exception.filter.js';
+import { PublicContentService } from '../src/public/public-content.service.js';
 import { PublicEventsController } from '../src/public/public-events.controller.js';
 import { PublicEventsService } from '../src/public/public-events.service.js';
+import { ParticipantsService } from '../src/participants/participants.service.js';
 import { SubBatchesController } from '../src/sub-batches/sub-batches.controller.js';
 import { SubBatchesService } from '../src/sub-batches/sub-batches.service.js';
 import { UsersService } from '../src/users/users.service.js';
@@ -104,7 +106,9 @@ describe('Stage 2 Domain Foundation (e2e)', () => {
       ],
       providers: [
         { provide: UsersService, useValue: mockUsersService },
+        { provide: ParticipantsService, useValue: { findActiveAuthParticipantById: vi.fn().mockResolvedValue(null) } },
         { provide: PublicEventsService, useValue: mockPublicService },
+        { provide: PublicContentService, useValue: {} },
         { provide: BatchesService, useValue: mockBatchesService },
         { provide: SubBatchesService, useValue: mockSubBatchesService },
         { provide: AdminScopesService, useValue: {} },

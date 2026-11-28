@@ -3,6 +3,8 @@ import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import express from 'express';
+import { resolve } from 'node:path';
 import { AppModule } from './app.module.js';
 
 async function bootstrap(): Promise<void> {
@@ -17,6 +19,16 @@ async function bootstrap(): Promise<void> {
       transform: true,
     }),
   );
+
+  const storageDriver = (
+    configService.get<string>('STORAGE_DRIVER') ?? 'local'
+  ).toLowerCase();
+  if (storageDriver === 'local') {
+    const uploadsPath = resolve(
+      configService.get<string>('STORAGE_LOCAL_PATH') ?? './uploads',
+    );
+    app.use('/uploads', express.static(uploadsPath));
+  }
 
   const corsOriginsRaw =
     configService.get<string>('CORS_ORIGINS') ?? 'http://localhost:4200';

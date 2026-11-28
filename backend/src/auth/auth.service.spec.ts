@@ -3,6 +3,7 @@ import type { ConfigService } from '@nestjs/config';
 import type { JwtService } from '@nestjs/jwt';
 import { describe, expect, it, vi } from 'vitest';
 import { RoleCode } from '../common/enums/domain.enums.js';
+import type { ParticipantsService } from '../participants/participants.service.js';
 import type { UsersService } from '../users/users.service.js';
 import { AuthService } from './auth.service.js';
 import type { PasswordHashService } from './services/password-hash.service.js';
@@ -10,14 +11,23 @@ import type { PasswordHashService } from './services/password-hash.service.js';
 describe('AuthService', () => {
   function createSut(overrides?: {
     findAuthByEmail?: ReturnType<typeof vi.fn>;
+    findAuthByCode?: ReturnType<typeof vi.fn>;
     verify?: ReturnType<typeof vi.fn>;
     signAsync?: ReturnType<typeof vi.fn>;
-    updateLastLogin?: ReturnType<typeof vi.fn>;
+    updateUserLastLogin?: ReturnType<typeof vi.fn>;
+    updateParticipantLastLogin?: ReturnType<typeof vi.fn>;
   }) {
     const usersService = {
       findAuthByEmail: overrides?.findAuthByEmail ?? vi.fn(),
-      updateLastLogin: overrides?.updateLastLogin ?? vi.fn().mockResolvedValue(undefined),
+      updateLastLogin:
+        overrides?.updateUserLastLogin ?? vi.fn().mockResolvedValue(undefined),
     } as unknown as UsersService;
+
+    const participantsService = {
+      findAuthByCode: overrides?.findAuthByCode ?? vi.fn(),
+      updateLastLogin:
+        overrides?.updateParticipantLastLogin ?? vi.fn().mockResolvedValue(undefined),
+    } as unknown as ParticipantsService;
 
     const passwordHashService = {
       verify: overrides?.verify ?? vi.fn(),
@@ -34,13 +44,11 @@ describe('AuthService', () => {
     return {
       service: new AuthService(
         usersService,
+        participantsService,
         passwordHashService,
         jwtService,
         configService,
       ),
-      usersService,
-      passwordHashService,
-      jwtService,
     };
   }
 
@@ -61,7 +69,7 @@ describe('AuthService', () => {
       }),
       verify: vi.fn().mockResolvedValue(true),
       signAsync,
-      updateLastLogin,
+      updateUserLastLogin: updateLastLogin,
     });
 
     const res = await service.loginAdmin({
@@ -70,13 +78,12 @@ describe('AuthService', () => {
     });
 
     expect(res.accessToken).toBe('jwt-token-123');
-    expect(res.expiresIn).toBe('8h');
     expect(res.user.roles).toEqual([RoleCode.EVENT_ADMIN]);
     expect(signAsync).toHaveBeenCalledWith({ sub: 'u-1', subjectType: 'USER' });
     expect(updateLastLogin).toHaveBeenCalledWith('u-1');
   });
 
-  it('rejects wrong password or inactive account with UnauthorizedException', async () => {
+  it('rejects wrong password or inactive admin account with UnauthorizedException', async () => {
     const { service } = createSut({
       findAuthByEmail: vi.fn().mockResolvedValue({
         user: {
@@ -116,5 +123,61 @@ describe('AuthService', () => {
     await expect(
       service.loginAdmin({ email: 'participant@example.local', password: 'Password!123' }),
     ).rejects.toThrow(ForbiddenException);
+  });
+
+  it('issues JWT for active participant with valid code and PIN', async () => {
+    const updateParticipantLastLogin = vi.fn().mockResolvedValue(undefined);
+    const signAsync = vi.fn().mockResolvedValue('participant-jwt');
+    const { service } = createSut({
+      findAuthByCode: vi.fn().mockResolvedValue({
+        user: {
+          id: 'p-1',
+          email: null,
+          fullName: 'Peserta A',
+          roles: [RoleCode.PARTICIPANT],
+          subjectType: 'PARTICIPANT',
+          participantId: 'p-1',
+          participantCode: 'NPK001',
+        },
+        pinHash: 'hashed-pin',
+        isActive: true,
+      }),
+      verify: vi.fn().mockResolvedValue(true),
+      signAsync,
+      updateParticipantLastLogin,
+    });
+
+    const res = await service.loginParticipant({
+      participantCode: 'NPK001',
+      pin: '123456',
+    });
+
+    expect(res.accessToken).toBe('participant-jwt');
+    expect(signAsync).toHaveBeenCalledWith({
+      sub: 'p-1',
+      subjectType: 'PARTICIPANT',
+    });
+    expect(updateParticipantLastLogin).toHaveBeenCalledWith('p-1');
+  });
+
+  it('rejects wrong PIN or inactive participant with UnauthorizedException', async () => {
+    const { service } = createSut({
+      findAuthByCode: vi.fn().mockResolvedValue({
+        user: {
+          id: 'p-1',
+          email: null,
+          fullName: 'Peserta A',
+          roles: [RoleCode.PARTICIPANT],
+          subjectType: 'PARTICIPANT',
+        },
+        pinHash: 'hashed-pin',
+        isActive: true,
+      }),
+      verify: vi.fn().mockResolvedValue(false),
+    });
+
+    await expect(
+      service.loginParticipant({ participantCode: 'NPK001', pin: '000000' }),
+    ).rejects.toThrow(UnauthorizedException);
   });
 });

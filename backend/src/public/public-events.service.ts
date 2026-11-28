@@ -1,11 +1,18 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import {
+  AssignmentsService,
+  type MyAssignmentView,
+} from '../assignments/assignments.service.js';
 import { BatchEntity } from '../batches/entities/batch.entity.js';
 import { DEFAULT_TIMEZONE } from '../common/constants/timezone.constant.js';
 import { PublishStatus } from '../common/enums/domain.enums.js';
+import type { AuthenticatedUser } from '../common/interfaces/authenticated-user.interface.js';
+import type { AnnouncementEntity } from '../event-content/entities/announcement.entity.js';
 import { PlatformSettingsService } from '../platform-settings/platform-settings.service.js';
 import { SubBatchEntity } from '../sub-batches/entities/sub-batch.entity.js';
+import { PublicContentService } from './public-content.service.js';
 
 export type InformationalDateStatus =
   | 'Upcoming'
@@ -49,8 +56,10 @@ export interface PublicBatchView {
 }
 
 export interface PublicHomeResponse {
+  mySubBatch: MyAssignmentView | null;
   activeBatches: PublicBatchView[];
   activeSubBatches: PublicSubBatchSummary[];
+  announcements: AnnouncementEntity[];
   hasActiveEvents: boolean;
   emptyState: {
     title: string;
@@ -67,34 +76,51 @@ export class PublicEventsService {
     @InjectRepository(SubBatchEntity)
     private readonly subBatchRepository: Repository<SubBatchEntity>,
     private readonly platformSettingsService: PlatformSettingsService,
+    private readonly assignmentsService: AssignmentsService,
+    private readonly publicContentService: PublicContentService,
   ) {}
 
-  async getHome(): Promise<PublicHomeResponse> {
-    const [activeBatchRows, activeSubBatchRows, emptySetting, tzSetting] =
-      await Promise.all([
-        this.batchRepository.find({
-          where: {
-            status: PublishStatus.PUBLISHED,
-            isActive: true,
-            showInActiveHome: true,
-          },
-          relations: { subBatches: true },
-          order: { dateStart: 'ASC', createdAt: 'DESC' },
-        }),
-        this.subBatchRepository
-          .createQueryBuilder('sb')
-          .innerJoinAndSelect('sb.batch', 'b')
-          .where('sb.status = :published', { published: PublishStatus.PUBLISHED })
-          .andWhere('sb.isActive = :active', { active: true })
-          .andWhere('sb.showInActiveHome = :show', { show: true })
-          .andWhere('b.status = :published', { published: PublishStatus.PUBLISHED })
-          .orderBy('b.dateStart', 'ASC')
-          .addOrderBy('sb.displayOrder', 'ASC')
-          .addOrderBy('sb.code', 'ASC')
-          .getMany(),
-        this.platformSettingsService.getSetting('home_empty_state'),
-        this.platformSettingsService.getSetting('default_timezone'),
-      ]);
+  async getHome(user?: AuthenticatedUser | null): Promise<PublicHomeResponse> {
+    const mySubBatchPromise =
+      user?.subjectType === 'PARTICIPANT' && user.participantId
+        ? this.assignmentsService.findCurrentAssignmentForParticipant(
+            user.participantId,
+          )
+        : Promise.resolve(null);
+
+    const [
+      mySubBatch,
+      activeBatchRows,
+      activeSubBatchRows,
+      announcements,
+      emptySetting,
+      tzSetting,
+    ] = await Promise.all([
+      mySubBatchPromise,
+      this.batchRepository.find({
+        where: {
+          status: PublishStatus.PUBLISHED,
+          isActive: true,
+          showInActiveHome: true,
+        },
+        relations: { subBatches: true },
+        order: { dateStart: 'ASC', createdAt: 'DESC' },
+      }),
+      this.subBatchRepository
+        .createQueryBuilder('sb')
+        .innerJoinAndSelect('sb.batch', 'b')
+        .where('sb.status = :published', { published: PublishStatus.PUBLISHED })
+        .andWhere('sb.isActive = :active', { active: true })
+        .andWhere('sb.showInActiveHome = :show', { show: true })
+        .andWhere('b.status = :published', { published: PublishStatus.PUBLISHED })
+        .orderBy('b.dateStart', 'ASC')
+        .addOrderBy('sb.displayOrder', 'ASC')
+        .addOrderBy('sb.code', 'ASC')
+        .getMany(),
+      this.publicContentService.listGlobalAnnouncements(),
+      this.platformSettingsService.getSetting('home_empty_state'),
+      this.platformSettingsService.getSetting('default_timezone'),
+    ]);
 
     const defaultTimezone =
       (tzSetting?.valueJson?.['timezone'] as string | undefined) ??
@@ -118,8 +144,10 @@ export class PublicEventsService {
     };
 
     return {
+      mySubBatch,
       activeBatches,
       activeSubBatches,
+      announcements: announcements.slice(0, 10),
       hasActiveEvents: activeBatches.length > 0 || activeSubBatches.length > 0,
       emptyState,
       defaultTimezone,

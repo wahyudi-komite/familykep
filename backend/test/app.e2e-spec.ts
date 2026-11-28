@@ -14,6 +14,7 @@ import { JwtAuthGuard } from '../src/auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from '../src/auth/guards/roles.guard.js';
 import { PasswordHashService } from '../src/auth/services/password-hash.service.js';
 import { HttpExceptionFilter } from '../src/common/filters/http-exception.filter.js';
+import { ParticipantsService } from '../src/participants/participants.service.js';
 import { UsersController } from '../src/users/users.controller.js';
 import { UsersService } from '../src/users/users.service.js';
 
@@ -45,6 +46,7 @@ describe('Stage 1 API Foundation (e2e)', () => {
         AuthService,
         PasswordHashService,
         { provide: UsersService, useValue: mockUsersService },
+        { provide: ParticipantsService, useValue: { findAuthByCode: vi.fn().mockResolvedValue(null), findActiveAuthParticipantById: vi.fn().mockResolvedValue(null) } },
         { provide: APP_FILTER, useClass: HttpExceptionFilter },
         { provide: APP_GUARD, useClass: JwtAuthGuard },
         { provide: APP_GUARD, useClass: RolesGuard },

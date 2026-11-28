@@ -1,8 +1,18 @@
 import type { DataSourceOptions } from 'typeorm';
 import { AdminScopeEntity } from '../admin-scopes/entities/admin-scope.entity.js';
+import { AgendaItemEntity } from '../agenda/entities/agenda-item.entity.js';
 import { ParticipantAssignmentEntity } from '../assignments/entities/participant-assignment.entity.js';
 import { AuditLogEntity } from '../audit-logs/entities/audit-log.entity.js';
 import { BatchEntity } from '../batches/entities/batch.entity.js';
+import { ActivityEntity } from '../event-content/entities/activity.entity.js';
+import { AnnouncementEntity } from '../event-content/entities/announcement.entity.js';
+import { EmergencyContactEntity } from '../event-content/entities/emergency-contact.entity.js';
+import { InformationPageEntity } from '../event-content/entities/information-page.entity.js';
+import { ParkingInformationEntity } from '../event-content/entities/parking-information.entity.js';
+import { PreparationItemEntity } from '../event-content/entities/preparation-item.entity.js';
+import { FactoryRouteStopEntity } from '../factory-routes/entities/factory-route-stop.entity.js';
+import { FactoryRouteEntity } from '../factory-routes/entities/factory-route.entity.js';
+import { MediaAssetEntity } from '../media/entities/media-asset.entity.js';
 import { ParticipantEntity } from '../participants/entities/participant.entity.js';
 import { PlatformSettingEntity } from '../platform-settings/entities/platform-setting.entity.js';
 import { RoleEntity } from '../roles/entities/role.entity.js';
@@ -12,6 +22,7 @@ import { UserEntity } from '../users/entities/user.entity.js';
 import { InitialAuthAndRoles1732770000000 } from './migrations/1732770000000-InitialAuthAndRoles.js';
 import { CreateDomainFoundation1732780000000 } from './migrations/1732780000000-CreateDomainFoundation.js';
 import { CreateParticipantsAndAssignments1732790000000 } from './migrations/1732790000000-CreateParticipantsAndAssignments.js';
+import { CreateEventContentTables1732800000000 } from './migrations/1732800000000-CreateEventContentTables.js';
 
 export const REGISTERED_ENTITIES = [
   RoleEntity,
@@ -24,12 +35,23 @@ export const REGISTERED_ENTITIES = [
   AuditLogEntity,
   ParticipantEntity,
   ParticipantAssignmentEntity,
+  MediaAssetEntity,
+  AgendaItemEntity,
+  FactoryRouteEntity,
+  FactoryRouteStopEntity,
+  PreparationItemEntity,
+  InformationPageEntity,
+  ParkingInformationEntity,
+  ActivityEntity,
+  EmergencyContactEntity,
+  AnnouncementEntity,
 ];
 
 export const REGISTERED_MIGRATIONS = [
   InitialAuthAndRoles1732770000000,
   CreateDomainFoundation1732780000000,
   CreateParticipantsAndAssignments1732790000000,
+  CreateEventContentTables1732800000000,
 ];
 
 export function buildDatabaseOptions(

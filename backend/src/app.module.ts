@@ -4,8 +4,10 @@ import { APP_FILTER, APP_GUARD } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AdminScopesModule } from './admin-scopes/admin-scopes.module.js';
+import { AgendaModule } from './agenda/agenda.module.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { AssignmentsModule } from './assignments/assignments.module.js';
 import { AuditLogsModule } from './audit-logs/audit-logs.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard.js';
@@ -14,6 +16,11 @@ import { BatchesModule } from './batches/batches.module.js';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter.js';
 import { ContentResolutionModule } from './content-resolution/content-resolution.module.js';
 import { buildDatabaseOptions } from './database/database.config.js';
+import { EventContentModule } from './event-content/event-content.module.js';
+import { FactoryRoutesModule } from './factory-routes/factory-routes.module.js';
+import { MeModule } from './me/me.module.js';
+import { MediaModule } from './media/media.module.js';
+import { ParticipantsModule } from './participants/participants.module.js';
 import { PlatformSettingsModule } from './platform-settings/platform-settings.module.js';
 import { PublicModule } from './public/public.module.js';
 import { RolesModule } from './roles/roles.module.js';
@@ -49,13 +56,20 @@ import { UsersModule } from './users/users.module.js';
     StorageModule,
     AuditLogsModule,
     PlatformSettingsModule,
-    ContentResolutionModule,
     RolesModule,
     UsersModule,
-    AuthModule,
     BatchesModule,
     SubBatchesModule,
     AdminScopesModule,
+    ContentResolutionModule,
+    ParticipantsModule,
+    AssignmentsModule,
+    MediaModule,
+    AgendaModule,
+    FactoryRoutesModule,
+    EventContentModule,
+    AuthModule,
+    MeModule,
     PublicModule,
   ],
   controllers: [AppController],

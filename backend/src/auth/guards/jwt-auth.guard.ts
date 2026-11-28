@@ -12,6 +12,7 @@ import {
   IS_PUBLIC_KEY,
 } from '../../common/decorators/public.decorator.js';
 import type { AuthSubjectType } from '../../common/interfaces/authenticated-user.interface.js';
+import { ParticipantsService } from '../../participants/participants.service.js';
 import { UsersService } from '../../users/users.service.js';
 
 export interface JwtTokenPayload {
@@ -20,10 +21,8 @@ export interface JwtTokenPayload {
 }
 
 /**
- * Global authentication guard.
- * - @Public() skips token checking entirely.
- * - @OptionalAuth() allows missing credentials (user = null) while rejecting invalid tokens.
- * - Protected routes require a valid Bearer JWT and reload active user & roles from DB.
+ * Global authentication guard supporting both Admin users (USER) and
+ * identified participants (PARTICIPANT).
  */
 @Injectable()
 export class JwtAuthGuard implements CanActivate {
@@ -31,6 +30,7 @@ export class JwtAuthGuard implements CanActivate {
     private readonly reflector: Reflector,
     private readonly jwtService: JwtService,
     private readonly usersService: UsersService,
+    private readonly participantsService: ParticipantsService,
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
@@ -70,8 +70,20 @@ export class JwtAuthGuard implements CanActivate {
     }
 
     const subjectType = payload.subjectType ?? 'USER';
+
+    if (subjectType === 'PARTICIPANT') {
+      const activeParticipant =
+        await this.participantsService.findActiveAuthParticipantById(payload.sub);
+      if (!activeParticipant) {
+        throw new UnauthorizedException(
+          'Participant account is inactive or no longer exists',
+        );
+      }
+      request.user = activeParticipant;
+      return true;
+    }
+
     if (subjectType !== 'USER') {
-      // Stage 3 will wire participant session lookup for subjectType === 'PARTICIPANT'.
       throw new UnauthorizedException('Unsupported authentication subject');
     }
 

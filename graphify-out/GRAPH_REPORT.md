@@ -1,16 +1,16 @@
 # Graph Report - familykep  (2026-11-28)
 
 ## Corpus Check
-- 62 files · ~40,541 words
+- 177 files · ~65,605 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 478 nodes · 441 edges · 55 communities (49 shown, 6 thin omitted)
+- 1005 nodes · 1855 edges · 76 communities (68 shown, 8 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f6cf0e30`
+- Built from commit: `d04efee1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -64,54 +64,84 @@
 - [[_COMMUNITY_Community 46|Community 46]]
 - [[_COMMUNITY_Community 47|Community 47]]
 - [[_COMMUNITY_Community 48|Community 48]]
+- [[_COMMUNITY_Community 55|Community 55]]
+- [[_COMMUNITY_Community 56|Community 56]]
+- [[_COMMUNITY_Community 57|Community 57]]
+- [[_COMMUNITY_Community 58|Community 58]]
+- [[_COMMUNITY_Community 59|Community 59]]
+- [[_COMMUNITY_Community 60|Community 60]]
+- [[_COMMUNITY_Community 61|Community 61]]
+- [[_COMMUNITY_Community 62|Community 62]]
+- [[_COMMUNITY_Community 63|Community 63]]
+- [[_COMMUNITY_Community 64|Community 64]]
+- [[_COMMUNITY_Community 65|Community 65]]
+- [[_COMMUNITY_Community 66|Community 66]]
+- [[_COMMUNITY_Community 67|Community 67]]
+- [[_COMMUNITY_Community 68|Community 68]]
+- [[_COMMUNITY_Community 69|Community 69]]
+- [[_COMMUNITY_Community 70|Community 70]]
+- [[_COMMUNITY_Community 71|Community 71]]
+- [[_COMMUNITY_Community 72|Community 72]]
+- [[_COMMUNITY_Community 73|Community 73]]
+- [[_COMMUNITY_Community 74|Community 74]]
+- [[_COMMUNITY_Community 75|Community 75]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `compilerOptions` - 20 edges
-2. `scripts` - 14 edges
-3. `@nestjs/authentication recipes` - 12 edges
-4. `HTTP details` - 12 edges
-5. `@nestjs/authentication recipes` - 12 edges
-6. `HTTP details` - 12 edges
-7. `@nestjs/authorization recipes` - 10 edges
-8. `Structure: where code goes, how to organize modules, what to avoid` - 10 edges
-9. `@nestjs/authorization recipes` - 10 edges
-10. `Structure: where code goes, how to organize modules, what to avoid` - 10 edges
+1. `AuthenticatedUser` - 76 edges
+2. `RoleCode` - 36 edges
+3. `BatchEntity` - 32 edges
+4. `SubBatchEntity` - 28 edges
+5. `PublishStatus` - 23 edges
+6. `AdminScopesService` - 22 edges
+7. `UsersService` - 22 edges
+8. `AuditLogsService` - 20 edges
+9. `compilerOptions` - 20 edges
+10. `scripts` - 18 edges
 
 ## Surprising Connections (you probably didn't know these)
-- None detected - all connections are within the same source files.
+- `RecordAuditInput` --references--> `AuthenticatedUser`  [EXTRACTED]
+  backend/src/audit-logs/audit-logs.service.ts → backend/src/common/interfaces/authenticated-user.interface.ts
+- `AuthLoginResponse` --references--> `AuthenticatedUser`  [EXTRACTED]
+  backend/src/auth/auth.service.ts → backend/src/common/interfaces/authenticated-user.interface.ts
+- `AuthParticipantCredentials` --references--> `AuthenticatedUser`  [EXTRACTED]
+  backend/src/participants/participants.service.ts → backend/src/common/interfaces/authenticated-user.interface.ts
+- `AuthUserCredentials` --references--> `AuthenticatedUser`  [EXTRACTED]
+  backend/src/users/users.service.ts → backend/src/common/interfaces/authenticated-user.interface.ts
+- `AdminScopeEntity` --references--> `UserEntity`  [EXTRACTED]
+  backend/src/admin-scopes/entities/admin-scope.entity.ts → backend/src/users/entities/user.entity.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (55 total, 6 thin omitted)
+## Communities (76 total, 8 thin omitted)
 
 ### Community 0 - "Community 0"
-Cohesion: 0.07
-Nodes (28): author, dependencies, @nestjs/common, @nestjs/core, @nestjs/observe, @nestjs/platform-express, reflect-metadata, rxjs (+20 more)
+Cohesion: 0.11
+Nodes (18): scripts, build, deploy, format, lint, migration:revert, migration:run, migration:show (+10 more)
 
 ### Community 1 - "Community 1"
-Cohesion: 0.07
-Nodes (27): dependencies, @angular/common, @angular/compiler, @angular/core, @angular/forms, @angular/platform-browser, @angular/router, rxjs (+19 more)
+Cohesion: 0.06
+Nodes (31): dependencies, @angular/cdk, @angular/common, @angular/compiler, @angular/core, @angular/forms, @angular/platform-browser, @angular/router (+23 more)
 
 ### Community 2 - "Community 2"
-Cohesion: 0.08
-Nodes (26): build, serve, test, builder, configurations, defaultConfiguration, options, development (+18 more)
+Cohesion: 0.05
+Nodes (40): build, serve, test, builder, configurations, defaultConfiguration, options, cli (+32 more)
 
 ### Community 3 - "Community 3"
 Cohesion: 0.10
 Nodes (20): compilerOptions, allowSyntheticDefaultImports, declaration, emitDecoratorMetadata, esModuleInterop, experimentalDecorators, incremental, isolatedModules (+12 more)
 
 ### Community 4 - "Community 4"
-Cohesion: 0.12
-Nodes (17): devDependencies, @nestjs/cli, @nestjs/mau, @nestjs/schematics, @nestjs/testing, oxlint, oxlint-tsgolint, prettier (+9 more)
+Cohesion: 0.11
+Nodes (18): devDependencies, @nestjs/cli, @nestjs/mau, @nestjs/schematics, @nestjs/testing, oxlint, oxlint-tsgolint, prettier (+10 more)
 
 ### Community 5 - "Community 5"
-Cohesion: 0.13
-Nodes (14): cli, packageManager, prefix, projectType, root, schematics, sourceRoot, newProjectRoot (+6 more)
+Cohesion: 0.06
+Nodes (30): AdminScopesController, AdminScopesService, PermittedScopeFilters, BatchesController, BatchesService, CreateBatchDto, CreateSubBatchDto, GrantAdminScopeDto (+22 more)
 
 ### Community 6 - "Community 6"
-Cohesion: 0.25
-Nodes (4): AppController, AppModule, { ObserveModule, ObserveInstrument }, AppService
+Cohesion: 0.06
+Nodes (20): AdminScopesModule, AuditLogsModule, AuthController, AuthModule, AuthLoginResponse, AuthService, BatchesModule, OptionalAuth() (+12 more)
 
 ### Community 7 - "Community 7"
 Cohesion: 0.15
@@ -190,8 +220,8 @@ Cohesion: 0.22
 Nodes (8): Circular dependencies, Dynamic modules, `import type` and dependency injection, Modules, providers and scopes, One instance per module that lists it, Scopes, Startup work, Tokens for things that aren't classes
 
 ### Community 26 - "Community 26"
-Cohesion: 0.39
-Nodes (3): App, appConfig, routes
+Cohesion: 0.06
+Nodes (29): App, appConfig, routes, AdminDashboardShellComponent, EmptyStateComponent, environment, adminAuthGuard(), PublicHomeShellComponent (+21 more)
 
 ### Community 27 - "Community 27"
 Cohesion: 0.25
@@ -257,25 +287,101 @@ Nodes (3): Authentication and authorization in NestJS, Pick the setup, Rules tha
 Cohesion: 0.50
 Nodes (3): class-validator DTOs, Schemas (Zod shown), Validation in Nest 12
 
+### Community 55 - "Community 55"
+Cohesion: 0.06
+Nodes (27): AppDataSource, buildDatabaseOptions(), REGISTERED_ENTITIES, REGISTERED_MIGRATIONS, AuthenticatedRequest, Roles(), ADMIN_ASSIGNABLE_ROLES, CreateAdminUserDto (+19 more)
+
+### Community 56 - "Community 56"
+Cohesion: 0.11
+Nodes (18): CreateParticipantDto, PaginationMeta, PaginationQueryDto, ParticipantQueryDto, CreateParticipantResultDto, ParticipantProfileDto, ParticipantResponseDto, ResetParticipantPinResultDto (+10 more)
+
+### Community 57 - "Community 57"
+Cohesion: 0.12
+Nodes (11): AuditLogsController, AuditLogsService, RecordAuditInput, CurrentUser, AuditLogQueryDto, PaginatedResponse, UpsertPlatformSettingDto, AuditLogEntity (+3 more)
+
+### Community 58 - "Community 58"
+Cohesion: 0.19
+Nodes (7): ALLOWED_MIME_EXTENSIONS, LocalStorageProvider, STORAGE_PROVIDER, StorageProvider, StorageUploadInput, StoredObject, StorageModule
+
+### Community 59 - "Community 59"
+Cohesion: 0.12
+Nodes (17): dependencies, bcryptjs, class-transformer, class-validator, dotenv, mysql2, @nestjs/common, @nestjs/config (+9 more)
+
+### Community 60 - "Community 60"
+Cohesion: 0.12
+Nodes (16): 5.10 Parking and arrival, 5.11 Activities, 5.12 Emergency center, 5.13 Announcements, 5.14 Notifications, 5.15 Participant profile / My Schedule, 5.1 Navigation, 5.2 Home (+8 more)
+
+### Community 61 - "Community 61"
+Cohesion: 0.14
+Nodes (13): 13. Suggested Technical Direction, 15. Required Test Scenarios, 16. Organizer Content and Asset Checklist, 17. Definition of Done, 18. Initial Prompt to Antigravity, 1.1 Critical product model, 1.2 Critical access and home-page display rules, 1. Instructions for Antigravity (+5 more)
+
+### Community 62 - "Community 62"
+Cohesion: 0.26
+Nodes (6): ContentResolutionModule, ContentResolutionService, ResolvedContentResult, ScopedContentItem, ScopeResolutionContext, ContentScope
+
+### Community 63 - "Community 63"
+Cohesion: 0.18
+Nodes (11): 6.10 Audit log, 6.1 Dashboard, 6.2 Batch management, 6.3 Sub-batch management, 6.4 Active display management, 6.5 Participant management, 6.6 Agenda management, 6.7 Factory route management (+3 more)
+
+### Community 64 - "Community 64"
+Cohesion: 0.20
+Nodes (10): 7.1 Core entities, 7.2 Scoped content entities, 7.3 Data integrity, 7. Data Model Guidance, `admin_scopes`, `batches`, `participant_assignments`, `participants` (+2 more)
+
+### Community 65 - "Community 65"
+Cohesion: 0.25
+Nodes (8): 14. Antigravity Implementation Plan, Phase 0 – Repository discovery (mandatory), Phase 1 – Domain foundation, Phase 2 – Participant assignment, Phase 3 – Public browsing, Phase 4 – Event content, Phase 5 – Admin CMS, Phase 6 – Quality and release preparation
+
+### Community 66 - "Community 66"
+Cohesion: 0.25
+Nodes (7): author, description, license, name, private, type, version
+
+### Community 67 - "Community 67"
+Cohesion: 0.33
+Nodes (6): 11. Acceptance Criteria, Access and active display, Content separation/reuse, Multi-batch and sub-batch, Participants/security, Public experience
+
+### Community 68 - "Community 68"
+Cohesion: 0.40
+Nodes (5): 2.1 Vision, 2.2 Objectives, 2.3 Primary users, 2.4 Product principles, 2. Product Overview
+
+### Community 69 - "Community 69"
+Cohesion: 0.40
+Nodes (5): 4.1 Roles, 4.2 Visibility matrix, 4.3 Participant assignment rules, 4.4 Active display rules, 4. Roles, Permissions, and Visibility
+
+### Community 70 - "Community 70"
+Cohesion: 0.40
+Nodes (5): 8.1 Public, 8.2 Participant, 8.3 Admin, 8.4 API validation, 8. API Requirements
+
+### Community 71 - "Community 71"
+Cohesion: 0.40
+Nodes (5): 9.1 Visual direction, 9.2 Important labels, 9.3 Suggested Home layout, 9.4 Accessibility, 9. UI/UX Requirements
+
+### Community 72 - "Community 72"
+Cohesion: 0.50
+Nodes (4): 10. PWA, Offline, Security, and Reliability, Non-functional requirements, PWA/offline, Security/privacy
+
+### Community 73 - "Community 73"
+Cohesion: 0.50
+Nodes (4): 12. MVP Scope, Out of scope unless separately approved, P0 – First usable release, P1 – Recommended next phase
+
 ## Knowledge Gaps
-- **347 isolated node(s):** `$schema`, `typescript/no-explicit-any`, `typescript/no-floating-promises`, `node`, `$schema` (+342 more)
+- **465 isolated node(s):** `Multi-Batch Event Information & Management Platform`, `1.1 Critical product model`, `1.2 Critical access and home-page display rules`, `2.1 Vision`, `2.2 Objectives` (+460 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `devDependencies` connect `Community 4` to `Community 0`?**
-  _High betweenness centrality (0.005) - this node is a cross-community bridge._
-- **Why does `architect` connect `Community 2` to `Community 5`?**
-  _High betweenness centrality (0.004) - this node is a cross-community bridge._
-- **What connects `$schema`, `typescript/no-explicit-any`, `typescript/no-floating-promises` to the rest of the system?**
-  _347 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `AuthenticatedUser` connect `Community 5` to `Community 56`, `Community 57`, `Community 6`, `Community 55`?**
+  _High betweenness centrality (0.040) - this node is a cross-community bridge._
+- **Why does `RoleCode` connect `Community 55` to `Community 56`, `Community 57`, `Community 5`, `Community 6`?**
+  _High betweenness centrality (0.011) - this node is a cross-community bridge._
+- **Why does `UsersService` connect `Community 55` to `Community 6`?**
+  _High betweenness centrality (0.006) - this node is a cross-community bridge._
+- **What connects `Multi-Batch Event Information & Management Platform`, `1.1 Critical product model`, `1.2 Critical access and home-page display rules` to the rest of the system?**
+  _465 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.06896551724137931 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**
-  _Cohesion score 0.07142857142857142 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.0625 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**
-  _Cohesion score 0.08307692307692308 - nodes in this community are weakly interconnected._
-- **Should `Community 3` be split into smaller, more focused modules?**
-  _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05121951219512195 - nodes in this community are weakly interconnected._

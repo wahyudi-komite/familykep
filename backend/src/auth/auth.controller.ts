@@ -6,6 +6,7 @@ import { Public } from '../common/decorators/public.decorator.js';
 import type { AuthenticatedUser } from '../common/interfaces/authenticated-user.interface.js';
 import { AuthService } from './auth.service.js';
 import { AdminLoginDto } from './dto/admin-login.dto.js';
+import { ParticipantLoginDto } from './dto/participant-login.dto.js';
 
 @ApiTags('Authentication')
 @Controller('auth')
@@ -18,6 +19,14 @@ export class AuthController {
   @Throttle({ default: { limit: 5, ttl: 60000 } })
   loginAdmin(@Body() dto: AdminLoginDto) {
     return this.authService.loginAdmin(dto);
+  }
+
+  @Public()
+  @Post('participant/login')
+  @HttpCode(HttpStatus.OK)
+  @Throttle({ default: { limit: 5, ttl: 60000 } })
+  loginParticipant(@Body() dto: ParticipantLoginDto) {
+    return this.authService.loginParticipant(dto);
   }
 
   @ApiBearerAuth()
