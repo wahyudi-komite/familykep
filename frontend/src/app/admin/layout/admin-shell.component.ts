@@ -1,7 +1,15 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
-import { AppIconComponent } from '../../shared/components/icon/app-icon.component';
+import { AppIconComponent, AppIconName } from '../../shared/components/icon/app-icon.component';
+
+interface AdminNavLink {
+  label: string;
+  route: string;
+  icon: AppIconName;
+  exact: boolean;
+  superAdminOnly?: boolean;
+}
 
 @Component({
   selector: 'app-admin-shell',
@@ -28,29 +36,40 @@ import { AppIconComponent } from '../../shared/components/icon/app-icon.componen
         </div>
 
         <nav aria-label="Menu Admin" class="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-col md:pb-6">
-          <a
-            routerLink="/admin"
-            routerLinkActive="bg-slate-800 text-white"
-            [routerLinkActiveOptions]="{ exact: true }"
-            class="inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-300 no-underline hover:bg-slate-800"
-          >
-            <app-icon name="chart" sizeClass="h-4 w-4" />
-            <span>Dashboard</span>
-          </a>
+          @for (item of navLinks; track item.route) {
+            @if (!item.superAdminOnly || authService.isSuperAdmin()) {
+              <a
+                [routerLink]="item.route"
+                routerLinkActive="bg-slate-800 text-white font-semibold"
+                [routerLinkActiveOptions]="{ exact: item.exact }"
+                class="inline-flex min-h-[42px] shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-slate-300 no-underline transition hover:bg-slate-800/80"
+              >
+                <app-icon [name]="item.icon" sizeClass="h-4 w-4 shrink-0" />
+                <span>{{ item.label }}</span>
+              </a>
+            }
+          }
+
+          <div class="hidden border-t border-slate-800 pt-2 md:block"></div>
           <a
             routerLink="/"
-            class="inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-300 no-underline hover:bg-slate-800"
+            class="inline-flex min-h-[42px] shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-slate-300 no-underline transition hover:bg-slate-800/80"
           >
-            <app-icon name="external-link" sizeClass="h-4 w-4" />
+            <app-icon name="external-link" sizeClass="h-4 w-4 shrink-0" />
             <span>Lihat Publik</span>
           </a>
         </nav>
       </aside>
 
-      <div class="flex-1">
+      <div class="min-w-0 flex-1">
         <header class="hidden items-center justify-between border-b border-slate-200 bg-white px-6 py-3 md:flex">
-          <div class="text-sm text-slate-600">
-            Login sebagai <strong class="text-slate-900">{{ authService.user()?.fullName }}</strong>
+          <div class="flex flex-wrap items-center gap-2 text-sm text-slate-600">
+            <span>Login sebagai <strong class="text-slate-900">{{ authService.user()?.fullName }}</strong></span>
+            @for (role of authService.user()?.roles ?? []; track role) {
+              <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700">
+                {{ role }}
+              </span>
+            }
           </div>
           <button
             type="button"
@@ -71,6 +90,22 @@ import { AppIconComponent } from '../../shared/components/icon/app-icon.componen
 })
 export class AdminShellComponent {
   protected readonly authService = inject(AuthService);
+
+  protected readonly navLinks: AdminNavLink[] = [
+    { label: 'Dashboard', route: '/admin', icon: 'chart', exact: true },
+    { label: 'Batches & Sub-batches', route: '/admin/batches', icon: 'layers', exact: false },
+    { label: 'Active Control', route: '/admin/active-control', icon: 'sliders', exact: false },
+    { label: 'Peserta & Penugasan', route: '/admin/participants', icon: 'users', exact: false },
+    { label: 'Konten Acara', route: '/admin/content', icon: 'file-text', exact: false },
+    { label: 'Media Library', route: '/admin/media', icon: 'image', exact: false },
+    {
+      label: 'Pengaturan & Audit',
+      route: '/admin/settings',
+      icon: 'settings',
+      exact: false,
+      superAdminOnly: true,
+    },
+  ];
 
   logout(): void {
     this.authService.logout('/admin/login');

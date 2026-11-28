@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { adminAuthGuard } from './core/guards/admin-auth.guard';
+import { superAdminGuard } from './core/guards/super-admin.guard';
 
 export const routes: Routes = [
   {
@@ -20,8 +21,51 @@ export const routes: Routes = [
       {
         path: '',
         loadComponent: () =>
-          import('./admin/dashboard/admin-dashboard-shell.component').then(
-            (m) => m.AdminDashboardShellComponent,
+          import('./admin/dashboard/admin-dashboard.component').then(
+            (m) => m.AdminDashboardComponent,
+          ),
+      },
+      {
+        path: 'batches',
+        loadComponent: () =>
+          import('./admin/batches/admin-batches.component').then(
+            (m) => m.AdminBatchesComponent,
+          ),
+      },
+      {
+        path: 'active-control',
+        loadComponent: () =>
+          import('./admin/active-control/admin-active-control.component').then(
+            (m) => m.AdminActiveControlComponent,
+          ),
+      },
+      {
+        path: 'participants',
+        loadComponent: () =>
+          import('./admin/participants/admin-participants.component').then(
+            (m) => m.AdminParticipantsComponent,
+          ),
+      },
+      {
+        path: 'content',
+        loadComponent: () =>
+          import('./admin/content/admin-content.component').then(
+            (m) => m.AdminContentComponent,
+          ),
+      },
+      {
+        path: 'media',
+        loadComponent: () =>
+          import('./admin/media/admin-media.component').then(
+            (m) => m.AdminMediaComponent,
+          ),
+      },
+      {
+        path: 'settings',
+        canActivate: [superAdminGuard],
+        loadComponent: () =>
+          import('./admin/settings/admin-settings.component').then(
+            (m) => m.AdminSettingsComponent,
           ),
       },
     ],
