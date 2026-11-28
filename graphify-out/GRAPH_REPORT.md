@@ -1,16 +1,16 @@
 # Graph Report - familykep  (2026-11-28)
 
 ## Corpus Check
-- 177 files · ~65,605 words
+- 258 files · ~116,652 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1005 nodes · 1855 edges · 76 communities (68 shown, 8 thin omitted)
+- 1299 nodes · 2505 edges · 104 communities (92 shown, 12 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d04efee1`
+- Built from commit: `fb48dd13`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -85,35 +85,62 @@
 - [[_COMMUNITY_Community 73|Community 73]]
 - [[_COMMUNITY_Community 74|Community 74]]
 - [[_COMMUNITY_Community 75|Community 75]]
+- [[_COMMUNITY_Community 76|Community 76]]
+- [[_COMMUNITY_Community 77|Community 77]]
+- [[_COMMUNITY_Community 78|Community 78]]
+- [[_COMMUNITY_Community 79|Community 79]]
+- [[_COMMUNITY_Community 80|Community 80]]
+- [[_COMMUNITY_Community 81|Community 81]]
+- [[_COMMUNITY_Community 82|Community 82]]
+- [[_COMMUNITY_Community 83|Community 83]]
+- [[_COMMUNITY_Community 84|Community 84]]
+- [[_COMMUNITY_Community 85|Community 85]]
+- [[_COMMUNITY_Community 86|Community 86]]
+- [[_COMMUNITY_Community 87|Community 87]]
+- [[_COMMUNITY_Community 88|Community 88]]
+- [[_COMMUNITY_Community 89|Community 89]]
+- [[_COMMUNITY_Community 90|Community 90]]
+- [[_COMMUNITY_Community 91|Community 91]]
+- [[_COMMUNITY_Community 92|Community 92]]
+- [[_COMMUNITY_Community 93|Community 93]]
+- [[_COMMUNITY_Community 94|Community 94]]
+- [[_COMMUNITY_Community 95|Community 95]]
+- [[_COMMUNITY_Community 96|Community 96]]
+- [[_COMMUNITY_Community 97|Community 97]]
+- [[_COMMUNITY_Community 98|Community 98]]
+- [[_COMMUNITY_Community 99|Community 99]]
+- [[_COMMUNITY_Community 100|Community 100]]
+- [[_COMMUNITY_Community 101|Community 101]]
+- [[_COMMUNITY_Community 102|Community 102]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `AuthenticatedUser` - 76 edges
-2. `RoleCode` - 36 edges
-3. `BatchEntity` - 32 edges
-4. `SubBatchEntity` - 28 edges
-5. `PublishStatus` - 23 edges
-6. `AdminScopesService` - 22 edges
-7. `UsersService` - 22 edges
-8. `AuditLogsService` - 20 edges
-9. `compilerOptions` - 20 edges
-10. `scripts` - 18 edges
+1. `AdminApiService` - 82 edges
+2. `AuthenticatedUser` - 76 edges
+3. `AdminContentComponent` - 49 edges
+4. `RoleCode` - 36 edges
+5. `BatchEntity` - 32 edges
+6. `SubBatchEntity` - 28 edges
+7. `PublishStatus` - 23 edges
+8. `AdminScopesService` - 22 edges
+9. `UsersService` - 22 edges
+10. `AuditLogsService` - 20 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `RecordAuditInput` --references--> `AuthenticatedUser`  [EXTRACTED]
-  backend/src/audit-logs/audit-logs.service.ts → backend/src/common/interfaces/authenticated-user.interface.ts
 - `AuthLoginResponse` --references--> `AuthenticatedUser`  [EXTRACTED]
   backend/src/auth/auth.service.ts → backend/src/common/interfaces/authenticated-user.interface.ts
-- `AuthParticipantCredentials` --references--> `AuthenticatedUser`  [EXTRACTED]
-  backend/src/participants/participants.service.ts → backend/src/common/interfaces/authenticated-user.interface.ts
-- `AuthUserCredentials` --references--> `AuthenticatedUser`  [EXTRACTED]
-  backend/src/users/users.service.ts → backend/src/common/interfaces/authenticated-user.interface.ts
+- `AdminNavLink` --references--> `AppIconName`  [EXTRACTED]
+  frontend/src/app/admin/layout/admin-shell.component.ts → frontend/src/app/shared/components/icon/app-icon.component.ts
+- `PublicNavItem` --references--> `AppIconName`  [EXTRACTED]
+  frontend/src/app/public/layout/public-shell.component.ts → frontend/src/app/shared/components/icon/app-icon.component.ts
+- `BadgeStyleConfig` --references--> `AppIconName`  [EXTRACTED]
+  frontend/src/app/shared/components/status-badge/status-badge.component.ts → frontend/src/app/shared/components/icon/app-icon.component.ts
 - `AdminScopeEntity` --references--> `UserEntity`  [EXTRACTED]
   backend/src/admin-scopes/entities/admin-scope.entity.ts → backend/src/users/entities/user.entity.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (76 total, 8 thin omitted)
+## Communities (104 total, 12 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.11
@@ -137,11 +164,11 @@ Nodes (18): devDependencies, @nestjs/cli, @nestjs/mau, @nestjs/schematics, @nest
 
 ### Community 5 - "Community 5"
 Cohesion: 0.06
-Nodes (30): AdminScopesController, AdminScopesService, PermittedScopeFilters, BatchesController, BatchesService, CreateBatchDto, CreateSubBatchDto, GrantAdminScopeDto (+22 more)
+Nodes (26): AdminScopesController, AuditLogsController, AuditLogsModule, AuditLogsService, RecordAuditInput, BatchesController, BatchesService, AuditLogQueryDto (+18 more)
 
 ### Community 6 - "Community 6"
-Cohesion: 0.06
-Nodes (20): AdminScopesModule, AuditLogsModule, AuthController, AuthModule, AuthLoginResponse, AuthService, BatchesModule, OptionalAuth() (+12 more)
+Cohesion: 0.10
+Nodes (6): OptionalAuth(), Public(), PublicEventsController, PublicEventsService, AppController, AppService
 
 ### Community 7 - "Community 7"
 Cohesion: 0.15
@@ -220,8 +247,8 @@ Cohesion: 0.22
 Nodes (8): Circular dependencies, Dynamic modules, `import type` and dependency injection, Modules, providers and scopes, One instance per module that lists it, Scopes, Startup work, Tokens for things that aren't classes
 
 ### Community 26 - "Community 26"
-Cohesion: 0.06
-Nodes (29): App, appConfig, routes, AdminDashboardShellComponent, EmptyStateComponent, environment, adminAuthGuard(), PublicHomeShellComponent (+21 more)
+Cohesion: 0.10
+Nodes (13): App, appConfig, routes, adminAuthGuard(), superAdminGuard(), authInterceptor(), AdminLoginComponent, AdminLoginRequest (+5 more)
 
 ### Community 27 - "Community 27"
 Cohesion: 0.25
@@ -288,16 +315,16 @@ Cohesion: 0.50
 Nodes (3): class-validator DTOs, Schemas (Zod shown), Validation in Nest 12
 
 ### Community 55 - "Community 55"
-Cohesion: 0.06
-Nodes (27): AppDataSource, buildDatabaseOptions(), REGISTERED_ENTITIES, REGISTERED_MIGRATIONS, AuthenticatedRequest, Roles(), ADMIN_ASSIGNABLE_ROLES, CreateAdminUserDto (+19 more)
+Cohesion: 0.12
+Nodes (8): Roles(), ADMIN_ASSIGNABLE_ROLES, CreateAdminUserDto, UpdateUserStatusDto, UserResponseDto, RoleCode, UsersController, UsersService
 
 ### Community 56 - "Community 56"
-Cohesion: 0.11
-Nodes (18): CreateParticipantDto, PaginationMeta, PaginationQueryDto, ParticipantQueryDto, CreateParticipantResultDto, ParticipantProfileDto, ParticipantResponseDto, ResetParticipantPinResultDto (+10 more)
+Cohesion: 0.12
+Nodes (16): CreateParticipantDto, ParticipantQueryDto, CreateParticipantResultDto, ParticipantProfileDto, ParticipantResponseDto, ResetParticipantPinResultDto, ResetParticipantPinDto, UpdateParticipantDto (+8 more)
 
 ### Community 57 - "Community 57"
-Cohesion: 0.12
-Nodes (11): AuditLogsController, AuditLogsService, RecordAuditInput, CurrentUser, AuditLogQueryDto, PaginatedResponse, UpsertPlatformSettingDto, AuditLogEntity (+3 more)
+Cohesion: 0.22
+Nodes (5): CurrentUser, UpsertPlatformSettingDto, PlatformSettingEntity, PlatformSettingsController, PlatformSettingsService
 
 ### Community 58 - "Community 58"
 Cohesion: 0.19
@@ -363,22 +390,114 @@ Nodes (4): 10. PWA, Offline, Security, and Reliability, Non-functional requireme
 Cohesion: 0.50
 Nodes (4): 12. MVP Scope, Out of scope unless separately approved, P0 – First usable release, P1 – Recommended next phase
 
+### Community 76 - "Community 76"
+Cohesion: 0.07
+Nodes (3): AdminBatchesComponent, AdminContentComponent, nullIfBlank()
+
+### Community 77 - "Community 77"
+Cohesion: 0.06
+Nodes (13): AdminAssignment, AdminInformationPage, AdminMediaAsset, AdminParkingInfo, AssignParticipantPayload, AuditLogEntry, CreateInformationPagePayload, CreateParkingPayload (+5 more)
+
+### Community 78 - "Community 78"
+Cohesion: 0.11
+Nodes (23): CONTENT_SECTIONS, ContentSection, EmptyStateComponent, PublicHomeShellComponent, AppIconComponent, AppIconName, AdminNavLink, AdminShellComponent (+15 more)
+
+### Community 79 - "Community 79"
+Cohesion: 0.09
+Nodes (20): environment, AdminAnnouncement, AdminFactoryRouteStop, AnnouncementScope, AssignmentStatus, CreateAnnouncementPayload, CreateFactoryRouteStopPayload, CreateParticipantPayload (+12 more)
+
+### Community 80 - "Community 80"
+Cohesion: 0.17
+Nodes (14): AdminScopesService, PermittedScopeFilters, GrantAdminScopeDto, AdminScopeEntity, BatchEntity, SubBatchEntity, PublishStatus, ADMIN_SCOPE_RESOLVER (+6 more)
+
+### Community 81 - "Community 81"
+Cohesion: 0.15
+Nodes (11): AdminScopesModule, AuthModule, BatchesModule, HttpExceptionFilter, JwtAuthGuard, RolesGuard, PlatformSettingsModule, PublicModule (+3 more)
+
+### Community 82 - "Community 82"
+Cohesion: 0.24
+Nodes (6): RoleEntity, UserEntity, UserRoleEntity, RolesController, RolesModule, RolesService
+
+### Community 83 - "Community 83"
+Cohesion: 0.20
+Nodes (7): AuthController, AuthLoginResponse, AuthService, AuthenticatedRequest, AdminLoginDto, JwtTokenPayload, AuthSubjectType
+
+### Community 84 - "Community 84"
+Cohesion: 0.14
+Nodes (7): AppDataSource, buildDatabaseOptions(), REGISTERED_ENTITIES, REGISTERED_MIGRATIONS, InitialAuthAndRoles1732770000000, CreateDomainFoundation1732780000000, CreateParticipantsAndAssignments1732790000000
+
+### Community 85 - "Community 85"
+Cohesion: 0.14
+Nodes (3): AdminParticipant, UpdateParticipantPayload, AdminParticipantsComponent
+
+### Community 86 - "Community 86"
+Cohesion: 0.13
+Nodes (7): AdminActivity, AdminAgendaItem, CreateActivityPayload, CreateAgendaPayload, ScopedContentQuery, UpdateActivityPayload, UpdateAgendaPayload
+
+### Community 87 - "Community 87"
+Cohesion: 0.31
+Nodes (8): _format_findings(), _git_snapshot(), Reusable Antigravity Dynamic Workflow for ADM Family Visit (familykep).  Impleme, _repo_root(), _run_git(), int, Path, str
+
+### Community 88 - "Community 88"
+Cohesion: 0.20
+Nodes (3): AdminFactoryRoute, CreateFactoryRoutePayload, UpdateFactoryRoutePayload
+
+### Community 89 - "Community 89"
+Cohesion: 0.25
+Nodes (3): AdminEmergencyContact, CreateEmergencyContactPayload, UpdateEmergencyContactPayload
+
+### Community 91 - "Community 91"
+Cohesion: 0.29
+Nodes (6): 1. Mandatory Development Workflow Rule (Full Automatic), 2. AI Team Roles & Strict Ownership, 3. Non-Negotiable Safety & Integrity Guardrails, 4. Modular Project Rules, AGENTS.md — ADM Family Visit AI Software Development Team, Iterative Review Gate
+
+### Community 92 - "Community 92"
+Cohesion: 0.29
+Nodes (3): AdminPreparationItem, CreatePreparationPayload, UpdatePreparationPayload
+
+### Community 95 - "Community 95"
+Cohesion: 0.40
+Nodes (4): Backend (`backend/` — NestJS 12 ESM + TypeORM + MySQL 8), Coding Standards (`ADM Family Visit`), Frontend (`frontend/` — Angular 22.3 + Tailwind CSS v4 + `@angular/cdk`), Runtime & Package Management
+
+### Community 96 - "Community 96"
+Cohesion: 0.40
+Nodes (4): Mandatory Release / Done Gate, Test Placement & Conventions, Testing & Quality Policy (`ADM Family Visit`), Verified Commands (Run with Node `v24.15.0` on `PATH`)
+
+### Community 97 - "Community 97"
+Cohesion: 0.50
+Nodes (3): Multi-Turn Re-Verification, Required Finding Format, Strict Independence & Read-Only Rules
+
+### Community 98 - "Community 98"
+Cohesion: 0.50
+Nodes (3): Iterative Workflow Behavior, Mandatory Preconditions & Standards, Role & Boundaries
+
+### Community 99 - "Community 99"
+Cohesion: 0.50
+Nodes (3): Failure Reporting Standard, Strict Independence & Source-Code Read-Only Rules, Verification Playbook
+
+### Community 100 - "Community 100"
+Cohesion: 0.50
+Nodes (3): Audit Checklist, Required Finding Format, Strict Independence & Read-Only Rules
+
+### Community 101 - "Community 101"
+Cohesion: 0.50
+Nodes (3): Architecture & Domain Invariants (`ADM Family Visit`), Multi-Batch & Multi-Sub-batch Core Rules, Repository Structure
+
 ## Knowledge Gaps
-- **465 isolated node(s):** `Multi-Batch Event Information & Management Platform`, `1.1 Critical product model`, `1.2 Critical access and home-page display rules`, `2.1 Vision`, `2.2 Objectives` (+460 more)
+- **491 isolated node(s):** `Strict Independence & Read-Only Rules`, `Required Finding Format`, `Multi-Turn Re-Verification`, `Role & Boundaries`, `Mandatory Preconditions & Standards` (+486 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **12 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `AuthenticatedUser` connect `Community 5` to `Community 56`, `Community 57`, `Community 6`, `Community 55`?**
-  _High betweenness centrality (0.040) - this node is a cross-community bridge._
-- **Why does `RoleCode` connect `Community 55` to `Community 56`, `Community 57`, `Community 5`, `Community 6`?**
-  _High betweenness centrality (0.011) - this node is a cross-community bridge._
-- **Why does `UsersService` connect `Community 55` to `Community 6`?**
-  _High betweenness centrality (0.006) - this node is a cross-community bridge._
-- **What connects `Multi-Batch Event Information & Management Platform`, `1.1 Critical product model`, `1.2 Critical access and home-page display rules` to the rest of the system?**
-  _465 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `AuthenticatedUser` connect `Community 5` to `Community 80`, `Community 83`, `Community 55`, `Community 56`, `Community 57`?**
+  _High betweenness centrality (0.019) - this node is a cross-community bridge._
+- **Why does `AdminApiService` connect `Community 77` to `Community 78`, `Community 79`, `Community 85`, `Community 86`, `Community 88`, `Community 89`, `Community 92`?**
+  _High betweenness centrality (0.015) - this node is a cross-community bridge._
+- **Why does `AdminContentComponent` connect `Community 76` to `Community 77`, `Community 78`, `Community 79`, `Community 88`, `Community 89`?**
+  _High betweenness centrality (0.010) - this node is a cross-community bridge._
+- **What connects `Strict Independence & Read-Only Rules`, `Required Finding Format`, `Multi-Turn Re-Verification` to the rest of the system?**
+  _492 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
   _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**
