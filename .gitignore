@@ -1,0 +1,92 @@
+# ============================================================
+#  .gitignore — familykep
+#  Stack: NestJS 12 (ESM) · TypeScript · Vitest · oxlint
+#  node_modules berada di backend/, jadi pola di bawah tanpa
+#  garis miring depan agar berlaku di semua subfolder.
+# ============================================================
+
+# ---------- Dependencies ----------
+node_modules/
+.pnp
+.pnp.*
+.npm/
+.yarn/
+.yarn/cache
+.yarn/unplugged
+.yarn/install-state.gz
+.pnpm-store/
+
+# ---------- Build output ----------
+dist/
+build/
+out/
+out-tsc/
+*.tsbuildinfo
+.nest/
+.nestjs/
+.angular/
+.svelte-kit/
+.next/
+
+# ---------- Test & coverage ----------
+coverage/
+.nyc_output/
+*.lcov
+vitest-report/
+test-results/
+
+# ---------- Env & secrets ----------
+# OBSERVE_APP_KEY / OBSERVE_APP_SECRET ditulis oleh `npx @nestjs/observe link`
+.env
+.env.*
+!.env.example
+!.env.test.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ---------- Logs ----------
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------- Cache / tooling ----------
+.eslintcache
+.oxlintcache
+.cache/
+.tmp/
+tmp/
+
+# ---------- Database lokal ----------
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.dump
+
+# ---------- OS ----------
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ---------- Editor / IDE ----------
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json.example
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+
+# ---------- graphify ----------
+# Hasil graphify (graph.json, graph.html, GRAPH_REPORT.md).
+# Hook post-commit me-rebuild ini tiap commit.
+# Biarkan di-comment kalau graph ingin dibagikan ke tim.
+# graphify-out/
