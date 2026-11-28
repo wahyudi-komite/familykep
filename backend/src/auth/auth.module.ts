@@ -16,9 +16,7 @@ import { RolesGuard } from './guards/roles.guard.js';
     JwtModule.registerAsync({
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => {
-        const secret =
-          configService.get<string>('JWT_SECRET') ??
-          'dev-only-change-this-secret-key-min-32-chars';
+        const secret = configService.getOrThrow<string>('JWT_SECRET');
         const expiresIn = (configService.get<string>('JWT_EXPIRES_IN') ??
           '8h') as StringValue;
 
@@ -31,6 +29,12 @@ import { RolesGuard } from './guards/roles.guard.js';
   ],
   controllers: [AuthController],
   providers: [AuthService, JwtAuthGuard, RolesGuard],
-  exports: [JwtModule, JwtAuthGuard, RolesGuard, UsersModule, ParticipantsModule],
+  exports: [
+    JwtModule,
+    JwtAuthGuard,
+    RolesGuard,
+    UsersModule,
+    ParticipantsModule,
+  ],
 })
 export class AuthModule {}

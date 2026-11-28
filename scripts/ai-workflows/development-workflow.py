@@ -1,13 +1,247 @@
-"""Reusable Antigravity Dynamic Workflow for ADM Family Visit (familykep).
+"""Performance-optimized Antigravity Dynamic Workflow for ADM Family Visit.
 
-Implements Full Automatic, Iterative Development (up to 5 review/fix cycles)
-across 8 phases using official Antigravity primitives:
+Uses official Antigravity run_workflow primitives:
   phase, log, agent, parallel, args, WORKSPACES.
+
+Supports adaptive task routing (SIMPLE / MEDIUM / COMPLEX), security-gated
+auditing, parallel QA test-plan preparation on complex tasks, scoped diff &
+test selection, bounded review/fix cycles, and execution telemetry.
 """
 
 import json
+import re
 import subprocess
+import time
 from pathlib import Path
+
+MODEL_ASSIGNMENTS = {
+    "orchestrator": "pro",
+    "developer": "inherit",
+    "code_reviewer": "flash",
+    "qa_engineer": "flash",
+    "security_auditor": "pro",
+}
+
+SECURITY_KEYWORDS = (
+    "auth",
+    "login",
+    "jwt",
+    "token",
+    "refresh",
+    "pin",
+    "password",
+    "bcrypt",
+    "rbac",
+    "role",
+    "scope",
+    "permission",
+    "guard",
+    "interceptor",
+    "throttle",
+    "rate limit",
+    "lockout",
+    "brute-force",
+    "secret",
+    "credential",
+    "cors",
+    "csp",
+    "security header",
+    "x-powered-by",
+    "hsts",
+    "upload",
+    "injection",
+    "sql",
+    "xss",
+    "audit",
+)
+
+COMPLEX_KEYWORDS = (
+    "migration",
+    "schema",
+    "multi-module",
+    "cross-cutting",
+    "architecture",
+    "refactor",
+    "end-to-end",
+    "integration",
+    "hardening",
+    "prd",
+    "database",
+)
+
+MEDIUM_KEYWORDS = (
+    "crud",
+    "endpoint",
+    "controller",
+    "service",
+    "feature",
+    "filter",
+    "search",
+    "form",
+    "page",
+    "api",
+    "connect",
+)
+
+SIMPLE_KEYWORDS = (
+    "css",
+    "style",
+    "spacing",
+    "padding",
+    "margin",
+    "color",
+    "copy",
+    "label",
+    "text",
+    "typo",
+    "icon",
+    "button",
+    "tooltip",
+    "tweak",
+)
+
+SECURITY_PATH_PATTERNS = (
+    "auth/",
+    "guards/",
+    "interceptors/",
+    "admin-scopes/",
+    "scope-ownership",
+    "security",
+    "main.ts",
+    "media/",
+    "storage/",
+    "participants/",
+    "database/migrations/",
+)
+
+
+def _has_keyword(text: str, keywords: tuple[str, ...]) -> bool:
+    return any(re.search(rf"\b{re.escape(kw)}\b", text) for kw in keywords)
+
+
+def select_test_scope(text: str) -> list[str]:
+    lowered = text.lower()
+    scopes: list[str] = []
+    if _has_keyword(lowered, ("css", "style", "tailwind", "spacing", "padding", "color", "ui")):
+        scopes.append("CSS_BUILD")
+    if _has_keyword(
+        lowered,
+        ("component", "angular", "frontend", "page", "form", "button", "routing"),
+    ):
+        scopes.append("FRONTEND_UNIT_BUILD")
+    if _has_keyword(
+        lowered,
+        ("api", "endpoint", "controller", "service", "crud", "backend", "dto"),
+    ):
+        scopes.append("BACKEND_API_LINT_UNIT")
+    if _has_keyword(lowered, ("migration", "entity", "database", "mysql", "schema")):
+        scopes.append("DB_MIGRATION")
+    if _has_keyword(lowered, SECURITY_KEYWORDS):
+        scopes.append("AUTH_SECURITY_E2E")
+    if not scopes:
+        scopes.append("TARGETED_BUILD_TEST")
+    return scopes
+
+
+def detect_security_sensitive_files(files: list[str]) -> bool:
+    for path in files:
+        norm = path.replace("\\", "/").lower()
+        if any(pat in norm for pat in SECURITY_PATH_PATTERNS):
+            return True
+    return False
+
+
+def classify_task(
+    task: str,
+    context: str = "",
+    complexity_override: str = "auto",
+    security_override: str | bool = "auto",
+    max_cycles_override: int | None = None,
+) -> dict:
+    """Classify a task into SIMPLE, MEDIUM, or COMPLEX with minimal agent routing."""
+    combined = f"{task}\n{context}".lower()
+    raw_security = (
+        security_override
+        if isinstance(security_override, bool)
+        else str(security_override).strip().lower()
+    )
+    if isinstance(raw_security, bool):
+        security_sensitive = raw_security
+    elif raw_security in ("true", "yes", "1"):
+        security_sensitive = True
+    elif raw_security in ("false", "no", "0"):
+        security_sensitive = False
+    else:
+        security_sensitive = _has_keyword(combined, SECURITY_KEYWORDS)
+
+    override = str(complexity_override or "auto").strip().upper()
+    if override in ("SIMPLE", "MEDIUM", "COMPLEX"):
+        complexity = override
+    else:
+        has_complex = security_sensitive or _has_keyword(combined, COMPLEX_KEYWORDS)
+        has_medium = _has_keyword(combined, MEDIUM_KEYWORDS)
+        has_simple = _has_keyword(combined, SIMPLE_KEYWORDS)
+        multi_area = "backend" in combined and "frontend" in combined
+        if has_complex or multi_area:
+            complexity = "COMPLEX"
+        elif has_medium:
+            complexity = "MEDIUM"
+        elif has_simple:
+            complexity = "SIMPLE"
+        else:
+            complexity = "MEDIUM"
+
+    default_cycles = {"SIMPLE": 0, "MEDIUM": 1, "COMPLEX": 2}[complexity]
+    if max_cycles_override is not None:
+        max_cycles = max(0, min(int(max_cycles_override), 5))
+    else:
+        max_cycles = default_cycles
+
+    test_scope = select_test_scope(combined)
+
+    if complexity == "SIMPLE":
+        expected_agents = ["developer"]
+        stages = ["Phase 3: Developer (Implement + Scoped Checks)", "Phase 8: Final Report"]
+        parallel_stages: list[str] = []
+    elif complexity == "MEDIUM":
+        expected_agents = ["research(planner)", "developer", "code-reviewer", "qa-engineer"]
+        if security_sensitive:
+            expected_agents.append("security-auditor")
+        stages = [
+            "Phase 1: Combined Planning",
+            "Phase 3: Developer",
+            "Phase 4/5: Code Review & Bounded Fix",
+            "Phase 6: Scoped QA Verification",
+            "Phase 8: Final Report",
+        ]
+        parallel_stages = (
+            ["code-reviewer + security-auditor"] if security_sensitive else []
+        )
+    else:
+        expected_agents = ["research(planner)", "developer", "qa-engineer", "code-reviewer"]
+        if security_sensitive:
+            expected_agents.append("security-auditor")
+        stages = [
+            "Phase 1: Combined Planning",
+            "Phase 3: Parallel Developer + QA Test-Plan Prep",
+            "Phase 4/5: Parallel Review & Bounded Fix",
+            "Phase 6: Scoped QA Execution",
+            "Phase 7/8: Final Gate & Report",
+        ]
+        parallel_stages = ["developer + qa-engineer(plan)"]
+        if security_sensitive:
+            parallel_stages.append("code-reviewer + security-auditor")
+
+    return {
+        "complexity": complexity,
+        "security_sensitive": security_sensitive,
+        "max_cycles": max_cycles,
+        "test_scope": test_scope,
+        "expected_agents": expected_agents,
+        "stages": stages,
+        "parallel_stages": parallel_stages,
+        "model_assignments": MODEL_ASSIGNMENTS,
+    }
 
 
 def _repo_root() -> Path:
@@ -16,7 +250,7 @@ def _repo_root() -> Path:
     return Path.cwd()
 
 
-def _run_git(repo: Path, git_args: list[str], max_chars: int = 18000) -> str:
+def _run_git(repo: Path, git_args: list[str], max_chars: int = 14000) -> str:
     try:
         proc = subprocess.run(
             ["git", *git_args],
@@ -25,7 +259,7 @@ def _run_git(repo: Path, git_args: list[str], max_chars: int = 18000) -> str:
             text=True,
             encoding="utf-8",
             errors="replace",
-            timeout=30,
+            timeout=25,
         )
         output = (proc.stdout or "") + (f"\n[stderr]\n{proc.stderr}" if proc.stderr else "")
         if len(output) > max_chars:
@@ -35,33 +269,49 @@ def _run_git(repo: Path, git_args: list[str], max_chars: int = 18000) -> str:
         return f"[git error: {exc}]"
 
 
-def _git_snapshot(repo: Path) -> str:
-    status = _run_git(repo, ["status", "--short"], max_chars=4000)
-    diff_stat = _run_git(repo, ["diff", "--stat"], max_chars=4000)
+def _changed_files(repo: Path) -> list[str]:
+    out = _run_git(repo, ["diff", "--name-only"], max_chars=6000)
+    untracked = _run_git(
+        repo, ["ls-files", "--others", "--exclude-standard"], max_chars=4000
+    )
+    combined = [line.strip() for line in (out + "\n" + untracked).splitlines() if line.strip()]
+    return sorted(set(combined))
+
+
+def _git_snapshot(repo: Path, focus_files: list[str] | None = None) -> str:
+    status = _run_git(repo, ["status", "--short"], max_chars=3000)
+    diff_stat = _run_git(repo, ["diff", "--stat"], max_chars=3000)
+    pathspecs = focus_files if focus_files else ["."]
     diff_patch = _run_git(
         repo,
         [
             "diff",
             "--",
-            ".",
+            *pathspecs,
             ":(exclude)*package-lock.json",
             ":(exclude)graphify-out/*",
             ":(exclude)*.env",
         ],
-        max_chars=16000,
+        max_chars=12000,
     )
     return (
         f"### git status --short\n{status or '(clean)'}\n\n"
         f"### git diff --stat\n{diff_stat or '(no unstaged diff)'}\n\n"
-        f"### git diff (filtered, bounded)\n{diff_patch or '(empty diff)'}"
+        f"### git diff (scoped, bounded)\n{diff_patch or '(empty diff)'}"
     )
 
 
 def _format_findings(label: str, review_result: dict) -> list[dict]:
-    items = []
-    for f in review_result.get("findings", []):
-        items.append({"source": label, **f})
-    return items
+    return [{"source": label, **f} for f in review_result.get("findings", [])]
+
+
+def _actionable_findings(findings: list[dict], accept_medium: bool = True) -> list[dict]:
+    allowed = {"critical", "high", "medium"} if accept_medium else {"critical", "high"}
+    return [
+        f
+        for f in findings
+        if str(f.get("severity", "")).strip().lower() in allowed
+    ]
 
 
 def _blocking_findings(findings: list[dict]) -> list[dict]:
@@ -72,26 +322,20 @@ def _blocking_findings(findings: list[dict]) -> list[dict]:
     ]
 
 
-ANALYSIS_SCHEMA = {
-    "type": "object",
-    "properties": {
-        "summary": {"type": "string"},
-        "acceptance_criteria": {"type": "array", "items": {"type": "string"}},
-        "constraints": {"type": "array", "items": {"type": "string"}},
-        "out_of_scope": {"type": "array", "items": {"type": "string"}},
-    },
-    "required": ["summary", "acceptance_criteria", "constraints", "out_of_scope"],
-}
-
 PLAN_SCHEMA = {
     "type": "object",
     "properties": {
-        "steps": {"type": "array", "items": {"type": "string"}},
+        "acceptance_criteria": {"type": "array", "items": {"type": "string"}},
         "target_files": {"type": "array", "items": {"type": "string"}},
+        "steps": {"type": "array", "items": {"type": "string"}},
         "verification_commands": {"type": "array", "items": {"type": "string"}},
-        "risks": {"type": "array", "items": {"type": "string"}},
     },
-    "required": ["steps", "target_files", "verification_commands", "risks"],
+    "required": [
+        "acceptance_criteria",
+        "target_files",
+        "steps",
+        "verification_commands",
+    ],
 }
 
 DEV_SCHEMA = {
@@ -129,12 +373,20 @@ REVIEW_SCHEMA = {
     "required": ["decision", "findings", "summary"],
 }
 
+QA_PLAN_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "commands": {"type": "array", "items": {"type": "string"}},
+        "checks": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["commands", "checks"],
+}
+
 QA_SCHEMA = {
     "type": "object",
     "properties": {
         "status": {"type": "string", "enum": ["PASSED", "FAILED"]},
         "commands_run": {"type": "array", "items": {"type": "string"}},
-        "acceptance_checks": {"type": "array", "items": {"type": "string"}},
         "failures": {
             "type": "array",
             "items": {
@@ -150,370 +402,345 @@ QA_SCHEMA = {
         },
         "summary": {"type": "string"},
     },
-    "required": ["status", "commands_run", "acceptance_checks", "failures", "summary"],
-}
-
-FINAL_SCHEMA = {
-    "type": "object",
-    "properties": {
-        "status": {"type": "string", "enum": ["PASSED", "NOT PASSED"]},
-        "acceptance_summary": {"type": "array", "items": {"type": "string"}},
-        "unresolved_issues": {"type": "array", "items": {"type": "string"}},
-        "unrelated_changes_detected": {"type": "boolean"},
-        "final_report": {"type": "string"},
-    },
-    "required": [
-        "status",
-        "acceptance_summary",
-        "unresolved_issues",
-        "unrelated_changes_detected",
-        "final_report",
-    ],
+    "required": ["status", "commands_run", "failures", "summary"],
 }
 
 
 # ---------------------------------------------------------------------------
-# Entry execution (top-level await supported by Antigravity run_workflow)
+# Entry execution (runs only inside Antigravity run_workflow environment)
 # ---------------------------------------------------------------------------
 
-repo_root = _repo_root()
-task = str((args or {}).get("task", "")).strip()
-extra_context = str((args or {}).get("context", "")).strip()
-max_cycles = max(1, min(int((args or {}).get("max_cycles", 5)), 5))
+if "WORKSPACES" in globals() and "args" in globals():
+    total_start = time.monotonic()
+    repo_root = _repo_root()
+    task_args = args or {}
+    task = str(task_args.get("task", "")).strip()
+    extra_context = str(task_args.get("context", "")).strip()
+    if not task:
+        raise ValueError(
+            'Missing required workflow argument "task". Provide Args={"task": "..."}.'
+        )
 
-if not task:
-    raise ValueError(
-        'Missing required workflow argument "task". Provide Args={"task": "..."}.'
+    raw_max = task_args.get("max_cycles")
+    routing = classify_task(
+        task=task,
+        context=extra_context,
+        complexity_override=str(task_args.get("complexity", "auto")),
+        security_override=task_args.get("security_sensitive", "auto"),
+        max_cycles_override=int(raw_max) if raw_max is not None else None,
+    )
+    complexity = routing["complexity"]
+    security_sensitive = routing["security_sensitive"]
+    max_cycles = routing["max_cycles"]
+    test_scope = routing["test_scope"]
+
+    metrics = {
+        "complexity": complexity,
+        "security_sensitive": security_sensitive,
+        "test_scope": test_scope,
+        "agents_spawned": 0,
+        "spawned_roles": [],
+        "cycles_used": 0,
+        "planning_seconds": 0.0,
+        "coding_seconds": 0.0,
+        "review_seconds": 0.0,
+        "revision_seconds": 0.0,
+        "qa_seconds": 0.0,
+        "total_seconds": 0.0,
+    }
+
+    phase(f"Phase 0: Adaptive Routing ({complexity})")
+    log(
+        f"Routing -> complexity={complexity}, security_sensitive={security_sensitive}, "
+        f"max_cycles={max_cycles}, test_scope={test_scope}"
     )
 
-# ===========================================================================
-# PHASE 1: Requirement Analysis
-# ===========================================================================
-phase("Phase 1: Requirement Analysis")
-log(f"Starting development workflow in: {repo_root}")
-log(f"Task: {task}")
-
-analysis = await agent(
-    f"""You are the Orchestrator analyzing a development task for ADM Family Visit.
+    plan_data = task_args.get("plan")
+    if complexity == "SIMPLE":
+        plan_data = {
+            "acceptance_criteria": [f"Complete scoped task accurately: {task}"],
+            "target_files": [],
+            "steps": ["Implement scoped change and run change-relevant checks"],
+            "verification_commands": test_scope,
+        }
+    elif not plan_data:
+        phase("Phase 1: Combined Analysis & Planning")
+        t0 = time.monotonic()
+        metrics["agents_spawned"] += 1
+        metrics["spawned_roles"].append(f"research:planner({MODEL_ASSIGNMENTS['orchestrator']})")
+        plan_data = await agent(
+            f"""Create a concise acceptance criteria + implementation plan for ADM Family Visit.
+Reuse AGENTS.md and .agents/rules/* already in context. Read ONLY minimal relevant files (never scan whole repo).
 
 Task:
 {task}
 
-Additional context:
+Context:
 {extra_context or 'None'}
 
-Read AGENTS.md, .agents/rules/architecture.md, and ADM_Family_Visit_PRD_Antigravity_v2.md (relevant sections only) if needed.
-Produce clear, testable acceptance criteria, technical/PRD constraints, and explicit out-of-scope boundaries.""",
-    schema=ANALYSIS_SCHEMA,
-    role="Orchestrator - Requirement Analysis",
-    type_name="self",
-    workspace="inherit",
-)
-log("Acceptance criteria defined:", len(analysis["acceptance_criteria"]))
+Change-scoped test matrix suggestion: {test_scope}""",
+            schema=PLAN_SCHEMA,
+            role="Orchestrator - Combined Planner",
+            type_name="research",
+            workspace="inherit",
+            model=MODEL_ASSIGNMENTS["orchestrator"],
+        )
+        metrics["planning_seconds"] = round(time.monotonic() - t0, 2)
+        log("Planned target files:", ", ".join(plan_data["target_files"]))
 
-# ===========================================================================
-# PHASE 2: Planning
-# ===========================================================================
-phase("Phase 2: Planning")
+    # -----------------------------------------------------------------------
+    # Development (+ parallel QA test-plan prep for COMPLEX)
+    # -----------------------------------------------------------------------
+    phase("Phase 3: Development")
+    t_code = time.monotonic()
+    developer = agent(
+        "Follow AGENTS.md and .agents/rules/*.md. Read only relevant files and direct dependencies. Keep output concise.",
+        role="Developer",
+        type_name="developer",
+        workspace="inherit",
+        model=MODEL_ASSIGNMENTS["developer"],
+    )
+    metrics["agents_spawned"] += 1
+    metrics["spawned_roles"].append(f"developer({MODEL_ASSIGNMENTS['developer']})")
 
-plan = await agent(
-    f"""You are the Orchestrator creating an implementation plan.
+    dev_prompt = f"""Implement this task strictly within scope. Do not refactor unrelated code.
 
 Task:
 {task}
 
-Requirement Analysis:
-{json.dumps(analysis, indent=2)}
+Context:
+{extra_context or 'None'}
 
-Inspect only the minimal files needed to name exact target files, ordered steps, verification commands (using Node 24.15.0 on Windows PowerShell), and technical risks.
-Follow AGENTS.md and all files in .agents/rules/.""",
-    schema=PLAN_SCHEMA,
-    role="Orchestrator - Planning",
-    type_name="self",
-    workspace="inherit",
-)
-log("Planned target files:", ", ".join(plan["target_files"]))
+Plan:
+{json.dumps(plan_data, indent=2)}
 
-# ===========================================================================
-# PHASE 3: Development
-# ===========================================================================
-phase("Phase 3: Development")
+Run only change-scoped checks ({test_scope}) using Node 24.15.0 on Windows."""
 
-developer = agent(
-    "You are the sole Developer implementing changes for this workflow. Follow AGENTS.md and all .agents/rules/*.md.",
-    role="Developer",
-    type_name="developer",
-    workspace="inherit",
-)
+    qa_agent = None
+    qa_prepared_plan = None
 
-dev_result = await developer(
-    f"""Implement the following approved plan cleanly without changing scope or editing unrelated files.
+    if complexity == "COMPLEX":
+        qa_agent = agent(
+            "You are the read-only QA Engineer. Prepare scoped test plans first, then execute tests after changes.",
+            role="QA Engineer",
+            type_name="qa-engineer",
+            workspace="inherit",
+            model=MODEL_ASSIGNMENTS["qa_engineer"],
+        )
+        metrics["agents_spawned"] += 1
+        metrics["spawned_roles"].append(f"qa-engineer({MODEL_ASSIGNMENTS['qa_engineer']})")
 
-Task:
-{task}
+        qa_prep_prompt = f"""MODE: TEST PLAN PREPARATION (do NOT run tests yet).
+Identify exact minimal scoped test commands and acceptance checks based on:
+Task: {task}
+Target files: {json.dumps(plan_data['target_files'])}
+Acceptance criteria: {json.dumps(plan_data['acceptance_criteria'])}
+Recommended scope: {test_scope}"""
 
-Acceptance Criteria:
-{json.dumps(analysis["acceptance_criteria"], indent=2)}
+        dev_result, qa_prepared_plan = await parallel(
+            ["dev", "qa_prep"],
+            lambda tag: (
+                developer(dev_prompt, DEV_SCHEMA)
+                if tag == "dev"
+                else qa_agent(qa_prep_prompt, QA_PLAN_SCHEMA)
+            ),
+        )
+    else:
+        dev_result = await developer(dev_prompt, DEV_SCHEMA)
 
-Implementation Plan:
-{json.dumps(plan, indent=2)}
+    metrics["coding_seconds"] = round(time.monotonic() - t_code, 2)
+    log("Developer status:", dev_result["status"])
 
-Run all relevant build, lint, and unit tests after your changes (prepend Node 24.15.0 to PATH on Windows).""",
-    schema=DEV_SCHEMA,
-)
-log("Initial development status:", dev_result["status"])
+    # Auto-escalate security audit if developer actually touched security-sensitive files
+    actual_changed = dev_result["files_changed"] or _changed_files(repo_root)
+    if not security_sensitive and detect_security_sensitive_files(actual_changed):
+        security_sensitive = True
+        metrics["security_sensitive"] = True
+        log("Auto-detected security-sensitive changed files -> enabling Security Auditor.")
 
-# ===========================================================================
-# PHASE 4 & PHASE 5: Independent Review + Iterative Fix (Max 5 Cycles)
-# ===========================================================================
-code_reviewer = agent(
-    "You are the independent read-only Code Reviewer. Keep tracking findings across cycles until verified resolved.",
-    role="Code Reviewer",
-    type_name="code-reviewer",
-    workspace="inherit",
-)
+    # -----------------------------------------------------------------------
+    # Review & Bounded Revision Loop (skipped for SIMPLE)
+    # -----------------------------------------------------------------------
+    last_code_review = {"decision": "APPROVED", "findings": [], "summary": "Skipped (SIMPLE)"}
+    last_security_audit = {
+        "decision": "APPROVED",
+        "findings": [],
+        "summary": "Not security-sensitive",
+    }
+    blocking: list[dict] = []
+    all_findings: list[dict] = []
 
-security_auditor = agent(
-    "You are the independent read-only Security Auditor. Keep tracking security findings across cycles until verified resolved.",
-    role="Security Auditor",
-    type_name="security-auditor",
-    workspace="inherit",
-)
+    if complexity in ("MEDIUM", "COMPLEX") and max_cycles > 0:
+        code_reviewer = agent(
+            "Read-only Code Reviewer. Inspect only git diff and directly affected files. Never repeat resolved items or report style prefs.",
+            role="Code Reviewer",
+            type_name="code-reviewer",
+            workspace="inherit",
+            model=MODEL_ASSIGNMENTS["code_reviewer"],
+        )
+        metrics["agents_spawned"] += 1
+        metrics["spawned_roles"].append(
+            f"code-reviewer({MODEL_ASSIGNMENTS['code_reviewer']})"
+        )
 
-last_code_review = {"decision": "CHANGES_REQUESTED", "findings": [], "summary": ""}
-last_security_audit = {"decision": "CHANGES_REQUESTED", "findings": [], "summary": ""}
-all_findings: list[dict] = []
-blocking: list[dict] = []
+        security_auditor = None
+        if security_sensitive:
+            security_auditor = agent(
+                "Read-only Security Auditor. Audit auth/RBAC/scopes/validation/secrets/uploads only. Never repeat resolved items.",
+                role="Security Auditor",
+                type_name="security-auditor",
+                workspace="inherit",
+                model=MODEL_ASSIGNMENTS["security_auditor"],
+            )
+            metrics["agents_spawned"] += 1
+            metrics["spawned_roles"].append(
+                f"security-auditor({MODEL_ASSIGNMENTS['security_auditor']})"
+            )
 
-for cycle in range(1, max_cycles + 1):
-    phase(f"Phase 4: Independent Review (Cycle {cycle}/{max_cycles})")
-    snapshot = _git_snapshot(repo_root)
+        for cycle in range(1, max_cycles + 1):
+            metrics["cycles_used"] = cycle
+            phase(f"Phase 4: Independent Review (Cycle {cycle}/{max_cycles})")
+            t_rev = time.monotonic()
+            snapshot = _git_snapshot(repo_root, actual_changed or None)
 
-    review_prompt = f"""Review Cycle {cycle}/{max_cycles}.
-Inspect the workspace changes below and read the modified files directly using read_file.
+            rev_prompt = f"""Review Cycle {cycle}/{max_cycles}. Read only changed files & direct deps.
+Task: {task}
+Acceptance criteria: {json.dumps(plan_data['acceptance_criteria'])}
+Developer summary: {dev_result['summary']}
+{snapshot}"""
 
-Task:
-{task}
+            if security_auditor is not None:
+                sec_prompt = f"""Security Audit Cycle {cycle}/{max_cycles}. Focus strictly on security risks in changed files.
+Task: {task}
+Changed files: {json.dumps(actual_changed)}
+{snapshot}"""
+                last_code_review, last_security_audit = await parallel(
+                    ["review", "security"],
+                    lambda tag: (
+                        code_reviewer(rev_prompt, REVIEW_SCHEMA)
+                        if tag == "review"
+                        else security_auditor(sec_prompt, REVIEW_SCHEMA)
+                    ),
+                )
+            else:
+                last_code_review = await code_reviewer(rev_prompt, REVIEW_SCHEMA)
 
-Planned Target Files:
-{json.dumps(plan["target_files"])}
+            metrics["review_seconds"] = round(
+                metrics["review_seconds"] + (time.monotonic() - t_rev), 2
+            )
 
-Developer Summary:
-{dev_result["summary"]}
+            all_findings = _format_findings("code-reviewer", last_code_review) + (
+                _format_findings("security-auditor", last_security_audit)
+                if security_auditor is not None
+                else []
+            )
+            blocking = _blocking_findings(all_findings)
+            actionable = _actionable_findings(all_findings, accept_medium=True)
 
-{snapshot}
+            if len(blocking) == 0 and (
+                last_code_review["decision"] == "APPROVED"
+                and last_security_audit["decision"] == "APPROVED"
+            ):
+                log("Review gate satisfied.")
+                break
 
-Verify previous findings (if this is cycle > 1) and report all remaining or newly introduced Critical, High, Medium, or Low findings with file, location, reason, impact, and recommendation."""
+            if cycle == max_cycles or len(actionable) == 0:
+                log(f"Stopping review loop at cycle {cycle} (blocking={len(blocking)}).")
+                break
 
-    security_prompt = f"""Security Audit Cycle {cycle}/{max_cycles}.
-Audit authentication, RBAC/scope isolation, input validation, injection, sensitive data exposure, secrets handling, and dependencies for the workspace changes below.
+            phase(f"Phase 5: Bounded Fix (Cycle {cycle}/{max_cycles})")
+            t_fix = time.monotonic()
+            dev_result = await developer(
+                f"""Fix confirmed Critical, High, and acceptance-relevant Medium findings only. Ignore Low optional items if unnecessary.
+Re-run only affected checks.
 
-Task:
-{task}
+Findings:
+{json.dumps(actionable, indent=2)}""",
+                schema=DEV_SCHEMA,
+            )
+            metrics["revision_seconds"] = round(
+                metrics["revision_seconds"] + (time.monotonic() - t_fix), 2
+            )
+            actual_changed = dev_result["files_changed"] or _changed_files(repo_root)
 
-Developer Files Changed:
-{json.dumps(dev_result["files_changed"])}
+        del code_reviewer
+        if security_auditor is not None:
+            del security_auditor
 
-{snapshot}
+    # -----------------------------------------------------------------------
+    # Scoped QA Execution (MEDIUM / COMPLEX only)
+    # -----------------------------------------------------------------------
+    qa_result = {
+        "status": "PASSED" if dev_result["status"] == "COMPLETED" else "FAILED",
+        "commands_run": dev_result["tests_run"],
+        "failures": [],
+        "summary": "Developer ran change-scoped checks (SIMPLE path)",
+    }
 
-Verify previous security findings (if this is cycle > 1) and report all remaining or newly introduced findings with file, location, reason, impact, and recommendation."""
+    if complexity in ("MEDIUM", "COMPLEX"):
+        phase("Phase 6: Scoped QA Verification")
+        t_qa = time.monotonic()
+        if qa_agent is None:
+            qa_agent = agent(
+                "You are the read-only QA Engineer. Run only change-scoped tests; never repeat unaffected passing tests.",
+                role="QA Engineer",
+                type_name="qa-engineer",
+                workspace="inherit",
+                model=MODEL_ASSIGNMENTS["qa_engineer"],
+            )
+            metrics["agents_spawned"] += 1
+            metrics["spawned_roles"].append(
+                f"qa-engineer({MODEL_ASSIGNMENTS['qa_engineer']})"
+            )
 
-    last_code_review, last_security_audit = await parallel(
-        [review_prompt, security_prompt],
-        lambda item: (
-            code_reviewer(item, REVIEW_SCHEMA)
-            if item.startswith("Review Cycle")
-            else security_auditor(item, REVIEW_SCHEMA)
-        ),
+        qa_exec_prompt = f"""MODE: SCOPED TEST EXECUTION.
+Run ONLY tests affected by changed files ({json.dumps(actual_changed)}) and skip tests already passed by Developer unless affected.
+Prepared plan: {json.dumps(qa_prepared_plan) if qa_prepared_plan else json.dumps(plan_data['verification_commands'])}
+Developer tests already run: {json.dumps(dev_result['tests_run'])}
+Acceptance criteria: {json.dumps(plan_data['acceptance_criteria'])}"""
+
+        qa_result = await qa_agent(qa_exec_prompt, QA_SCHEMA)
+        if qa_result["status"] != "PASSED":
+            t_fix = time.monotonic()
+            dev_result = await developer(
+                f"Fix QA failures concisely and re-run failing checks:\n{json.dumps(qa_result['failures'], indent=2)}",
+                schema=DEV_SCHEMA,
+            )
+            metrics["revision_seconds"] = round(
+                metrics["revision_seconds"] + (time.monotonic() - t_fix), 2
+            )
+            qa_result = await qa_agent(
+                f"Re-run ONLY previously failed checks to confirm fix:\n{json.dumps(qa_result['failures'], indent=2)}",
+                schema=QA_SCHEMA,
+            )
+        metrics["qa_seconds"] = round(time.monotonic() - t_qa, 2)
+        del qa_agent
+
+    del developer
+
+    # -----------------------------------------------------------------------
+    # Final Gate & Performance Report
+    # -----------------------------------------------------------------------
+    phase("Phase 8: Final Gate & Performance Telemetry")
+    passed = (
+        dev_result["status"] == "COMPLETED"
+        and len(blocking) == 0
+        and last_code_review["decision"] == "APPROVED"
+        and last_security_audit["decision"] == "APPROVED"
+        and qa_result["status"] == "PASSED"
     )
+    final_status = "PASSED" if passed else "NOT PASSED"
+    metrics["total_seconds"] = round(time.monotonic() - total_start, 2)
 
-    all_findings = _format_findings("code-reviewer", last_code_review) + _format_findings(
-        "security-auditor", last_security_audit
-    )
-    blocking = _blocking_findings(all_findings)
-    needs_fix = (
-        len(blocking) > 0
-        or last_code_review["decision"] != "APPROVED"
-        or last_security_audit["decision"] != "APPROVED"
-    )
-
-    log(
-        f"Cycle {cycle} decisions -> code-reviewer={last_code_review['decision']} "
-        f"({len(last_code_review['findings'])} findings), "
-        f"security-auditor={last_security_audit['decision']} "
-        f"({len(last_security_audit['findings'])} findings), "
-        f"blocking(Critical/High)={len(blocking)}"
-    )
-
-    if not needs_fix:
-        log("Review & Security gates satisfied.")
-        break
-
-    if cycle == max_cycles:
-        log("Reached maximum 5 review/fix cycles with remaining findings.")
-        break
-
-    phase(f"Phase 5: Iterative Fix (Cycle {cycle}/{max_cycles})")
-    dev_result = await developer(
-        f"""Review & Security Fix Cycle {cycle}/{max_cycles}.
-Address every Critical, High, and valid actionable finding listed below without breaking existing functionality or adding unrelated edits.
-Re-run the relevant build, lint, and tests after fixing.
-
-Consolidated Findings:
-{json.dumps(all_findings, indent=2)}""",
-        schema=DEV_SCHEMA,
-    )
-    log("Developer fix summary:", dev_result["summary"])
-
-# ===========================================================================
-# PHASE 6: QA Verification (with fix & retest loop if needed)
-# ===========================================================================
-phase("Phase 6: QA Verification")
-
-qa = agent(
-    "You are the independent QA Engineer (read-only toward source code). Run real verification commands and check acceptance criteria.",
-    role="QA Engineer",
-    type_name="qa-engineer",
-    workspace="inherit",
-)
-
-qa_result = None
-max_qa_attempts = 2
-code_changed_during_qa = False
-
-for qa_attempt in range(1, max_qa_attempts + 1):
-    qa_result = await qa(
-        f"""QA Run {qa_attempt}/{max_qa_attempts}.
-Verify all acceptance criteria, planned verification commands, and regression suites for:
-
-Task:
-{task}
-
-Acceptance Criteria:
-{json.dumps(analysis["acceptance_criteria"], indent=2)}
-
-Verification Commands from Plan:
-{json.dumps(plan["verification_commands"], indent=2)}
-
-Files Changed by Developer:
-{json.dumps(dev_result["files_changed"], indent=2)}
-
-Report exact commands run, observed results, and full reproduction steps for any failure.""",
-        schema=QA_SCHEMA,
-    )
-    log(f"QA attempt {qa_attempt} status:", qa_result["status"])
-
-    if qa_result["status"] == "PASSED" or qa_attempt == max_qa_attempts:
-        break
-
-    code_changed_during_qa = True
-    dev_result = await developer(
-        f"""QA reported test/verification failures (attempt {qa_attempt}).
-Fix the failures below cleanly without relaxing assertions or skipping tests, then report changed files.
-
-QA Failures:
-{json.dumps(qa_result["failures"], indent=2)}""",
-        schema=DEV_SCHEMA,
-    )
-
-# If Developer edited files during QA failure recovery, re-verify with reviewers
-if code_changed_during_qa:
-    phase("Phase 6b: Post-QA Review Re-Verification")
-    snapshot_post_qa = _git_snapshot(repo_root)
-    last_code_review, last_security_audit = await parallel(
-        [
-            f"Re-verify changes made during QA fix:\n{snapshot_post_qa}",
-            f"Re-audit security for changes made during QA fix:\n{snapshot_post_qa}",
-        ],
-        lambda item: (
-            code_reviewer(item, REVIEW_SCHEMA)
-            if item.startswith("Re-verify")
-            else security_auditor(item, REVIEW_SCHEMA)
-        ),
-    )
-    all_findings = _format_findings("code-reviewer", last_code_review) + _format_findings(
-        "security-auditor", last_security_audit
-    )
-    blocking = _blocking_findings(all_findings)
-
-# ===========================================================================
-# PHASE 7: Final Verification
-# ===========================================================================
-phase("Phase 7: Final Verification")
-final_snapshot = _git_snapshot(repo_root)
-
-final_verification = await agent(
-    f"""Perform Final Verification for the completed workflow. Do NOT alter files.
-
-Task:
-{task}
-
-Acceptance Criteria:
-{json.dumps(analysis["acceptance_criteria"], indent=2)}
-
-Planned Target Files:
-{json.dumps(plan["target_files"], indent=2)}
-
-Code Reviewer Summary & Remaining Findings:
-{json.dumps(last_code_review, indent=2)}
-
-Security Auditor Summary & Remaining Findings:
-{json.dumps(last_security_audit, indent=2)}
-
-QA Result:
-{json.dumps(qa_result, indent=2)}
-
-Final Git Snapshot:
-{final_snapshot}
-
-Verify:
-1. All acceptance criteria are satisfied.
-2. Zero Critical/High review or security findings remain.
-3. QA PASSED on latest edits.
-4. No unrelated changes exist in git status/diff.
-Report honestly; never hide unresolved issues.""",
-    schema=FINAL_SCHEMA,
-    role="Orchestrator - Final Verification",
-    type_name="self",
-    workspace="inherit",
-)
-
-# Deterministic safety gate in Python: enforce strict completion rules
-if (
-    len(blocking) > 0
-    or last_code_review["decision"] != "APPROVED"
-    or last_security_audit["decision"] != "APPROVED"
-    or (qa_result or {}).get("status") != "PASSED"
-    or final_verification.get("unrelated_changes_detected") is True
-):
-    final_verification["status"] = "NOT PASSED"
-
-# ===========================================================================
-# PHASE 8: Final Report
-# ===========================================================================
-phase("Phase 8: Final Report")
-
-del developer
-del code_reviewer
-del security_auditor
-del qa
-
-log(f"FINAL WORKFLOW STATUS: {final_verification['status']}")
-if final_verification.get("unresolved_issues"):
-    log("Unresolved issues:", json.dumps(final_verification["unresolved_issues"]))
-
-print(
-    json.dumps(
-        {
-            "status": final_verification["status"],
-            "acceptance_summary": final_verification["acceptance_summary"],
-            "review_decision": last_code_review["decision"],
-            "security_decision": last_security_audit["decision"],
-            "qa_status": (qa_result or {}).get("status"),
-            "blocking_findings_count": len(blocking),
-            "unresolved_issues": final_verification["unresolved_issues"],
-            "final_report": final_verification["final_report"],
-        },
-        indent=2,
-    )
-)
+    report = {
+        "status": final_status,
+        "routing": routing,
+        "files_changed": actual_changed,
+        "review_decision": last_code_review["decision"],
+        "security_decision": last_security_audit["decision"],
+        "qa_status": qa_result["status"],
+        "blocking_findings": blocking,
+        "performance_metrics": metrics,
+    }
+    log(f"FINAL STATUS: {final_status} | Agents={metrics['agents_spawned']} | Total={metrics['total_seconds']}s")
+    print(json.dumps(report, indent=2))

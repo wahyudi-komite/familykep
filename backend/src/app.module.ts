@@ -14,6 +14,7 @@ import { JwtAuthGuard } from './auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from './auth/guards/roles.guard.js';
 import { BatchesModule } from './batches/batches.module.js';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter.js';
+import { validateEnvironment } from './config/env.validation.js';
 import { ContentResolutionModule } from './content-resolution/content-resolution.module.js';
 import { buildDatabaseOptions } from './database/database.config.js';
 import { EventContentModule } from './event-content/event-content.module.js';
@@ -33,6 +34,7 @@ import { UsersModule } from './users/users.module.js';
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: ['.env', '.env.local'],
+      validate: validateEnvironment,
     }),
     ThrottlerModule.forRoot([
       {
