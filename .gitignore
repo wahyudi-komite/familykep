@@ -87,12 +87,12 @@ $RECYCLE.BIN/
 
 # ---------- graphify ----------
 # Artefak hasil graphify. Di-rebuild ulang setiap commit oleh hook
-# post-commit, jadi kalau di-commit akan menghasilkan diff ratusan KB
-# setiap kali (graph.json ~327K, graph.html ~354K).
-# Tiap developer cukup menjalankan /graphify sekali di lokal.
-graphify-out/
-
-# Kalau nanti ingin membagikan ringkasan ke tim, buka dua baris ini
-# (dan hapus baris "graphify-out/" di atas):
-# graphify-out/*
-# !graphify-out/GRAPH_REPORT.md
+# post-commit, jadi graph.json (~327K) dan graph.html (~354K) tidak
+# di-commit — tiap developer cukup jalankan `graphify update .` di lokal.
+#
+# Pengecualian: GRAPH_REPORT.md ikut di-commit karena isinya ringkasan
+# arsitektur yang berguna dibaca langsung setelah clone.
+# Catatan: hook menulis ulang baris "Built from commit: <hash>", jadi
+# file ini akan tampil sebagai modified setelah setiap commit.
+graphify-out/*
+!graphify-out/GRAPH_REPORT.md
