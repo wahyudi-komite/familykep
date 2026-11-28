@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `dfcf3bd8`
+- Built from commit: `f6cf0e30`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -258,7 +258,7 @@ Cohesion: 0.50
 Nodes (3): class-validator DTOs, Schemas (Zod shown), Validation in Nest 12
 
 ## Knowledge Gaps
-- **347 isolated node(s):** `Rules that matter`, `Pick the setup`, `How it fits together`, `Password sign-in`, `Sessions (browser apps)` (+342 more)
+- **347 isolated node(s):** `$schema`, `typescript/no-explicit-any`, `typescript/no-floating-promises`, `node`, `$schema` (+342 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -269,7 +269,7 @@ _Questions this graph is uniquely positioned to answer:_
   _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **Why does `architect` connect `Community 2` to `Community 5`?**
   _High betweenness centrality (0.004) - this node is a cross-community bridge._
-- **What connects `Rules that matter`, `Pick the setup`, `How it fits together` to the rest of the system?**
+- **What connects `$schema`, `typescript/no-explicit-any`, `typescript/no-floating-promises` to the rest of the system?**
   _347 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
   _Cohesion score 0.06896551724137931 - nodes in this community are weakly interconnected._
