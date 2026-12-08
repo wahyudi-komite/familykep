@@ -1,86 +1,14 @@
 @if (authService.user(); as user) {
-  <div class="shell">
-    <header class="topbar">
-      <div>
-        <span class="eyebrow">ADM Family Visit</span>
-        <h1>Halo, {{ user.name }}</h1>
-      </div>
-      <div class="actions">
-        <a routerLink="/change-password">Ganti password</a>
-        <button type="button" (click)="logout()">Keluar</button>
-      </div>
-    </header>
-
-    <main>
-      <section class="hero">
-        <div>
-          <span class="badge">{{ user.role.name }}</span>
-          <h2>Autentikasi berhasil</h2>
-          <p>
-            Sesi Anda menggunakan cookie <code>httpOnly</code> dan token akses
-            berumur pendek. Tidak ada token yang disimpan di
-            <code>localStorage</code>.
-          </p>
-        </div>
-        <dl class="session-meta">
-          <div>
-            <dt>Username</dt>
-            <dd>{{ user.username }}</dd>
-          </div>
-          <div>
-            <dt>Login terakhir</dt>
-            <dd>{{ user.lastLoginAt | date: 'dd MMM yyyy, HH:mm' }}</dd>
-          </div>
-          <div>
-            <dt>Total login</dt>
-            <dd>{{ user.loginCount }}x</dd>
-          </div>
-        </dl>
-      </section>
-
-      <section class="grid">
-        <article class="card">
-          <h3>Role</h3>
-          <p class="value">{{ user.role.name }}</p>
-          <p class="muted">{{ user.role.description || 'Tanpa deskripsi' }}</p>
-        </article>
-
-        <article class="card">
-          <h3>Permission</h3>
-          @if (user.permissions.length === 0) {
-            <p class="muted">Tidak ada permission eksplisit.</p>
-          } @else {
-            <ul class="chips">
-              @for (permission of user.permissions; track permission) {
-                <li>{{ permission }}</li>
-              }
-            </ul>
-          }
-        </article>
-
-        <article class="card">
-          <h3>Status akun</h3>
-          <p class="value">{{ user.isActive ? 'Aktif' : 'Nonaktif' }}</p>
-          <p class="muted">
-            @if (user.cpasswd === 0) {
-              Password masih default — segera ganti.
-            } @else {
-              Password sudah diperbarui.
-            }
-          </p>
-        </article>
-      </section>
-
-      <section class="card checklist">
-        <h3>Fondasi keamanan yang aktif</h3>
-        <ul>
-          <li>Cookie access &amp; refresh token httpOnly, SameSite lax.</li>
-          <li>Rotasi refresh token pada setiap <code>/auth/refresh</code>.</li>
-          <li>Rate limit login 10 permintaan/menit per IP.</li>
-          <li>Global JWT guard + permission guard.</li>
-          <li>Validasi DTO dengan whitelist dan transform.</li>
-        </ul>
-      </section>
-    </main>
-  </div>
+  @if (viewport.isMobile()) {
+    <app-home-mobile
+      [user]="user"
+      (logoutRequested)="logout()"
+      (refreshRequested)="syncSession()"
+    />
+  } @else {
+    <app-home-desktop
+      [user]="user"
+      (logoutRequested)="logout()"
+    />
+  }
 }

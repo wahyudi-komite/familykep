@@ -1,0 +1,12 @@
+{
+  "runs": [
+    {
+      "date": "2026-12-08T14:21:59.325116+00:00",
+      "input_tokens": 2600,
+      "output_tokens": 3400,
+      "files": 62
+    }
+  ],
+  "total_input_tokens": 2600,
+  "total_output_tokens": 3400
+}

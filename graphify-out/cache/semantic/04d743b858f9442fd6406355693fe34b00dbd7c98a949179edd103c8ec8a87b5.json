@@ -1,0 +1,1 @@
+{"nodes": [{"id": "environment_prod_config", "label": "Production Environment (apiBaseUrl /api/v1)", "file_type": "code", "source_file": "frontend/src/environments/environment.production.ts", "source_location": "1-4", "source_url": null, "captured_at": null, "author": null, "contributor": null}], "edges": [], "hyperedges": []}

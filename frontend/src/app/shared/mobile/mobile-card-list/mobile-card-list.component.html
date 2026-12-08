@@ -1,0 +1,39 @@
+@if (items().length === 0) {
+  <div class="empty-card">
+    <p>{{ emptyMessage() }}</p>
+  </div>
+} @else {
+  <ul class="card-list">
+    @for (item of items(); track item.id) {
+      <li class="list-card">
+        <div class="card-main">
+          <div class="card-top">
+            <span class="card-title">{{ item.title }}</span>
+            @if (item.badge) {
+              <span class="card-badge">{{ item.badge }}</span>
+            }
+          </div>
+          @if (item.subtitle) {
+            <p class="card-subtitle">{{ item.subtitle }}</p>
+          }
+          @if (item.meta) {
+            <span class="card-meta">{{ item.meta }}</span>
+          }
+        </div>
+
+        <button
+          type="button"
+          class="more-btn"
+          [attr.aria-label]="'Aksi untuk ' + item.title"
+          (click)="actionClicked.emit(item)"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="5" r="2" />
+            <circle cx="12" cy="12" r="2" />
+            <circle cx="12" cy="19" r="2" />
+          </svg>
+        </button>
+      </li>
+    }
+  </ul>
+}

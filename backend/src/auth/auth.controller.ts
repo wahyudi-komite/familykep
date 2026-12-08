@@ -68,6 +68,7 @@ export class AuthController {
   }
 
   @Get('me')
+  @Throttle({ default: { limit: 60, ttl: 60000 } })
   getMe(@CurrentUser() user: AuthenticatedUser): AuthenticatedUser {
     return user;
   }
@@ -75,6 +76,7 @@ export class AuthController {
   @Public()
   @Post('logout')
   @HttpCode(HttpStatus.OK)
+  @Throttle({ default: { limit: 10, ttl: 60000 } })
   logout(@Res({ passthrough: true }) response: Response): { message: string } {
     const runtime = getAuthRuntimeConfig(this.configService);
     const options = getClearCookieOptions(runtime);

@@ -1,0 +1,319 @@
+<div class="mobile-app-shell">
+  <!-- Sticky Top App Bar (56px) -->
+  <header class="mobile-top-bar">
+    <div class="top-bar-left">
+      @if (activeTab() !== 'beranda') {
+        <button
+          type="button"
+          class="icon-btn"
+          aria-label="Kembali ke Beranda"
+          (click)="selectTab('beranda')"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+      }
+      <h1 class="top-bar-title">{{ pageTitle() }}</h1>
+    </div>
+
+    <button
+      type="button"
+      class="avatar-btn"
+      aria-label="Menu profil"
+      (click)="profileSheetOpen.set(true)"
+    >
+      <span>{{ userInitials() }}</span>
+    </button>
+  </header>
+
+  <!-- Independent Scrollable Content Area -->
+  <main class="mobile-scroll-content">
+    @switch (activeTab()) {
+      @case ('beranda') {
+        <section class="mobile-hero">
+          <span class="hero-badge">{{ user().role.name }}</span>
+          <h2>Halo, {{ user().name }}</h2>
+          <p>
+            Sesi aktif menggunakan cookie <code>httpOnly</code> yang aman tanpa
+            penyimpanan token di <code>localStorage</code>.
+          </p>
+
+          <dl class="hero-stats">
+            <div>
+              <dt>Username</dt>
+              <dd>{{ user().username }}</dd>
+            </div>
+            <div>
+              <dt>Total Login</dt>
+              <dd>{{ user().loginCount }}x</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="summary-stack">
+          <article class="m-card">
+            <div class="m-card-row">
+              <div>
+                <span class="m-label">Status Akun</span>
+                <p class="m-value">
+                  {{ user().isActive ? 'Aktif' : 'Nonaktif' }}
+                </p>
+              </div>
+              <span
+                class="status-pill"
+                [class.warn]="user().cpasswd === 0"
+              >
+                {{
+                  user().cpasswd === 0
+                    ? 'Perlu ganti password'
+                    : 'Password diperbarui'
+                }}
+              </span>
+            </div>
+          </article>
+
+          <article class="m-card">
+            <span class="m-label">Login Terakhir</span>
+            <p class="m-value-sm">
+              {{
+                user().lastLoginAt
+                  ? (user().lastLoginAt | date: 'dd MMM yyyy, HH:mm')
+                  : 'Baru saja'
+              }}
+            </p>
+          </article>
+
+          <article class="m-card">
+            <div class="m-card-row">
+              <div>
+                <span class="m-label">Hak Akses Aktif</span>
+                <p class="m-value">{{ user().permissions.length }} Izin</p>
+              </div>
+              <button
+                type="button"
+                class="text-action-btn"
+                (click)="selectTab('akses')"
+              >
+                Lihat
+              </button>
+            </div>
+          </article>
+        </section>
+      }
+
+      @case ('akses') {
+        <section class="section-block">
+          <app-horizontal-chips
+            [options]="permissionChips()"
+            [selectedId]="selectedPermissionCategory()"
+            (selectedChange)="selectedPermissionCategory.set($event)"
+          />
+        </section>
+
+        <section class="section-block">
+          <app-mobile-card-list
+            [items]="permissionCards()"
+            emptyMessage="Tidak ada permission pada kategori ini."
+            (actionClicked)="openCardActions($event)"
+          />
+        </section>
+      }
+
+      @case ('keamanan') {
+        <section class="section-block">
+          <app-mobile-card-list
+            [items]="securityItems"
+            (actionClicked)="openCardActions($event)"
+          />
+        </section>
+
+        <section class="section-block">
+          <a routerLink="/change-password" class="primary-block-btn">
+            Ganti Password Sekarang
+          </a>
+        </section>
+      }
+
+      @case ('akun') {
+        <section class="m-card account-card">
+          <div class="account-head">
+            <div class="account-avatar">{{ userInitials() }}</div>
+            <div>
+              <h2>{{ user().name }}</h2>
+              <p>&#64;{{ user().username }} · {{ user().role.name }}</p>
+            </div>
+          </div>
+          <p class="account-desc">
+            {{ user().role.description || 'Tidak ada deskripsi role.' }}
+          </p>
+        </section>
+
+        <section class="action-list">
+          <a routerLink="/change-password" class="action-row">
+            <span>Ganti Password</span>
+            <span class="chevron">›</span>
+          </a>
+          <button
+            type="button"
+            class="action-row"
+            (click)="triggerRefresh()"
+          >
+            <span>Sinkronkan Profil Sesi</span>
+            <span class="chevron">›</span>
+          </button>
+          <button
+            type="button"
+            class="action-row danger"
+            (click)="triggerLogout()"
+          >
+            <span>Keluar dari Sesi</span>
+            <span class="chevron">›</span>
+          </button>
+        </section>
+      }
+    }
+  </main>
+
+  <!-- Floating Action Button (FAB) -->
+  @if (activeTab() === 'beranda' || activeTab() === 'akses') {
+    <app-mobile-fab
+      label="Buka aksi cepat"
+      (pressed)="quickSheetOpen.set(true)"
+    />
+  }
+
+  <!-- Fixed Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav" aria-label="Navigasi utama">
+    <button
+      type="button"
+      class="nav-item"
+      [class.active]="activeTab() === 'beranda'"
+      (click)="selectTab('beranda')"
+    >
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5" />
+        <path d="M5 9.5V20h14V9.5" />
+      </svg>
+      <span>Beranda</span>
+    </button>
+
+    <button
+      type="button"
+      class="nav-item"
+      [class.active]="activeTab() === 'akses'"
+      (click)="selectTab('akses')"
+    >
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="M7 9h10M7 13h6" />
+      </svg>
+      <span>Akses</span>
+    </button>
+
+    <button
+      type="button"
+      class="nav-item"
+      [class.active]="activeTab() === 'keamanan'"
+      (click)="selectTab('keamanan')"
+    >
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z" />
+      </svg>
+      <span>Keamanan</span>
+    </button>
+
+    <button
+      type="button"
+      class="nav-item"
+      [class.active]="activeTab() === 'akun'"
+      (click)="selectTab('akun')"
+    >
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 20c1.8-3.5 5-5 8-5s6.2 1.5 8 5" />
+      </svg>
+      <span>Akun</span>
+    </button>
+  </nav>
+</div>
+
+<!-- Bottom Sheet: Aksi Cepat (FAB) -->
+<app-bottom-sheet
+  [open]="quickSheetOpen()"
+  title="Aksi Cepat"
+  (closed)="quickSheetOpen.set(false)"
+>
+  <div class="sheet-actions">
+    <a
+      routerLink="/change-password"
+      class="sheet-action-btn"
+      (click)="quickSheetOpen.set(false)"
+    >
+      Ganti Password
+    </a>
+    <button type="button" class="sheet-action-btn" (click)="triggerRefresh()">
+      Sinkronkan Data Sesi
+    </button>
+    <button
+      type="button"
+      class="sheet-action-btn danger"
+      (click)="triggerLogout()"
+    >
+      Keluar
+    </button>
+  </div>
+</app-bottom-sheet>
+
+<!-- Bottom Sheet: Profil Singkat -->
+<app-bottom-sheet
+  [open]="profileSheetOpen()"
+  title="Profil Sesi"
+  (closed)="profileSheetOpen.set(false)"
+>
+  <div class="sheet-profile">
+    <p class="sheet-profile-name">{{ user().name }}</p>
+    <p class="sheet-profile-sub">
+      &#64;{{ user().username }} · Role: {{ user().role.name }}
+    </p>
+  </div>
+  <div class="sheet-actions">
+    <a
+      routerLink="/change-password"
+      class="sheet-action-btn"
+      (click)="profileSheetOpen.set(false)"
+    >
+      Ganti Password
+    </a>
+    <button
+      type="button"
+      class="sheet-action-btn danger"
+      (click)="triggerLogout()"
+    >
+      Keluar
+    </button>
+  </div>
+</app-bottom-sheet>
+
+<!-- Bottom Sheet: Action Sheet Item Kartu -->
+<app-bottom-sheet
+  [open]="selectedCardItem() !== null"
+  [title]="selectedCardItem()?.title ?? 'Detail'"
+  (closed)="closeCardActions()"
+>
+  @if (selectedCardItem(); as item) {
+    <p class="sheet-item-desc">{{ item.subtitle }}</p>
+    @if (item.meta) {
+      <p class="sheet-item-meta">{{ item.meta }}</p>
+    }
+    <div class="sheet-actions">
+      <button
+        type="button"
+        class="sheet-action-btn"
+        (click)="closeCardActions()"
+      >
+        Tutup
+      </button>
+    </div>
+  }
+</app-bottom-sheet>
