@@ -4,10 +4,12 @@ import { AuthService } from '../core/services/auth.service';
 import { ViewportService } from '../core/services/viewport.service';
 import { HomeDesktopComponent } from './desktop/home-desktop.component';
 import { HomeMobileComponent } from './mobile/home-mobile.component';
+import { HomeDashboardStateService } from './state/home-dashboard-state.service';
 
 @Component({
   selector: 'app-home',
   imports: [HomeDesktopComponent, HomeMobileComponent],
+  providers: [HomeDashboardStateService],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })

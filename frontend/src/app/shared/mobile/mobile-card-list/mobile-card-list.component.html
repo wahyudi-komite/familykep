@@ -1,37 +1,56 @@
 @if (items().length === 0) {
-  <div class="empty-card">
-    <p>{{ emptyMessage() }}</p>
+  <div
+    class="rounded-2xl border border-dashed border-black/15 bg-white px-4 py-8 text-center text-sm text-[#6B6A66]"
+  >
+    <p class="m-0">{{ emptyMessage() }}</p>
   </div>
 } @else {
-  <ul class="card-list">
+  <ul class="m-0 grid list-none gap-2.5 p-0">
     @for (item of items(); track item.id) {
-      <li class="list-card">
-        <div class="card-main">
-          <div class="card-top">
-            <span class="card-title">{{ item.title }}</span>
+      <li
+        class="flex items-center justify-between gap-3 rounded-2xl border border-black/10 bg-white py-3.5 pl-4 pr-2.5 transition-colors active:bg-[#F6F5F2]"
+      >
+        <div
+          class="min-w-0 flex-1 cursor-pointer"
+          (click)="actionClicked.emit(item)"
+        >
+          <div class="flex flex-wrap items-center gap-2">
+            <span
+              class="font-mono-tabular break-all text-sm font-semibold text-[#111111]"
+            >
+              {{ item.title }}
+            </span>
             @if (item.badge) {
-              <span class="card-badge">{{ item.badge }}</span>
+              <span
+                class="font-mono-tabular rounded-full border border-[#FF4F28]/25 bg-[#FF4F28]/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FF4F28]"
+              >
+                {{ item.badge }}
+              </span>
             }
           </div>
+
           @if (item.subtitle) {
-            <p class="card-subtitle">{{ item.subtitle }}</p>
+            <p class="mt-1 text-xs leading-relaxed text-[#6B6A66]">
+              {{ item.subtitle }}
+            </p>
           }
+
           @if (item.meta) {
-            <span class="card-meta">{{ item.meta }}</span>
+            <span
+              class="font-mono-tabular mt-1.5 inline-block text-[11px] text-[#6B6A66]/80"
+            >
+              {{ item.meta }}
+            </span>
           }
         </div>
 
         <button
           type="button"
-          class="more-btn"
+          class="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full text-[#6B6A66] transition-transform hover:bg-black/5 active:scale-[0.97]"
           [attr.aria-label]="'Aksi untuk ' + item.title"
           (click)="actionClicked.emit(item)"
         >
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-            <circle cx="12" cy="5" r="2" />
-            <circle cx="12" cy="12" r="2" />
-            <circle cx="12" cy="19" r="2" />
-          </svg>
+          <app-icon name="more-vertical" [size]="18" />
         </button>
       </li>
     }

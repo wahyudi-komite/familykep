@@ -9,6 +9,7 @@
     <app-home-desktop
       [user]="user"
       (logoutRequested)="logout()"
+      (refreshRequested)="syncSession()"
     />
   }
 }

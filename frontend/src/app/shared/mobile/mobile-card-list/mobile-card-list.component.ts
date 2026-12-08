@@ -1,4 +1,5 @@
 import { Component, input, output } from '@angular/core';
+import { AppIconComponent } from '../../ui/icon/app-icon.component';
 
 export interface MobileCardItem {
   id: string;
@@ -10,6 +11,7 @@ export interface MobileCardItem {
 
 @Component({
   selector: 'app-mobile-card-list',
+  imports: [AppIconComponent],
   templateUrl: './mobile-card-list.component.html',
   styleUrl: './mobile-card-list.component.scss',
 })

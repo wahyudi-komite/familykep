@@ -1,15 +1,49 @@
 import { DatePipe } from '@angular/common';
-import { Component, input, output } from '@angular/core';
+import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AuthUser } from '../../core/models/auth.models';
+import { SlideOverDrawerComponent } from '../../shared/desktop/slide-over-drawer.component';
+import { AppIconComponent } from '../../shared/ui/icon/app-icon.component';
+import { HomeDashboardStateService } from '../state/home-dashboard-state.service';
 
 @Component({
   selector: 'app-home-desktop',
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, RouterLink, AppIconComponent, SlideOverDrawerComponent],
   templateUrl: './home-desktop.component.html',
   styleUrl: './home-desktop.component.scss',
 })
 export class HomeDesktopComponent {
+  readonly state = inject(HomeDashboardStateService);
   readonly user = input.required<AuthUser>();
   readonly logoutRequested = output<void>();
+  readonly refreshRequested = output<void>();
+
+  readonly sidebarCollapsed = signal<boolean>(false);
+
+  readonly activeNavIndex = computed(() => {
+    const id = this.state.activeSection();
+    return Math.max(
+      0,
+      this.state.navItems.findIndex((item) => item.id === id),
+    );
+  });
+
+  readonly activeTitle = computed(() => {
+    const current = this.state.navItems.find(
+      (item) => item.id === this.state.activeSection(),
+    );
+    return current?.label ?? 'Ringkasan';
+  });
+
+  toggleSidebar(): void {
+    this.sidebarCollapsed.update((v) => !v);
+  }
+
+  onCardMouseMove(event: MouseEvent): void {
+    const el = event.currentTarget as HTMLElement | null;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+    el.style.setProperty('--my', `${event.clientY - rect.top}px`);
+  }
 }
