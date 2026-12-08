@@ -11,9 +11,17 @@ import { PermissionsGuard } from './auth/guards/permissions.guard.js';
 import { validateEnvironment } from './config/env.validation.js';
 import { buildDatabaseOptions } from './database/database.config.js';
 import { UsersModule } from './users/users.module.js';
+import { createObserveModule } from '@nestjs/observe';
+
+export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
   imports: [
+    ObserveModule.forRoot({
+      appKey: process.env.OBSERVE_APP_KEY,
+      appSecret: process.env.OBSERVE_APP_SECRET,
+      serviceId: 'backend',
+    }),
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: ['.env', '.env.local'],
