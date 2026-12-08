@@ -212,6 +212,10 @@
         </section>
       }
 
+      @case ('rundown') {
+        <app-rundown-display />
+      }
+
       @case ('akses') {
         <section class="grid gap-3">
           <div class="relative">
@@ -325,7 +329,7 @@
   <!-- Floating Bottom Dock -->
   <nav
     class="fixed inset-x-3 z-35 grid rounded-2xl border border-black/10 bg-white/90 p-1.5 backdrop-blur-md"
-    [class]="state.canManageBatches() ? 'grid-cols-5' : 'grid-cols-3'"
+    [class]="state.canManageBatches() ? 'grid-cols-5' : 'grid-cols-4'"
     style="bottom: calc(0.65rem + env(safe-area-inset-bottom));"
     aria-label="Navigasi utama"
   >
@@ -466,9 +470,10 @@
   (closed)="state.closeCreateBatch()"
 >
   <app-batch-form
+    [existingBatches]="state.batches()"
     [saving]="state.batchesSaving()"
     [errorMessage]="state.batchError()"
-    (submitted)="state.createBatch($event)"
+    (submitted)="state.createBatch($event.payload, $event.sourceBatchId)"
     (cancelled)="state.closeCreateBatch()"
   />
 </app-bottom-sheet>
@@ -481,96 +486,6 @@
   (closed)="state.closeBatchDetail()"
 >
   @if (state.selectedBatch(); as batch) {
-    <div class="grid gap-3.5">
-      <div class="grid grid-cols-2 gap-2.5">
-        <div class="rounded-xl border border-black/10 bg-[#F7F8F5] p-3">
-          <span class="font-mono-tabular text-[10px] uppercase text-[#5C636A]">Jadwal</span>
-          <p class="font-mono-tabular mt-0.5 text-xs font-bold">
-            {{ batch.visitDate | date: 'dd MMM yyyy' }} · {{ batch.startTime }}–{{ batch.endTime }} WIB
-          </p>
-        </div>
-        <div class="rounded-xl border border-black/10 bg-[#F7F8F5] p-3">
-          <span class="font-mono-tabular text-[10px] uppercase text-[#5C636A]">Kuota</span>
-          <p class="font-mono-tabular mt-0.5 text-xs font-bold text-[#B3121D]">
-            {{ batch.quota }} peserta
-          </p>
-        </div>
-      </div>
-
-      @if (state.canManageBatches()) {
-        <div>
-          <span class="font-mono-tabular block text-[10px] font-bold uppercase tracking-wider text-[#5C636A]">
-            Ubah Status
-          </span>
-          <div class="mt-2 grid grid-cols-3 gap-2">
-            <button
-              type="button"
-              class="min-h-[44px] rounded-xl border text-xs font-bold active:scale-[0.97]"
-              [class]="batch.status === 'open' ? 'border-[#3E9A2B] bg-[#3E9A2B] text-white' : 'border-black/10 bg-[#F7F8F5] text-[#14171A]'"
-              (click)="state.updateBatchStatus(batch.id, 'open')"
-            >
-              Dibuka
-            </button>
-            <button
-              type="button"
-              class="min-h-[44px] rounded-xl border text-xs font-bold active:scale-[0.97]"
-              [class]="batch.status === 'draft' ? 'border-[#FACC15] bg-[#FACC15] text-[#14171A]' : 'border-black/10 bg-[#F7F8F5] text-[#14171A]'"
-              (click)="state.updateBatchStatus(batch.id, 'draft')"
-            >
-              Draf
-            </button>
-            <button
-              type="button"
-              class="min-h-[44px] rounded-xl border text-xs font-bold active:scale-[0.97]"
-              [class]="batch.status === 'closed' ? 'border-[#14171A] bg-[#14171A] text-white' : 'border-black/10 bg-[#F7F8F5] text-[#14171A]'"
-              (click)="state.updateBatchStatus(batch.id, 'closed')"
-            >
-              Ditutup
-            </button>
-          </div>
-        </div>
-
-        @if (state.confirmDeleteBatchId() === batch.id) {
-          <div class="rounded-xl border border-[#D91E2A]/30 bg-[#D91E2A]/10 p-3.5">
-            <p class="text-xs font-bold text-[#B3121D]">
-              Yakin ingin menghapus batch "{{ batch.name }}"?
-            </p>
-            <div class="mt-2.5 grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                class="min-h-[44px] rounded-xl border border-black/10 bg-white text-xs font-bold text-[#14171A] active:scale-[0.97]"
-                (click)="state.cancelDeleteBatch()"
-              >
-                Batal
-              </button>
-              <button
-                type="button"
-                class="min-h-[44px] rounded-xl bg-[#D91E2A] text-xs font-bold text-white active:scale-[0.97]"
-                (click)="state.confirmDeleteBatch(batch.id)"
-              >
-                Ya, Hapus
-              </button>
-            </div>
-          </div>
-        } @else {
-          <button
-            type="button"
-            class="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#D91E2A]/30 bg-[#D91E2A]/10 text-sm font-bold text-[#B3121D] active:scale-[0.97]"
-            (click)="state.requestDeleteBatch(batch.id)"
-          >
-            <app-icon name="trash" [size]="16" />
-            <span>Hapus Batch</span>
-          </button>
-        }
-      } @else {
-        <button
-          type="button"
-          class="flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#14171A] text-sm font-bold text-white active:scale-[0.97]"
-          (click)="state.closeBatchDetail()"
-        >
-          Tutup
-        </button>
-      }
-    </div>
+    <app-batch-detail-tabs [batch]="batch" />
   }
 </app-bottom-sheet>

@@ -110,6 +110,7 @@ Aturan:
 - `endTime < startTime` → 400.
 - Copy: `sourceBatchId === id` → 400; sumber kosong → 400; target yang sudah punya item **diganti seluruhnya** (UI meminta konfirmasi); dijalankan dalam transaksi (delete target + insert salinan).
 - Salinan menyalin jam apa adanya (absolute), termasuk title/description/pic/location.
+- PATCH: field yang **tidak dikirim** tidak berubah; `null` atau string kosong pada `description`/`pic`/`location` **mengosongkan** nilai. `title`, `startTime`, `endTime` tidak boleh null.
 
 **Peserta batch (admin, `users.write`):**
 
@@ -121,7 +122,9 @@ Aturan:
 
 Aturan:
 - Hanya user role `participant` dan `is_active = 1` yang bisa ditugaskan → 400/404.
+- **Hitungan kuota hanya mencakup peserta aktif** (`role.name = 'participant' AND is_active = 1`). Penugasan lama milik user yang dinonaktifkan atau diubah role-nya tetap tersimpan, tetapi tidak dihitung dan tidak ditampilkan sebagai peserta aktif.
 - Kuota bersifat **hard limit**: bila `count >= quota` → 409 "Kuota batch penuh".
+- Menugaskan user yang **sudah ada di batch target** bersifat **idempotent** (sukses, tidak menambah hitungan, tidak kena 409).
 - Menugaskan user yang sudah berada di batch lain **memindahkan** user tersebut (kolom tunggal); response menyertakan `previousBatchId` agar UI bisa memberi tahu.
 - Menghapus peserta hanya melepas `batch_id` (tidak menghapus user); jika user bukan anggota batch itu → 404.
 
@@ -134,6 +137,9 @@ Aturan:
 - Selalu memakai `batch_id` user yang login; **tidak menerima** parameter batch dari klien.
 - User tanpa batch → `{batch:null, items:[]}` (bukan error).
 - Ini satu-satunya jalur baca rundown untuk peserta, sehingga peserta tidak bisa mengakses batch lain lewat id.
+
+**Daftar batch (perluasan yang sudah ada):**
+- `GET /batches` menambah `rundownCount` per batch (`loadRelationCountAndMap`), agar form buat batch hanya menyarankan sumber salin yang benar-benar punya rundown.
 
 **Daftar user (admin, `users.read`) — perluasan yang sudah ada:**
 - `GET /users` menambah `batchId` dan `batchCode` pada setiap baris, untuk picker penugasan dan indikator batch saat ini. Tidak ada endpoint baru.
@@ -190,9 +196,10 @@ backend/src/batches/
 - UI:
   - Kartu ringkas batch: kode, nama, tanggal, jam, lokasi.
   - Timeline item: jam, judul, deskripsi, PIC/lokasi.
-  - Status berbasis waktu sekarang: `past` (redup), `current` (highlight + "Sedang berlangsung"), `next` (badge "Berikutnya"), `upcoming`.
+  - Status berbasis tanggal kunjungan + jam sekarang, dihitung pada zona **Asia/Jakarta (WIB)**: `past` (redup), `current` (highlight + "Sedang berlangsung"), `next` (badge "Berikutnya"), `upcoming`.
+  - Jika `visitDate` bukan hari ini, tidak ada status `current`/`next`: batch lampau menampilkan label "Selesai", batch mendatang "Akan datang", dan semua item netral.
   - Empty state: belum ditugaskan ("Hubungi admin") vs batch tanpa item ("Rundown belum tersedia").
-- Helper murni `getItemStatus(item, now)` + penentuan `next` diuji unit.
+- Helper murni `getRundownStatus(item, visitDate, now)` (zona WIB) + penentuan `next` diuji unit, termasuk kasus bukan hari kunjungan dan pergantian tengah malam.
 
 ### 7.6 Error & state
 
@@ -204,13 +211,13 @@ backend/src/batches/
 ### 7.7 Rencana test
 
 **Backend (Vitest, fokus service):**
-- Rundown: create menolak `end < start`; list terurut; update; delete; copy mengganti target dan menyalin jam apa adanya; copy ke diri sendiri ditolak; sumber kosong ditolak; batch tidak ditemukan 404.
-- Participants: hanya role participant aktif; kuota penuh 409; assign memindahkan user dari batch lama dan mengembalikan `previousBatchId`; unassign melepas; unassign user yang bukan anggota 404.
+- Rundown: create menolak `end < start`; list terurut; update mengosongkan field opsional via `null`; delete; copy mengganti target dan menyalin jam apa adanya; copy ke diri sendiri ditolak; sumber kosong ditolak; batch tidak ditemukan 404.
+- Participants: hanya role participant aktif; kuota penuh 409 dan hitungan hanya peserta aktif; assign user yang sudah di batch target idempotent; assign memindahkan user dari batch lama dan mengembalikan `previousBatchId`; unassign melepas; unassign user yang bukan anggota 404.
 - `/me/rundown`: memakai `batch_id` user; tanpa batch → `{batch:null,items:[]}`; tidak menerima override batch.
 
 **Frontend:**
-- `suggestRundownSource` (prefix matching, tanpa kandidat, kode tanpa `-`).
-- `getItemStatus` (past/current/next/upcoming, batas jam).
+- `suggestRundownSource` (prefix matching, tanpa kandidat, kode tanpa `-`, hanya kandidat dengan `rundownCount > 0`).
+- `getRundownStatus` (past/current/next/upcoming; bukan hari kunjungan; zona WIB; batas jam).
 - Service memanggil path yang benar dan meng-update signal (opsional, ringan).
 
 **Manual:**
@@ -234,7 +241,9 @@ backend/src/batches/
 
 - Tanpa kolom `sort_order`; urutan dari jam.
 - Copy **mengganti** isi target (dengan konfirmasi UI), bukan append.
-- Kuota = hard limit.
+- Status timeline memakai zona **Asia/Jakarta (WIB)**; `current`/`next` hanya pada hari kunjungan; di luar itu netral ("Selesai"/"Akan datang").
+- Kuota = hard limit, dihitung dari peserta aktif saja; assign ulang ke batch yang sama idempotent.
+- PATCH `null`/string kosong mengosongkan `description`/`pic`/`location`.
 - Pemindahan peserta antar-batch langsung diizinkan (dengan info batch lama).
 - Form rundown inline di tab, bukan sheet bersarang.
 - Tanpa auto-refresh/polling pada display peserta.

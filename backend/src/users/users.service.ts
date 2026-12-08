@@ -49,7 +49,7 @@ export class UsersService {
 
   findAllWithRoles(): Promise<UserEntity[]> {
     return this.usersRepository.find({
-      relations: { role: { permissions: true } },
+      relations: { role: { permissions: true }, batch: true },
       order: { username: 'ASC' },
     });
   }

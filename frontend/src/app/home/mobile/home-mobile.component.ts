@@ -10,7 +10,9 @@ import {
 } from '../../shared/mobile/mobile-card-list/mobile-card-list.component';
 import { MobileFabComponent } from '../../shared/mobile/mobile-fab/mobile-fab.component';
 import { AppIconComponent } from '../../shared/ui/icon/app-icon.component';
+import { BatchDetailTabsComponent } from '../shared/batch-detail-tabs/batch-detail-tabs.component';
 import { BatchFormComponent } from '../shared/batch-form/batch-form.component';
+import { RundownDisplayComponent } from '../shared/rundown-display/rundown-display.component';
 import {
   HomeDashboardStateService,
   NavSectionId,
@@ -22,11 +24,13 @@ import {
     DatePipe,
     RouterLink,
     AppIconComponent,
+    BatchDetailTabsComponent,
     BatchFormComponent,
     BottomSheetComponent,
     HorizontalChipsComponent,
     MobileCardListComponent,
     MobileFabComponent,
+    RundownDisplayComponent,
   ],
   templateUrl: './home-mobile.component.html',
   styleUrl: './home-mobile.component.scss',
@@ -48,6 +52,8 @@ export class HomeMobileComponent {
         return this.state.canManageBatches()
           ? 'Kelola Batch'
           : 'Jadwal Kunjungan';
+      case 'rundown':
+        return 'Rundown Saya';
       case 'akses':
         return 'Matriks Akses';
       case 'keamanan':

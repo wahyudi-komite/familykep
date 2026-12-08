@@ -5,7 +5,9 @@ import { AuthUser } from '../../core/models/auth.models';
 import { SlideOverDrawerComponent } from '../../shared/desktop/slide-over-drawer.component';
 import { BrandMarkComponent } from '../../shared/ui/brand-mark/brand-mark.component';
 import { AppIconComponent } from '../../shared/ui/icon/app-icon.component';
+import { BatchDetailTabsComponent } from '../shared/batch-detail-tabs/batch-detail-tabs.component';
 import { BatchFormComponent } from '../shared/batch-form/batch-form.component';
+import { RundownDisplayComponent } from '../shared/rundown-display/rundown-display.component';
 import { HomeDashboardStateService } from '../state/home-dashboard-state.service';
 
 @Component({
@@ -15,7 +17,9 @@ import { HomeDashboardStateService } from '../state/home-dashboard-state.service
     RouterLink,
     AppIconComponent,
     BrandMarkComponent,
+    BatchDetailTabsComponent,
     BatchFormComponent,
+    RundownDisplayComponent,
     SlideOverDrawerComponent,
   ],
   templateUrl: './home-desktop.component.html',

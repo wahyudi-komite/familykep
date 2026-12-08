@@ -8,6 +8,7 @@ import {
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
+import { BatchEntity } from '../../batches/entities/batch.entity.js';
 import { RoleEntity } from '../../roles/entities/role.entity.js';
 
 @Entity({ name: 'users' })
@@ -32,6 +33,13 @@ export class UserEntity {
   @ManyToOne(() => RoleEntity, { nullable: false, onDelete: 'RESTRICT' })
   @JoinColumn({ name: 'role_id' })
   role: RoleEntity;
+
+  @Column({ name: 'batch_id', type: 'int', nullable: true })
+  batchId: number | null;
+
+  @ManyToOne(() => BatchEntity, { nullable: true, onDelete: 'SET NULL' })
+  @JoinColumn({ name: 'batch_id' })
+  batch: BatchEntity | null;
 
   @Column({ name: 'is_active', type: 'boolean', default: true })
   isActive: boolean;

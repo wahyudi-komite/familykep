@@ -1,16 +1,29 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
+import { BatchItem, BatchStatus, CreateBatchRequest } from '../../core/models/batch.models';
 import {
-  BatchItem,
-  BatchStatus,
-  CreateBatchRequest,
-} from '../../core/models/batch.models';
+  CreateRundownRequest,
+  RundownItem,
+  UpdateRundownRequest,
+} from '../../core/models/rundown.models';
 import { AuthService } from '../../core/services/auth.service';
+import { BatchParticipantsService } from '../../core/services/batch-participants.service';
 import { BatchesService } from '../../core/services/batches.service';
+import { MeRundownService } from '../../core/services/me-rundown.service';
+import { RundownService } from '../../core/services/rundown.service';
+import { UsersService } from '../../core/services/users.service';
 import { AppIconName } from '../../shared/ui/icon/app-icon.component';
 
-export type NavSectionId = 'beranda' | 'batch' | 'akses' | 'keamanan' | 'akun';
+export type NavSectionId =
+  | 'beranda'
+  | 'batch'
+  | 'rundown'
+  | 'akses'
+  | 'keamanan'
+  | 'akun';
+
+export type BatchDetailTab = 'detail' | 'rundown' | 'peserta';
 
 export interface NavItem {
   id: NavSectionId;
@@ -41,6 +54,10 @@ export interface ChipItem {
 export class HomeDashboardStateService {
   private readonly authService = inject(AuthService);
   private readonly batchesService = inject(BatchesService);
+  private readonly rundownService = inject(RundownService);
+  private readonly batchParticipantsService = inject(BatchParticipantsService);
+  private readonly usersService = inject(UsersService);
+  private readonly meRundownService = inject(MeRundownService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
@@ -66,6 +83,13 @@ export class HomeDashboardStateService {
         { id: 'akses', label: 'Matriks Akses', shortLabel: 'Akses', icon: 'key' },
         { id: 'keamanan', label: 'Keamanan', shortLabel: 'Aman', icon: 'shield' },
       );
+    } else {
+      items.push({
+        id: 'rundown',
+        label: 'Rundown Saya',
+        shortLabel: 'Rundown',
+        icon: 'calendar',
+      });
     }
 
     items.push({
@@ -92,8 +116,30 @@ export class HomeDashboardStateService {
   readonly batchSearchQuery = signal<string>('');
   readonly batchCreateOpen = signal<boolean>(false);
   readonly selectedBatch = signal<BatchItem | null>(null);
+  readonly batchDetailTab = signal<BatchDetailTab>('detail');
   readonly confirmDeleteBatchId = signal<number | null>(null);
   readonly batchError = signal<string | null>(null);
+
+  // Rundown admin state
+  readonly rundownItems = this.rundownService.items;
+  readonly rundownLoading = this.rundownService.loading;
+  readonly rundownSaving = this.rundownService.saving;
+  readonly rundownError = signal<string | null>(null);
+
+  // Batch participants admin state
+  readonly participants = this.batchParticipantsService.participants;
+  readonly participantCount = this.batchParticipantsService.count;
+  readonly participantQuota = this.batchParticipantsService.quota;
+  readonly participantsLoading = this.batchParticipantsService.loading;
+  readonly participantsSaving = this.batchParticipantsService.saving;
+  readonly participantsError = signal<string | null>(null);
+  readonly participantNotice = signal<string | null>(null);
+  readonly availableParticipants = this.usersService.activeParticipants;
+
+  // Participant personal rundown (/me/rundown)
+  readonly meRundown = this.meRundownService.data;
+  readonly meRundownLoading = this.meRundownService.loading;
+  readonly meRundownError = signal<string | null>(null);
 
   readonly userInitials = computed(() => {
     const name = this.user()?.name.trim() ?? '';
@@ -250,6 +296,8 @@ export class HomeDashboardStateService {
         this.activeSection.set(resolved);
         if (resolved === 'batch') {
           this.loadBatches();
+        } else if (resolved === 'rundown') {
+          this.loadMeRundown();
         }
       });
   }
@@ -268,6 +316,8 @@ export class HomeDashboardStateService {
 
     if (target === 'batch') {
       this.loadBatches();
+    } else if (target === 'rundown') {
+      this.loadMeRundown();
     }
   }
 
@@ -282,12 +332,27 @@ export class HomeDashboardStateService {
     });
   }
 
+  loadMeRundown(): void {
+    this.meRundownError.set(null);
+    this.meRundownService.load().subscribe({
+      error: (err: { error?: { message?: string } }) => {
+        this.meRundownError.set(
+          err?.error?.message ?? 'Gagal memuat rundown kunjungan Anda.',
+        );
+      },
+    });
+  }
+
   openCreateBatch(): void {
     if (!this.canManageBatches()) return;
     this.batchError.set(null);
     this.selectedBatch.set(null);
+    this.batchDetailTab.set('detail');
     this.confirmDeleteBatchId.set(null);
     this.batchCreateOpen.set(true);
+    if (this.batches().length === 0) {
+      this.loadBatches();
+    }
   }
 
   closeCreateBatch(): void {
@@ -295,11 +360,26 @@ export class HomeDashboardStateService {
     this.batchError.set(null);
   }
 
-  createBatch(payload: CreateBatchRequest): void {
+  createBatch(
+    payload: CreateBatchRequest,
+    copyFromBatchId: number | null = null,
+  ): void {
     this.batchError.set(null);
     this.batchesService.create(payload).subscribe({
-      next: () => {
+      next: (created) => {
         this.batchCreateOpen.set(false);
+        if (copyFromBatchId) {
+          this.rundownService.copy(created.id, copyFromBatchId).subscribe({
+            error: (err: { error?: { message?: string } }) => {
+              this.openBatchDetail(created);
+              this.batchDetailTab.set('rundown');
+              this.rundownError.set(
+                err?.error?.message ??
+                  'Batch dibuat, tetapi gagal menyalin rundown dari batch sumber.',
+              );
+            },
+          });
+        }
       },
       error: (err: { error?: { message?: string | string[] } }) => {
         const msg = err?.error?.message;
@@ -353,12 +433,128 @@ export class HomeDashboardStateService {
 
   openBatchDetail(batch: BatchItem): void {
     this.confirmDeleteBatchId.set(null);
+    this.batchDetailTab.set('detail');
+    this.rundownError.set(null);
+    this.participantsError.set(null);
+    this.participantNotice.set(null);
     this.selectedBatch.set(batch);
+
+    if (this.canManageBatches()) {
+      this.rundownService.load(batch.id).subscribe({
+        error: (err: { error?: { message?: string } }) => {
+          this.rundownError.set(
+            err?.error?.message ?? 'Gagal memuat rundown batch.',
+          );
+        },
+      });
+      this.batchParticipantsService.load(batch.id).subscribe({
+        error: (err: { error?: { message?: string } }) => {
+          this.participantsError.set(
+            err?.error?.message ?? 'Gagal memuat daftar peserta.',
+          );
+        },
+      });
+      this.usersService.loadAll().subscribe();
+    }
   }
 
   closeBatchDetail(): void {
     this.confirmDeleteBatchId.set(null);
+    this.batchDetailTab.set('detail');
     this.selectedBatch.set(null);
+  }
+
+  // Admin Rundown actions
+  createRundownItem(batchId: number, payload: CreateRundownRequest): void {
+    this.rundownError.set(null);
+    this.rundownService.create(batchId, payload).subscribe({
+      error: (err: { error?: { message?: string | string[] } }) => {
+        const msg = err?.error?.message;
+        this.rundownError.set(
+          Array.isArray(msg)
+            ? msg.join(', ')
+            : (msg ?? 'Gagal menambahkan item rundown.'),
+        );
+      },
+    });
+  }
+
+  updateRundownItem(
+    batchId: number,
+    rundownId: number,
+    payload: UpdateRundownRequest,
+  ): void {
+    this.rundownError.set(null);
+    this.rundownService.update(batchId, rundownId, payload).subscribe({
+      error: (err: { error?: { message?: string | string[] } }) => {
+        const msg = err?.error?.message;
+        this.rundownError.set(
+          Array.isArray(msg)
+            ? msg.join(', ')
+            : (msg ?? 'Gagal memperbarui item rundown.'),
+        );
+      },
+    });
+  }
+
+  deleteRundownItem(batchId: number, rundownId: number): void {
+    this.rundownError.set(null);
+    this.rundownService.remove(batchId, rundownId).subscribe({
+      error: (err: { error?: { message?: string } }) => {
+        this.rundownError.set(
+          err?.error?.message ?? 'Gagal menghapus item rundown.',
+        );
+      },
+    });
+  }
+
+  copyRundown(targetBatchId: number, sourceBatchId: number): void {
+    this.rundownError.set(null);
+    this.rundownService.copy(targetBatchId, sourceBatchId).subscribe({
+      error: (err: { error?: { message?: string } }) => {
+        this.rundownError.set(
+          err?.error?.message ?? 'Gagal menyalin rundown dari batch sumber.',
+        );
+      },
+    });
+  }
+
+  // Admin Participant actions
+  assignParticipant(batchId: number, userId: number): void {
+    this.participantsError.set(null);
+    this.participantNotice.set(null);
+    this.batchParticipantsService.assign(batchId, userId).subscribe({
+      next: (res) => {
+        if (res.previousBatchId) {
+          this.participantNotice.set(
+            `${res.name} dipindahkan dari batch sebelumnya ke batch ini.`,
+          );
+        }
+        this.usersService.loadAll().subscribe();
+      },
+      error: (err: { status?: number; error?: { message?: string } }) => {
+        this.participantsError.set(
+          err.status === 409
+            ? 'Kuota batch penuh. Tidak dapat menambahkan peserta lagi.'
+            : (err?.error?.message ?? 'Gagal menugaskan peserta.'),
+        );
+      },
+    });
+  }
+
+  unassignParticipant(batchId: number, userId: number): void {
+    this.participantsError.set(null);
+    this.participantNotice.set(null);
+    this.batchParticipantsService.unassign(batchId, userId).subscribe({
+      next: () => {
+        this.usersService.loadAll().subscribe();
+      },
+      error: (err: { error?: { message?: string } }) => {
+        this.participantsError.set(
+          err?.error?.message ?? 'Gagal melepas peserta dari batch.',
+        );
+      },
+    });
   }
 
   openDetail(entry: AccessEntry): void {

@@ -15,6 +15,8 @@ export class UsersController {
       username: user.username,
       name: user.name,
       role: user.role.name,
+      batchId: user.batchId ?? null,
+      batchCode: user.batch?.code ?? null,
       isActive: user.isActive,
       lastLoginAt: user.lastLoginAt,
       loginCount: user.loginCount,

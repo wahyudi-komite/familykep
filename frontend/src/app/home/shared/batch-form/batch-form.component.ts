@@ -1,4 +1,4 @@
-import { Component, inject, input, output } from '@angular/core';
+import { Component, effect, inject, input, output } from '@angular/core';
 import {
   AbstractControl,
   FormBuilder,
@@ -7,9 +7,11 @@ import {
   Validators,
 } from '@angular/forms';
 import {
+  BatchItem,
   BatchStatus,
   CreateBatchRequest,
 } from '../../../core/models/batch.models';
+import { suggestRundownSource } from '../rundown-helpers';
 
 function timeRangeValidator(group: AbstractControl): ValidationErrors | null {
   const start = group.get('startTime')?.value as string | undefined;
@@ -214,6 +216,26 @@ function timeRangeValidator(group: AbstractControl): ValidationErrors | null {
 
       <div>
         <label
+          for="batch-copy-source"
+          class="font-mono-tabular block text-[11px] font-bold uppercase tracking-wider text-[#5C636A]"
+        >
+          Salin Rundown dari Batch (Opsional)
+        </label>
+        <select
+          id="batch-copy-source"
+          formControlName="sourceBatchId"
+          (change)="sourceManuallyChanged = true"
+          class="mt-1 h-11 w-full rounded-xl border border-black/15 bg-[#F7F8F5] px-3 text-sm font-medium text-[#14171A] outline-none focus:border-[#D91E2A] focus:bg-white"
+        >
+          <option [ngValue]="null">Tidak usah salin (mulai kosong)</option>
+          @for (b of existingBatches(); track b.id) {
+            <option [ngValue]="b.id">{{ b.code }} — {{ b.name }}</option>
+          }
+        </select>
+      </div>
+
+      <div>
+        <label
           for="batch-notes"
           class="font-mono-tabular block text-[11px] font-bold uppercase tracking-wider text-[#5C636A]"
         >
@@ -259,10 +281,16 @@ function timeRangeValidator(group: AbstractControl): ValidationErrors | null {
 export class BatchFormComponent {
   private readonly fb = inject(FormBuilder);
 
+  readonly existingBatches = input<BatchItem[]>([]);
   readonly saving = input<boolean>(false);
   readonly errorMessage = input<string | null>(null);
-  readonly submitted = output<CreateBatchRequest>();
+  readonly submitted = output<{
+    payload: CreateBatchRequest;
+    sourceBatchId: number | null;
+  }>();
   readonly cancelled = output<void>();
+
+  sourceManuallyChanged = false;
 
   readonly form = this.fb.nonNullable.group(
     {
@@ -280,10 +308,32 @@ export class BatchFormComponent {
       quota: [50, [Validators.required, Validators.min(1), Validators.max(5000)]],
       location: ['ADM Engine Plant', [Validators.maxLength(120)]],
       status: ['open' as BatchStatus, [Validators.required]],
+      sourceBatchId: [null as number | null],
       notes: ['', [Validators.maxLength(255)]],
     },
     { validators: timeRangeValidator },
   );
+
+  constructor() {
+    this.form.controls.code.valueChanges.subscribe((code) => {
+      if (this.sourceManuallyChanged) return;
+      const suggested = suggestRundownSource(code, this.existingBatches());
+      this.form.controls.sourceBatchId.setValue(suggested, { emitEvent: false });
+    });
+
+    effect(() => {
+      const list = this.existingBatches();
+      if (!this.sourceManuallyChanged) {
+        const suggested = suggestRundownSource(
+          this.form.controls.code.value,
+          list,
+        );
+        this.form.controls.sourceBatchId.setValue(suggested, {
+          emitEvent: false,
+        });
+      }
+    });
+  }
 
   submit(): void {
     if (this.form.invalid) {
@@ -292,15 +342,18 @@ export class BatchFormComponent {
     }
     const raw = this.form.getRawValue();
     this.submitted.emit({
-      code: raw.code.trim().toUpperCase(),
-      name: raw.name.trim(),
-      visitDate: raw.visitDate,
-      startTime: raw.startTime,
-      endTime: raw.endTime,
-      quota: Number(raw.quota),
-      location: raw.location.trim() || 'ADM Engine Plant',
-      status: raw.status,
-      notes: raw.notes.trim() || undefined,
+      payload: {
+        code: raw.code.trim().toUpperCase(),
+        name: raw.name.trim(),
+        visitDate: raw.visitDate,
+        startTime: raw.startTime,
+        endTime: raw.endTime,
+        quota: Number(raw.quota),
+        location: raw.location.trim() || 'ADM Engine Plant',
+        status: raw.status,
+        notes: raw.notes.trim() || undefined,
+      },
+      sourceBatchId: raw.sourceBatchId,
     });
   }
 }
