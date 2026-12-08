@@ -1,4 +1,4 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, formatDate } from '@angular/common';
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AuthUser } from '../../core/models/auth.models';
@@ -10,6 +10,7 @@ import {
 } from '../../shared/mobile/mobile-card-list/mobile-card-list.component';
 import { MobileFabComponent } from '../../shared/mobile/mobile-fab/mobile-fab.component';
 import { AppIconComponent } from '../../shared/ui/icon/app-icon.component';
+import { BatchFormComponent } from '../shared/batch-form/batch-form.component';
 import {
   HomeDashboardStateService,
   NavSectionId,
@@ -21,6 +22,7 @@ import {
     DatePipe,
     RouterLink,
     AppIconComponent,
+    BatchFormComponent,
     BottomSheetComponent,
     HorizontalChipsComponent,
     MobileCardListComponent,
@@ -42,6 +44,10 @@ export class HomeMobileComponent {
     switch (this.state.activeSection()) {
       case 'beranda':
         return 'Family Visit · ADM';
+      case 'batch':
+        return this.state.canManageBatches()
+          ? 'Kelola Batch'
+          : 'Jadwal Kunjungan';
       case 'akses':
         return 'Matriks Akses';
       case 'keamanan':
@@ -50,6 +56,16 @@ export class HomeMobileComponent {
         return 'Akun Saya';
     }
   });
+
+  readonly batchCards = computed<MobileCardItem[]>(() =>
+    this.state.filteredBatches().map((batch) => ({
+      id: String(batch.id),
+      title: `${batch.code} · ${batch.name}`,
+      subtitle: `${formatDate(batch.visitDate, 'dd MMM yyyy', 'id-ID')} (${batch.startTime}–${batch.endTime} WIB) · Kuota ${batch.quota}`,
+      badge: batch.status,
+      meta: batch.location,
+    })),
+  );
 
   readonly accessCards = computed<MobileCardItem[]>(() =>
     this.state.filteredEntries().map((entry) => ({
@@ -86,6 +102,13 @@ export class HomeMobileComponent {
   selectTab(id: NavSectionId): void {
     this.state.setSection(id);
     this.headerCompact.set(false);
+  }
+
+  onBatchCardAction(item: MobileCardItem): void {
+    const found = this.state.batches().find((b) => String(b.id) === item.id);
+    if (found) {
+      this.state.openBatchDetail(found);
+    }
   }
 
   onAccessCardAction(item: MobileCardItem): void {

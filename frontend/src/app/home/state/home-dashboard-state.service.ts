@@ -1,8 +1,16 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router } from '@angular/router';
+import {
+  BatchItem,
+  BatchStatus,
+  CreateBatchRequest,
+} from '../../core/models/batch.models';
 import { AuthService } from '../../core/services/auth.service';
+import { BatchesService } from '../../core/services/batches.service';
 import { AppIconName } from '../../shared/ui/icon/app-icon.component';
 
-export type NavSectionId = 'beranda' | 'akses' | 'keamanan' | 'akun';
+export type NavSectionId = 'beranda' | 'batch' | 'akses' | 'keamanan' | 'akun';
 
 export interface NavItem {
   id: NavSectionId;
@@ -32,13 +40,42 @@ export interface ChipItem {
 @Injectable()
 export class HomeDashboardStateService {
   private readonly authService = inject(AuthService);
+  private readonly batchesService = inject(BatchesService);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
-  readonly navItems: NavItem[] = [
-    { id: 'beranda', label: 'Ringkasan', shortLabel: 'Beranda', icon: 'home' },
-    { id: 'akses', label: 'Matriks Akses', shortLabel: 'Akses', icon: 'key' },
-    { id: 'keamanan', label: 'Keamanan', shortLabel: 'Aman', icon: 'shield' },
-    { id: 'akun', label: 'Profil & Sesi', shortLabel: 'Akun', icon: 'user' },
-  ];
+  readonly user = this.authService.user;
+  readonly canManageBatches = computed(() =>
+    this.authService.hasPermission('users.write'),
+  );
+
+  readonly navItems = computed<NavItem[]>(() => {
+    const isAdmin = this.canManageBatches();
+    const items: NavItem[] = [
+      { id: 'beranda', label: 'Ringkasan', shortLabel: 'Beranda', icon: 'home' },
+      {
+        id: 'batch',
+        label: isAdmin ? 'Kelola Batch' : 'Jadwal Kunjungan',
+        shortLabel: isAdmin ? 'Batch' : 'Jadwal',
+        icon: 'layers',
+      },
+    ];
+
+    if (isAdmin) {
+      items.push(
+        { id: 'akses', label: 'Matriks Akses', shortLabel: 'Akses', icon: 'key' },
+        { id: 'keamanan', label: 'Keamanan', shortLabel: 'Aman', icon: 'shield' },
+      );
+    }
+
+    items.push({
+      id: 'akun',
+      label: 'Profil & Sesi',
+      shortLabel: 'Akun',
+      icon: 'user',
+    });
+    return items;
+  });
 
   readonly activeSection = signal<NavSectionId>('beranda');
   readonly selectedCategory = signal<string>('all');
@@ -47,7 +84,16 @@ export class HomeDashboardStateService {
   readonly quickSheetOpen = signal<boolean>(false);
   readonly profileSheetOpen = signal<boolean>(false);
 
-  readonly user = this.authService.user;
+  // Batch state
+  readonly batches = this.batchesService.batches;
+  readonly batchesLoading = this.batchesService.loading;
+  readonly batchesSaving = this.batchesService.saving;
+  readonly batchStatusFilter = signal<'all' | BatchStatus>('all');
+  readonly batchSearchQuery = signal<string>('');
+  readonly batchCreateOpen = signal<boolean>(false);
+  readonly selectedBatch = signal<BatchItem | null>(null);
+  readonly confirmDeleteBatchId = signal<number | null>(null);
+  readonly batchError = signal<string | null>(null);
 
   readonly userInitials = computed(() => {
     const name = this.user()?.name.trim() ?? '';
@@ -57,6 +103,51 @@ export class HomeDashboardStateService {
       .slice(0, 2)
       .map((part) => part[0]?.toUpperCase() ?? '')
       .join('');
+  });
+
+  readonly visibleBatches = computed<BatchItem[]>(() => {
+    const all = this.batches();
+    if (this.canManageBatches()) {
+      return all;
+    }
+    return all.filter((b) => b.status === 'open');
+  });
+
+  readonly batchStatusChips = computed<ChipItem[]>(() => {
+    const all = this.visibleBatches();
+    return [
+      { id: 'all', label: 'Semua', count: all.length },
+      {
+        id: 'open',
+        label: 'Dibuka',
+        count: all.filter((b) => b.status === 'open').length,
+      },
+      {
+        id: 'draft',
+        label: 'Draf',
+        count: all.filter((b) => b.status === 'draft').length,
+      },
+      {
+        id: 'closed',
+        label: 'Ditutup',
+        count: all.filter((b) => b.status === 'closed').length,
+      },
+    ];
+  });
+
+  readonly filteredBatches = computed<BatchItem[]>(() => {
+    const status = this.batchStatusFilter();
+    const query = this.batchSearchQuery().trim().toLowerCase();
+
+    return this.visibleBatches().filter((batch) => {
+      const matchStatus = status === 'all' || batch.status === status;
+      const matchQuery =
+        !query ||
+        batch.code.toLowerCase().includes(query) ||
+        batch.name.toLowerCase().includes(query) ||
+        batch.location.toLowerCase().includes(query);
+      return matchStatus && matchQuery;
+    });
   });
 
   readonly accessEntries = computed<AccessEntry[]>(() => {
@@ -149,8 +240,125 @@ export class HomeDashboardStateService {
     },
   ];
 
+  constructor() {
+    this.route.queryParamMap
+      .pipe(takeUntilDestroyed())
+      .subscribe((params) => {
+        const tab = params.get('tab') as NavSectionId | null;
+        const allowed = this.navItems().some((item) => item.id === tab);
+        const resolved: NavSectionId = tab && allowed ? tab : 'beranda';
+        this.activeSection.set(resolved);
+        if (resolved === 'batch') {
+          this.loadBatches();
+        }
+      });
+  }
+
   setSection(section: NavSectionId): void {
-    this.activeSection.set(section);
+    const allowed = this.navItems().some((item) => item.id === section);
+    const target: NavSectionId = allowed ? section : 'beranda';
+    this.activeSection.set(target);
+    this.confirmDeleteBatchId.set(null);
+
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { tab: target === 'beranda' ? null : target },
+      queryParamsHandling: 'merge',
+    });
+
+    if (target === 'batch') {
+      this.loadBatches();
+    }
+  }
+
+  loadBatches(): void {
+    this.batchError.set(null);
+    this.batchesService.loadAll().subscribe({
+      error: (err: { error?: { message?: string } }) => {
+        this.batchError.set(
+          err?.error?.message ?? 'Gagal memuat daftar jadwal batch.',
+        );
+      },
+    });
+  }
+
+  openCreateBatch(): void {
+    if (!this.canManageBatches()) return;
+    this.batchError.set(null);
+    this.selectedBatch.set(null);
+    this.confirmDeleteBatchId.set(null);
+    this.batchCreateOpen.set(true);
+  }
+
+  closeCreateBatch(): void {
+    this.batchCreateOpen.set(false);
+    this.batchError.set(null);
+  }
+
+  createBatch(payload: CreateBatchRequest): void {
+    this.batchError.set(null);
+    this.batchesService.create(payload).subscribe({
+      next: () => {
+        this.batchCreateOpen.set(false);
+      },
+      error: (err: { error?: { message?: string | string[] } }) => {
+        const msg = err?.error?.message;
+        this.batchError.set(
+          Array.isArray(msg)
+            ? msg.join(', ')
+            : (msg ?? 'Gagal menyimpan batch baru.'),
+        );
+      },
+    });
+  }
+
+  updateBatchStatus(id: number, status: BatchStatus): void {
+    this.batchError.set(null);
+    this.batchesService.update(id, { status }).subscribe({
+      next: (updated) => {
+        if (this.selectedBatch()?.id === id) {
+          this.selectedBatch.set(updated);
+        }
+      },
+      error: (err: { error?: { message?: string } }) => {
+        this.batchError.set(
+          err?.error?.message ?? 'Gagal memperbarui status batch.',
+        );
+      },
+    });
+  }
+
+  requestDeleteBatch(id: number): void {
+    this.confirmDeleteBatchId.set(id);
+  }
+
+  cancelDeleteBatch(): void {
+    this.confirmDeleteBatchId.set(null);
+  }
+
+  confirmDeleteBatch(id: number): void {
+    this.batchError.set(null);
+    this.batchesService.remove(id).subscribe({
+      next: () => {
+        this.confirmDeleteBatchId.set(null);
+        if (this.selectedBatch()?.id === id) {
+          this.selectedBatch.set(null);
+        }
+      },
+      error: (err: { error?: { message?: string } }) => {
+        this.batchError.set(err?.error?.message ?? 'Gagal menghapus batch.');
+      },
+    });
+  }
+
+  openBatchDetail(batch: BatchItem): void {
+    this.confirmDeleteBatchId.set(null);
+    this.selectedBatch.set(batch);
+  }
+
+  closeBatchDetail(): void {
+    this.confirmDeleteBatchId.set(null);
+    this.selectedBatch.set(null);
   }
 
   openDetail(entry: AccessEntry): void {

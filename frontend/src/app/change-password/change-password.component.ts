@@ -46,6 +46,18 @@ export class ChangePasswordComponent {
     confirmPassword: ['', [Validators.required, passwordsMatch]],
   });
 
+  constructor() {
+    this.form.controls.newPassword.valueChanges.subscribe(() => {
+      this.form.controls.confirmPassword.updateValueAndValidity({
+        onlySelf: true,
+      });
+    });
+  }
+
+  logout(): void {
+    this.authService.logout();
+  }
+
   submit(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();

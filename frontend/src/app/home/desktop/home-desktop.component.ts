@@ -5,11 +5,19 @@ import { AuthUser } from '../../core/models/auth.models';
 import { SlideOverDrawerComponent } from '../../shared/desktop/slide-over-drawer.component';
 import { BrandMarkComponent } from '../../shared/ui/brand-mark/brand-mark.component';
 import { AppIconComponent } from '../../shared/ui/icon/app-icon.component';
+import { BatchFormComponent } from '../shared/batch-form/batch-form.component';
 import { HomeDashboardStateService } from '../state/home-dashboard-state.service';
 
 @Component({
   selector: 'app-home-desktop',
-  imports: [DatePipe, RouterLink, AppIconComponent, BrandMarkComponent, SlideOverDrawerComponent],
+  imports: [
+    DatePipe,
+    RouterLink,
+    AppIconComponent,
+    BrandMarkComponent,
+    BatchFormComponent,
+    SlideOverDrawerComponent,
+  ],
   templateUrl: './home-desktop.component.html',
   styleUrl: './home-desktop.component.scss',
 })
@@ -19,18 +27,20 @@ export class HomeDesktopComponent {
   readonly logoutRequested = output<void>();
   readonly refreshRequested = output<void>();
 
-  readonly sidebarCollapsed = signal<boolean>(false);
+  readonly sidebarCollapsed = signal<boolean>(
+    typeof window !== 'undefined' ? window.innerWidth < 1024 : false,
+  );
 
   readonly activeNavIndex = computed(() => {
     const id = this.state.activeSection();
     return Math.max(
       0,
-      this.state.navItems.findIndex((item) => item.id === id),
+      this.state.navItems().findIndex((item) => item.id === id),
     );
   });
 
   readonly activeTitle = computed(() => {
-    const current = this.state.navItems.find(
+    const current = this.state.navItems().find(
       (item) => item.id === this.state.activeSection(),
     );
     return current?.label ?? 'Ringkasan';

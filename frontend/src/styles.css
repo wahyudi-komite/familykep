@@ -136,3 +136,15 @@
 .animate-fade-backdrop {
   animation: fade-backdrop 200ms ease-out both;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spring-sheet,
+  .animate-spring-drawer,
+  .animate-fade-backdrop {
+    animation: none !important;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+  }
+}

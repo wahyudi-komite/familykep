@@ -1,312 +1,477 @@
 {
-  "D:\\Apps\\Nest\\familykep\\backend\\.oxlintrc.json": {
+  "backend/.oxlintrc.json": {
     "mtime": 1796738745.1837425,
     "ast_hash": "71b98c39158b9a6ff3f275d45635c59c",
     "semantic_hash": "71b98c39158b9a6ff3f275d45635c59c"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\nest-cli.json": {
+  "backend/nest-cli.json": {
     "mtime": 1796738745.1837425,
     "ast_hash": "b6c9c4b64b7092bea720263a47b574cf",
     "semantic_hash": "b6c9c4b64b7092bea720263a47b574cf"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\package.json": {
-    "mtime": 1796738745.1837425,
-    "ast_hash": "94125d33a52af7c214dccada9c3808a2",
-    "semantic_hash": "94125d33a52af7c214dccada9c3808a2"
+  "backend/package.json": {
+    "mtime": 1796741251.9481428,
+    "ast_hash": "9a46e0db91ca0d223da6412b17a9f138",
+    "semantic_hash": ""
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\app.controller.spec.ts": {
+  "backend/src/app.controller.spec.ts": {
     "mtime": 1796738745.1837425,
     "ast_hash": "bf447963ec4fa67ced9fb10b2c581e9c",
     "semantic_hash": "bf447963ec4fa67ced9fb10b2c581e9c"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\app.controller.ts": {
+  "backend/src/app.controller.ts": {
     "mtime": 1796738745.1837425,
     "ast_hash": "a8835bc301e3d95e12f50e5aaf9dc780",
     "semantic_hash": "a8835bc301e3d95e12f50e5aaf9dc780"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\app.module.ts": {
-    "mtime": 1796738745.1837425,
-    "ast_hash": "5a96af19cc070693b1cce6f2bb597115",
-    "semantic_hash": "5a96af19cc070693b1cce6f2bb597115"
+  "backend/src/app.module.ts": {
+    "mtime": 1796741927.2801652,
+    "ast_hash": "c0a21de283e482d7ef6c51599e22e3c9",
+    "semantic_hash": ""
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\app.service.ts": {
+  "backend/src/app.service.ts": {
     "mtime": 1796738745.1837425,
     "ast_hash": "cd3fb7836f10de08a725ee1fd4ab36fe",
     "semantic_hash": "cd3fb7836f10de08a725ee1fd4ab36fe"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\auth\\auth.config.ts": {
+  "backend/src/auth/auth.config.ts": {
     "mtime": 1796738745.1837425,
     "ast_hash": "1f31082958aef829a707087b37c8b4d6",
     "semantic_hash": "1f31082958aef829a707087b37c8b4d6"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\auth\\auth.controller.ts": {
-    "mtime": 1796738745.1837425,
-    "ast_hash": "2899dd897075d2d92374871f3251b6fe",
-    "semantic_hash": "2899dd897075d2d92374871f3251b6fe"
+  "backend/src/auth/auth.controller.ts": {
+    "mtime": 1796740144.1614025,
+    "ast_hash": "94370604022a99e19795b560dec1b7f8",
+    "semantic_hash": ""
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\auth\\auth.module.ts": {
+  "backend/src/auth/auth.module.ts": {
     "mtime": 1796738745.1837425,
     "ast_hash": "0f3b245021372b7e70d8d552114cd81d",
     "semantic_hash": "0f3b245021372b7e70d8d552114cd81d"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\auth\\auth.service.spec.ts": {
+  "backend/src/auth/auth.service.spec.ts": {
     "mtime": 1796738745.1837425,
     "ast_hash": "c7b9e72be40d7029bb94839c9fffe227",
     "semantic_hash": "c7b9e72be40d7029bb94839c9fffe227"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\auth\\auth.service.ts": {
+  "backend/src/auth/auth.service.ts": {
     "mtime": 1796738745.1837425,
     "ast_hash": "399c6ab6d7cb4536dfa6528fe16fccaf",
     "semantic_hash": "399c6ab6d7cb4536dfa6528fe16fccaf"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\auth\\dto\\login.dto.ts": {
+  "backend/src/auth/dto/login.dto.ts": {
     "mtime": 1796738745.1837425,
     "ast_hash": "a6fcfc39102bcead900af5c2a1392f8a",
     "semantic_hash": "a6fcfc39102bcead900af5c2a1392f8a"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\auth\\guards\\jwt-auth.guard.ts": {
+  "backend/src/auth/guards/jwt-auth.guard.ts": {
     "mtime": 1796738745.1837425,
     "ast_hash": "225d2bb9c420f3c7c430468ec03fa88f",
     "semantic_hash": "225d2bb9c420f3c7c430468ec03fa88f"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\auth\\guards\\permissions.guard.spec.ts": {
+  "backend/src/auth/guards/permissions.guard.spec.ts": {
     "mtime": 1796738745.1837425,
     "ast_hash": "f9a664f43d0e0455407a0c79a892dbcc",
     "semantic_hash": "f9a664f43d0e0455407a0c79a892dbcc"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\auth\\guards\\permissions.guard.ts": {
+  "backend/src/auth/guards/permissions.guard.ts": {
     "mtime": 1796738745.1837425,
     "ast_hash": "d43672809b2697d2f07bc600ba20a404",
     "semantic_hash": "d43672809b2697d2f07bc600ba20a404"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\common\\decorators\\current-user.decorator.ts": {
+  "backend/src/common/decorators/current-user.decorator.ts": {
     "mtime": 1796738745.1837425,
     "ast_hash": "58fa43b7b3cbbf7dab9b6f401f1dd893",
     "semantic_hash": "58fa43b7b3cbbf7dab9b6f401f1dd893"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\common\\decorators\\permissions.decorator.ts": {
+  "backend/src/common/decorators/permissions.decorator.ts": {
     "mtime": 1796738745.1837425,
     "ast_hash": "3c9edcee03818f16143d7d66cd5e70f2",
     "semantic_hash": "3c9edcee03818f16143d7d66cd5e70f2"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\common\\decorators\\public.decorator.ts": {
+  "backend/src/common/decorators/public.decorator.ts": {
     "mtime": 1796738745.1837425,
     "ast_hash": "0f9d0b3ab36a84283b3df44abd2e73f9",
     "semantic_hash": "0f9d0b3ab36a84283b3df44abd2e73f9"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\common\\interfaces\\authenticated-request.interface.ts": {
+  "backend/src/common/interfaces/authenticated-request.interface.ts": {
     "mtime": 1796738745.1837425,
     "ast_hash": "30981fbf348ef69e26e38b1ec997ca33",
     "semantic_hash": "30981fbf348ef69e26e38b1ec997ca33"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\common\\interfaces\\authenticated-user.interface.ts": {
+  "backend/src/common/interfaces/authenticated-user.interface.ts": {
     "mtime": 1796738745.1837425,
     "ast_hash": "eea3fef4576d7a34a4fac003768dc871",
     "semantic_hash": "eea3fef4576d7a34a4fac003768dc871"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\config\\env.validation.ts": {
+  "backend/src/config/env.validation.ts": {
     "mtime": 1796738745.1837425,
     "ast_hash": "d3328f731a7f71247a702a606f3c73ca",
     "semantic_hash": "d3328f731a7f71247a702a606f3c73ca"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\database\\data-source.ts": {
+  "backend/src/database/data-source.ts": {
     "mtime": 1796738745.1837425,
     "ast_hash": "8e4f34a79e6ec4747dd86e606b7638ed",
     "semantic_hash": "8e4f34a79e6ec4747dd86e606b7638ed"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\database\\database.config.ts": {
-    "mtime": 1796738745.1837425,
-    "ast_hash": "ae4dfe05501be6f3407d9f7eaf6f5d0a",
-    "semantic_hash": "ae4dfe05501be6f3407d9f7eaf6f5d0a"
+  "backend/src/database/database.config.ts": {
+    "mtime": 1796741927.192745,
+    "ast_hash": "4e3bd111ddc66cf28131b2204b9f013e",
+    "semantic_hash": ""
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\database\\migrations\\1733000000000-InitialAuth.ts": {
+  "backend/src/database/migrations/1733000000000-InitialAuth.ts": {
     "mtime": 1796738745.1994565,
     "ast_hash": "8b5122900ba5fc2436ac5fc78c6d8e6d",
     "semantic_hash": "8b5122900ba5fc2436ac5fc78c6d8e6d"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\database\\migrations\\1733000001000-AddUserTokenVersion.ts": {
+  "backend/src/database/migrations/1733000001000-AddUserTokenVersion.ts": {
     "mtime": 1796738745.1994565,
     "ast_hash": "896cae83466d611cc0cbbe0a97d807b7",
     "semantic_hash": "896cae83466d611cc0cbbe0a97d807b7"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\database\\seeds\\seed-admin.ts": {
+  "backend/src/database/seeds/seed-admin.ts": {
     "mtime": 1796738745.1994565,
     "ast_hash": "2b1975c43e48bcbe479bc3871b70f410",
     "semantic_hash": "2b1975c43e48bcbe479bc3871b70f410"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\main.ts": {
-    "mtime": 1796738745.1994565,
-    "ast_hash": "b6f56f27f346640f7a0835b2aa1d3122",
-    "semantic_hash": "b6f56f27f346640f7a0835b2aa1d3122"
+  "backend/src/main.ts": {
+    "mtime": 1796741251.9487343,
+    "ast_hash": "b040580dfd5c4eb6b6726ee15fb24a8e",
+    "semantic_hash": ""
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\roles\\entities\\permission.entity.ts": {
+  "backend/src/roles/entities/permission.entity.ts": {
     "mtime": 1796738745.1994565,
     "ast_hash": "9e339786fbd9969a8097da2ed407516e",
     "semantic_hash": "9e339786fbd9969a8097da2ed407516e"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\roles\\entities\\role.entity.ts": {
+  "backend/src/roles/entities/role.entity.ts": {
     "mtime": 1796738745.1994565,
     "ast_hash": "919d936f5b224c9ed9ca9c9f0ff5473f",
     "semantic_hash": "919d936f5b224c9ed9ca9c9f0ff5473f"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\users\\entities\\user.entity.ts": {
+  "backend/src/users/entities/user.entity.ts": {
     "mtime": 1796738745.1994565,
     "ast_hash": "a4737c3536de67c477f00d3916664aa3",
     "semantic_hash": "a4737c3536de67c477f00d3916664aa3"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\users\\users.controller.ts": {
+  "backend/src/users/users.controller.ts": {
     "mtime": 1796738745.1994565,
     "ast_hash": "5fa8dc0e9be19c8ac97410f3897fb334",
     "semantic_hash": "5fa8dc0e9be19c8ac97410f3897fb334"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\users\\users.module.ts": {
+  "backend/src/users/users.module.ts": {
     "mtime": 1796738745.1994565,
     "ast_hash": "81483dd0ee126606ccdebe4440bbe081",
     "semantic_hash": "81483dd0ee126606ccdebe4440bbe081"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\src\\users\\users.service.ts": {
+  "backend/src/users/users.service.ts": {
     "mtime": 1796738745.1994565,
     "ast_hash": "62486c0ab0f3c73aeb159ed628b0579a",
     "semantic_hash": "62486c0ab0f3c73aeb159ed628b0579a"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\test\\app.e2e-spec.ts": {
+  "backend/test/app.e2e-spec.ts": {
     "mtime": 1796738745.1994565,
     "ast_hash": "11ce5b2c8f1460f0c178a88889a6d325",
     "semantic_hash": "11ce5b2c8f1460f0c178a88889a6d325"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\tsconfig.build.json": {
+  "backend/tsconfig.build.json": {
     "mtime": 1796738745.1994565,
     "ast_hash": "ec778f0251ce9c58bc38be504c852d39",
     "semantic_hash": "ec778f0251ce9c58bc38be504c852d39"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\tsconfig.json": {
+  "backend/tsconfig.json": {
     "mtime": 1796738745.1994565,
     "ast_hash": "f8060d50a535b53dafc3c5269fae3672",
     "semantic_hash": "f8060d50a535b53dafc3c5269fae3672"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\vitest.config.e2e.ts": {
+  "backend/vitest.config.e2e.ts": {
     "mtime": 1796738745.1994565,
     "ast_hash": "bac9aae0eca29868f2b4701e7ab7c8ef",
     "semantic_hash": "bac9aae0eca29868f2b4701e7ab7c8ef"
   },
-  "D:\\Apps\\Nest\\familykep\\backend\\vitest.config.ts": {
+  "backend/vitest.config.ts": {
     "mtime": 1796738745.1994565,
     "ast_hash": "f3debe4546f6a6ade2212018db31296b",
     "semantic_hash": "f3debe4546f6a6ade2212018db31296b"
   },
-  "D:\\Apps\\Nest\\familykep\\frontend\\angular.json": {
-    "mtime": 1796738745.1994565,
-    "ast_hash": "44866e26dda35c3b5b6f0b692bc50872",
-    "semantic_hash": "44866e26dda35c3b5b6f0b692bc50872"
+  "frontend/angular.json": {
+    "mtime": 1796741251.94936,
+    "ast_hash": "1ed3b45cf1f6cb8ccd213e0beddecdcf",
+    "semantic_hash": ""
   },
-  "D:\\Apps\\Nest\\familykep\\frontend\\package.json": {
-    "mtime": 1796738745.1994565,
-    "ast_hash": "f3c740869c2acaf4ea17f5a476d6a8e0",
-    "semantic_hash": "f3c740869c2acaf4ea17f5a476d6a8e0"
+  "frontend/package.json": {
+    "mtime": 1796741251.951591,
+    "ast_hash": "edcef8000f46b6c235d53a5810fd81fe",
+    "semantic_hash": ""
   },
-  "D:\\Apps\\Nest\\familykep\\frontend\\src\\app\\app.config.ts": {
-    "mtime": 1796738745.1994565,
-    "ast_hash": "1722b88083dd16fb268d847b3fdc188e",
-    "semantic_hash": "1722b88083dd16fb268d847b3fdc188e"
+  "frontend/src/app/app.config.ts": {
+    "mtime": 1796742249.142204,
+    "ast_hash": "b25aa0990f95c4a6c479076b257a19c5",
+    "semantic_hash": ""
   },
-  "D:\\Apps\\Nest\\familykep\\frontend\\src\\app\\app.routes.ts": {
+  "frontend/src/app/app.routes.ts": {
     "mtime": 1796738745.1994565,
     "ast_hash": "b52f1640282f45f415078ed31ede2c01",
     "semantic_hash": "b52f1640282f45f415078ed31ede2c01"
   },
-  "D:\\Apps\\Nest\\familykep\\frontend\\src\\app\\app.spec.ts": {
+  "frontend/src/app/app.spec.ts": {
     "mtime": 1796738745.1994565,
     "ast_hash": "81ae92d11fcac9409e4584ea330e8c0a",
     "semantic_hash": "81ae92d11fcac9409e4584ea330e8c0a"
   },
-  "D:\\Apps\\Nest\\familykep\\frontend\\src\\app\\app.ts": {
+  "frontend/src/app/app.ts": {
     "mtime": 1796738745.1994565,
     "ast_hash": "fb4598c94de3079180d1f301e0d651a6",
     "semantic_hash": "fb4598c94de3079180d1f301e0d651a6"
   },
-  "D:\\Apps\\Nest\\familykep\\frontend\\src\\app\\core\\guards\\auth.guard.ts": {
+  "frontend/src/app/core/guards/auth.guard.ts": {
     "mtime": 1796738745.1994565,
     "ast_hash": "488e5500cb2443e805bb01d3c6c4c59a",
     "semantic_hash": "488e5500cb2443e805bb01d3c6c4c59a"
   },
-  "D:\\Apps\\Nest\\familykep\\frontend\\src\\app\\core\\interceptors\\auth.interceptor.ts": {
+  "frontend/src/app/core/interceptors/auth.interceptor.ts": {
     "mtime": 1796738745.1994565,
     "ast_hash": "d40bfdda71bf73f5732593b18f786daf",
     "semantic_hash": "d40bfdda71bf73f5732593b18f786daf"
   },
-  "D:\\Apps\\Nest\\familykep\\frontend\\src\\app\\core\\models\\auth.models.ts": {
+  "frontend/src/app/core/models/auth.models.ts": {
     "mtime": 1796738745.1994565,
     "ast_hash": "a29e3b7bea4c9cbc0a9c9f4127953af6",
     "semantic_hash": "a29e3b7bea4c9cbc0a9c9f4127953af6"
   },
-  "D:\\Apps\\Nest\\familykep\\frontend\\src\\app\\core\\services\\auth.service.ts": {
+  "frontend/src/app/core/services/auth.service.ts": {
     "mtime": 1796738745.1994565,
     "ast_hash": "8cb789891e29210bed9603fbfcbe2870",
     "semantic_hash": "8cb789891e29210bed9603fbfcbe2870"
   },
-  "D:\\Apps\\Nest\\familykep\\frontend\\src\\app\\home\\home.component.ts": {
-    "mtime": 1796739515.6090684,
-    "ast_hash": "272f95934907c564d18292eb22ea3254",
-    "semantic_hash": "272f95934907c564d18292eb22ea3254"
+  "frontend/src/app/home/home.component.ts": {
+    "mtime": 1796741251.9531753,
+    "ast_hash": "15ef353db24a273ca36bf40a87b6dd5e",
+    "semantic_hash": ""
   },
-  "D:\\Apps\\Nest\\familykep\\frontend\\src\\app\\login\\login.component.ts": {
-    "mtime": 1796738745.1994565,
-    "ast_hash": "e976fdffec7f998fb05bf026effe6f32",
-    "semantic_hash": "e976fdffec7f998fb05bf026effe6f32"
+  "frontend/src/app/login/login.component.ts": {
+    "mtime": 1796742514.670439,
+    "ast_hash": "0c5d85a62949dc4710358da3affd3718",
+    "semantic_hash": ""
   },
-  "D:\\Apps\\Nest\\familykep\\frontend\\src\\environments\\environment.production.ts": {
+  "frontend/src/environments/environment.production.ts": {
     "mtime": 1796738745.1994565,
     "ast_hash": "5bdea23f66660297c6a55e6f3b39d3f7",
     "semantic_hash": "5bdea23f66660297c6a55e6f3b39d3f7"
   },
-  "D:\\Apps\\Nest\\familykep\\frontend\\src\\environments\\environment.ts": {
+  "frontend/src/environments/environment.ts": {
     "mtime": 1796738745.1994565,
     "ast_hash": "12f2058cd1f17694c8474bcffa2e6848",
     "semantic_hash": "12f2058cd1f17694c8474bcffa2e6848"
   },
-  "D:\\Apps\\Nest\\familykep\\frontend\\src\\main.ts": {
+  "frontend/src/main.ts": {
     "mtime": 1796738745.1994565,
     "ast_hash": "1289536d6d8f94242a4ffc598d094633",
     "semantic_hash": "1289536d6d8f94242a4ffc598d094633"
   },
-  "D:\\Apps\\Nest\\familykep\\frontend\\tsconfig.app.json": {
+  "frontend/tsconfig.app.json": {
     "mtime": 1796738745.1994565,
     "ast_hash": "e36d55dc3a81c35d0328a257103d6d3d",
     "semantic_hash": "e36d55dc3a81c35d0328a257103d6d3d"
   },
-  "D:\\Apps\\Nest\\familykep\\frontend\\tsconfig.json": {
+  "frontend/tsconfig.json": {
     "mtime": 1796738745.1994565,
     "ast_hash": "53bc94dc8fdca030fe291132353484a9",
     "semantic_hash": "53bc94dc8fdca030fe291132353484a9"
   },
-  "D:\\Apps\\Nest\\familykep\\frontend\\tsconfig.spec.json": {
+  "frontend/tsconfig.spec.json": {
     "mtime": 1796738745.1994565,
     "ast_hash": "9e61a5663cdfef3c963a3595ac1a7813",
     "semantic_hash": "9e61a5663cdfef3c963a3595ac1a7813"
   },
-  "D:\\Apps\\Nest\\familykep\\docs\\AUTHENTICATION.md": {
+  "docs/AUTHENTICATION.md": {
     "mtime": 1796738745.1994565,
     "ast_hash": "357e287838055d8532e611084f01459b",
     "semantic_hash": "357e287838055d8532e611084f01459b"
   },
-  "D:\\Apps\\Nest\\familykep\\frontend\\src\\app\\app.html": {
+  "frontend/src/app/app.html": {
     "mtime": 1796738745.1994565,
     "ast_hash": "ca8227d75de4e8e15bf204e2cd477251",
     "semantic_hash": "ca8227d75de4e8e15bf204e2cd477251"
   },
-  "D:\\Apps\\Nest\\familykep\\frontend\\src\\app\\home\\home.component.html": {
-    "mtime": 1796739515.7801738,
-    "ast_hash": "51e8ed86c08d7b2c2a0a6603e88c4167",
-    "semantic_hash": "51e8ed86c08d7b2c2a0a6603e88c4167"
+  "frontend/src/app/home/home.component.html": {
+    "mtime": 1796741251.9526665,
+    "ast_hash": "cdf781850f54b055d95f31e6514dd6d7",
+    "semantic_hash": ""
   },
-  "D:\\Apps\\Nest\\familykep\\frontend\\src\\app\\login\\login.component.html": {
-    "mtime": 1796738745.1994565,
-    "ast_hash": "1b80ced5b5ebb0f75eae76818a0055c1",
-    "semantic_hash": "1b80ced5b5ebb0f75eae76818a0055c1"
+  "frontend/src/app/login/login.component.html": {
+    "mtime": 1796742514.6967313,
+    "ast_hash": "b5c6c51f80d8b5bf0e33b9f63226be09",
+    "semantic_hash": ""
   },
-  "D:\\Apps\\Nest\\familykep\\frontend\\src\\index.html": {
-    "mtime": 1796739437.9290998,
-    "ast_hash": "bd17bb909b5dea0701bc0b0b551f772e",
-    "semantic_hash": "bd17bb909b5dea0701bc0b0b551f772e"
+  "frontend/src/index.html": {
+    "mtime": 1796741805.2653663,
+    "ast_hash": "1a12a20ac68f83195bc151ba91e3c78b",
+    "semantic_hash": ""
+  },
+  "backend/src/auth/auth.controller.spec.ts": {
+    "mtime": 1796740202.4431944,
+    "ast_hash": "e9e7aca3c6770e991352504865881119",
+    "semantic_hash": ""
+  },
+  "frontend/.postcssrc.json": {
+    "mtime": 1796741251.9487343,
+    "ast_hash": "d8997b164e9f8b10663ab88c151cef29",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/core/services/viewport.service.ts": {
+    "mtime": 1796739439.563915,
+    "ast_hash": "956f435252f49f45a1456f630de99459",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/home/desktop/home-desktop.component.ts": {
+    "mtime": 1796742514.7254927,
+    "ast_hash": "fd4985799a24b6b9dd0b4849239ad45b",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/home/mobile/home-mobile.component.ts": {
+    "mtime": 1796742590.8348746,
+    "ast_hash": "1c038bd5fc83bf30cf3b9ca460dce040",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/home/state/home-dashboard-state.service.ts": {
+    "mtime": 1796742479.4535286,
+    "ast_hash": "0a9bff52bf545f665c34cf21ab145d31",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/shared/desktop/slide-over-drawer.component.ts": {
+    "mtime": 1796742479.3508897,
+    "ast_hash": "48920b1dd6571ae3f96400a12927dcb8",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/shared/mobile/bottom-sheet/bottom-sheet.component.ts": {
+    "mtime": 1796742479.3816054,
+    "ast_hash": "c899fe9fc45e39c847da027530126666",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/shared/mobile/horizontal-chips/horizontal-chips.component.ts": {
+    "mtime": 1796739460.27914,
+    "ast_hash": "563ca6e5b78e11061d66cec0c5d63347",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/shared/mobile/mobile-card-list/mobile-card-list.component.ts": {
+    "mtime": 1796741251.9575777,
+    "ast_hash": "ca19712d98f0ba324a43fa6d5bbdd52d",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/shared/mobile/mobile-fab/mobile-fab.component.ts": {
+    "mtime": 1796741251.958138,
+    "ast_hash": "76bbcf0fe84cd11d3d69727577fd291d",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/shared/ui/brand-mark/brand-mark.component.ts": {
+    "mtime": 1796741805.2599785,
+    "ast_hash": "84ffcb28b4619542f6510f832660abc4",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/shared/ui/icon/app-icon.component.ts": {
+    "mtime": 1796741943.6384106,
+    "ast_hash": "065ec0261978e902b64d283f547d6c5c",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/home/desktop/home-desktop.component.html": {
+    "mtime": 1796742569.9913902,
+    "ast_hash": "ec6d20600fd890b67dcf8b71b8e43ee2",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/home/mobile/home-mobile.component.html": {
+    "mtime": 1796742613.889727,
+    "ast_hash": "a76a859eca5bf0f89444a1b4236074d1",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/shared/mobile/bottom-sheet/bottom-sheet.component.html": {
+    "mtime": 1796742479.4138124,
+    "ast_hash": "8bacb8f3297af97058bf81f7554065c6",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/shared/mobile/horizontal-chips/horizontal-chips.component.html": {
+    "mtime": 1796741805.2575617,
+    "ast_hash": "9e21459b70b571086e1962c5b374abd9",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/shared/mobile/mobile-card-list/mobile-card-list.component.html": {
+    "mtime": 1796741805.2582421,
+    "ast_hash": "0b03d31a00ac7b92991e21f8b08ec71e",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/shared/mobile/mobile-fab/mobile-fab.component.html": {
+    "mtime": 1796741805.2588518,
+    "ast_hash": "4e8b0dd3e4ff01f3039cdee79fb3572b",
+    "semantic_hash": ""
+  },
+  "backend/src/batches/batches.controller.ts": {
+    "mtime": 1796742454.165392,
+    "ast_hash": "23689905c93f5b19ec81c21e41005fa3",
+    "semantic_hash": ""
+  },
+  "backend/src/batches/batches.module.ts": {
+    "mtime": 1796741918.9106255,
+    "ast_hash": "71fd1d1f0665d781ed7af014edba1c2b",
+    "semantic_hash": ""
+  },
+  "backend/src/batches/batches.service.ts": {
+    "mtime": 1796741918.8657372,
+    "ast_hash": "0f30f680e74f86668d95695cc852c560",
+    "semantic_hash": ""
+  },
+  "backend/src/batches/dto/create-batch.dto.ts": {
+    "mtime": 1796741918.7607608,
+    "ast_hash": "44f1b4de3726c4c39eb01f32274a689b",
+    "semantic_hash": ""
+  },
+  "backend/src/batches/dto/update-batch.dto.ts": {
+    "mtime": 1796741918.8462162,
+    "ast_hash": "039534da9c435271f5d290bfeb9e422a",
+    "semantic_hash": ""
+  },
+  "backend/src/batches/entities/batch.entity.ts": {
+    "mtime": 1796741918.7297177,
+    "ast_hash": "c67bf941a0dc2342c6c091fc2b3d0fa6",
+    "semantic_hash": ""
+  },
+  "backend/src/database/migrations/1733000002000-CreateBatchesTable.ts": {
+    "mtime": 1796741918.7040224,
+    "ast_hash": "705cb31ebe8457403073da3131a0bc3b",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/core/models/batch.models.ts": {
+    "mtime": 1796741943.5977304,
+    "ast_hash": "1a3b7ecf11d0cfec26f1708afca76ef4",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/core/services/batches.service.ts": {
+    "mtime": 1796741943.6176853,
+    "ast_hash": "64185415d87f2a7b8dab47fdb9db9305",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/home/shared/batch-form/batch-form.component.ts": {
+    "mtime": 1796742502.5947132,
+    "ast_hash": "f742a9e70cae7de93870853a336c8cc8",
+    "semantic_hash": ""
+  },
+  "docs/UI-UX-AUDIT.md": {
+    "mtime": 1796742623.2796154,
+    "ast_hash": "bc210a43a9cd78e2dfe9f8170c5098f1",
+    "semantic_hash": ""
+  },
+  "frontend/public/images/family-visit-banner.jpg": {
+    "mtime": 1796741804.935729,
+    "ast_hash": "f6841624f142579457f0c0ae304934ab",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/shared/ui/a11y/modal-focus.helper.ts": {
+    "mtime": 1796742479.3214958,
+    "ast_hash": "fea3656ac8d3d8b6cc60ea7c5e1a91d9",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/specs/2026-12-08-rundown-design.md": {
+    "mtime": 1796743189.853921,
+    "ast_hash": "0a643c8b7bc42e8051627a8809c1605d",
+    "semantic_hash": ""
   }
 }

@@ -21,7 +21,10 @@ export type AppIconName =
   | 'sliders'
   | 'eye'
   | 'eye-off'
-  | 'arrow-right';
+  | 'arrow-right'
+  | 'layers'
+  | 'calendar'
+  | 'trash';
 
 @Component({
   selector: 'app-icon',
@@ -133,6 +136,22 @@ export type AppIconName =
         @case ('arrow-right') {
           <path d="M5 12h14" />
           <path d="m12 5 7 7-7 7" />
+        }
+        @case ('layers') {
+          <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+          <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+          <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+        }
+        @case ('calendar') {
+          <path d="M8 2v4" />
+          <path d="M16 2v4" />
+          <rect width="18" height="18" x="3" y="4" rx="2" />
+          <path d="M3 10h18" />
+        }
+        @case ('trash') {
+          <path d="M3 6h18" />
+          <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+          <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
         }
       }
     </svg>

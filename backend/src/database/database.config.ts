@@ -1,15 +1,23 @@
 import type { DataSourceOptions } from 'typeorm';
+import { BatchEntity } from '../batches/entities/batch.entity.js';
 import { PermissionEntity } from '../roles/entities/permission.entity.js';
 import { RoleEntity } from '../roles/entities/role.entity.js';
 import { UserEntity } from '../users/entities/user.entity.js';
 import { InitialAuth1733000000000 } from './migrations/1733000000000-InitialAuth.js';
 import { AddUserTokenVersion1733000001000 } from './migrations/1733000001000-AddUserTokenVersion.js';
+import { CreateBatchesTable1733000002000 } from './migrations/1733000002000-CreateBatchesTable.js';
 
-export const REGISTERED_ENTITIES = [RoleEntity, PermissionEntity, UserEntity];
+export const REGISTERED_ENTITIES = [
+  RoleEntity,
+  PermissionEntity,
+  UserEntity,
+  BatchEntity,
+];
 
 export const REGISTERED_MIGRATIONS = [
   InitialAuth1733000000000,
   AddUserTokenVersion1733000001000,
+  CreateBatchesTable1733000002000,
 ];
 
 export function buildDatabaseOptions(

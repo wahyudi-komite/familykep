@@ -115,27 +115,27 @@ Isu teknis UX yang nyata: navigasi tidak masuk URL (back button keluar app), mod
 
 ## Checklist tindak lanjut
 
-- [ ] P0-1 Navigasi section masuk URL (route/query param)
-- [ ] P0-2 Konten sesuai audiens peserta (alur family visit)
-- [ ] P0-3 Focus trap + scroll lock + focus restore untuk modal/drawer
-- [ ] P0-4 Aksi tabel desktop tidak hover-only
-- [ ] P0-5 Responsif tablet 768–1023px
-- [ ] P0-6 Konfirmasi hapus batch
-- [ ] P0-7 Pesan validasi field form batch
-- [ ] P0-8 Hilangkan loop "Kembali" pada forced password change
-- [ ] P1-9 Pisahkan status kredensial vs status akun
-- [ ] P1-10 Perbaiki kontras badge/error merah
-- [ ] P1-11 Registrasi locale `id-ID`
-- [ ] P1-12 Pemetaan error login 429/5xx
-- [ ] P1-13 Revalidasi konfirmasi password
-- [ ] P1-14 `aria-live` untuk error async + label search
-- [ ] P1-15 Dukungan `prefers-reduced-motion`
+- [x] P0-1 Navigasi section masuk URL (route/query param)
+- [x] P0-2 Konten sesuai audiens peserta (alur family visit)
+- [x] P0-3 Focus trap + scroll lock + focus restore untuk modal/drawer
+- [x] P0-4 Aksi tabel desktop tidak hover-only
+- [x] P0-5 Responsif tablet 768–1023px
+- [x] P0-6 Konfirmasi hapus batch
+- [x] P0-7 Pesan validasi field form batch
+- [x] P0-8 Hilangkan loop "Kembali" pada forced password change
+- [x] P1-9 Pisahkan status kredensial vs status akun
+- [x] P1-10 Perbaiki kontras badge/error merah
+- [x] P1-11 Registrasi locale `id-ID`
+- [x] P1-12 Pemetaan error login 429/5xx
+- [x] P1-13 Revalidasi konfirmasi password
+- [x] P1-14 `aria-live` untuk error async + label search
+- [x] P1-15 Dukungan `prefers-reduced-motion`
 - [ ] P1-16 `theme-color`, manifest, optimasi banner
 - [ ] P1-17 Konsistensi affordance sheet (drag/exit animation)
 - [ ] P2-18 Migrasi ke design token
 - [ ] P2-19 Kurangi duplikasi desktop/mobile
 - [ ] P2-20 Feedback "Sinkronkan Sesi"
-- [ ] P2-21 Perbaiki form batch (textarea, validasi waktu)
+- [x] P2-21 Perbaiki form batch (textarea, validasi waktu)
 - [ ] P2-22 Konsistensi bahasa ID/EN
 - [ ] P2-23 Izin yang tepat untuk gating batch
 - [ ] P2-24 Tambah test komponen UI

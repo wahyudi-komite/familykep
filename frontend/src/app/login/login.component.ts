@@ -54,12 +54,27 @@ export class LoginComponent {
             this.route.snapshot.queryParamMap.get('returnUrl') ?? '/';
           void this.router.navigateByUrl(returnUrl);
         },
-        error: (error: { status?: number }) => {
-          this.errorMessage.set(
-            error.status === 401
-              ? 'Username atau password salah.'
-              : 'Tidak dapat terhubung ke server. Coba lagi.',
-          );
+        error: (error: { status?: number; error?: { message?: string } }) => {
+          if (error.status === 401) {
+            this.errorMessage.set('Username atau password salah.');
+          } else if (error.status === 423) {
+            this.errorMessage.set(
+              'Akun Anda nonaktif. Hubungi admin untuk mengaktifkan kembali.',
+            );
+          } else if (error.status === 429) {
+            this.errorMessage.set(
+              'Terlalu banyak percobaan masuk. Tunggu 1 menit lalu coba lagi.',
+            );
+          } else if (error.status && error.status >= 500) {
+            this.errorMessage.set(
+              'Terjadi gangguan pada server. Silakan coba beberapa saat lagi.',
+            );
+          } else {
+            this.errorMessage.set(
+              error.error?.message ??
+                'Tidak dapat terhubung ke server. Coba lagi.',
+            );
+          }
         },
       });
   }

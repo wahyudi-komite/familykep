@@ -1,5 +1,17 @@
-import { Component, HostListener, input, output } from '@angular/core';
+import {
+  Component,
+  effect,
+  ElementRef,
+  HostListener,
+  input,
+  OnDestroy,
+  output,
+  viewChild,
+} from '@angular/core';
+import { ModalFocusGuard } from '../ui/a11y/modal-focus.helper';
 import { AppIconComponent } from '../ui/icon/app-icon.component';
+
+let nextDrawerId = 0;
 
 @Component({
   selector: 'app-slide-over-drawer',
@@ -12,10 +24,13 @@ import { AppIconComponent } from '../ui/icon/app-icon.component';
         (click)="closed.emit()"
       >
         <aside
-          class="relative flex h-full w-full max-w-[440px] flex-col border-l border-black/10 bg-white text-[#14171A] animate-spring-drawer"
+          #drawerPanel
+          tabindex="-1"
+          class="relative flex h-full w-full max-w-[440px] flex-col border-l border-black/10 bg-white text-[#14171A] outline-none animate-spring-drawer"
           role="dialog"
           aria-modal="true"
-          [attr.aria-label]="title() || 'Panel Detail'"
+          [attr.aria-labelledby]="title() ? titleId : null"
+          [attr.aria-label]="title() ? null : 'Panel Detail'"
           (click)="$event.stopPropagation()"
         >
           <header
@@ -24,12 +39,12 @@ import { AppIconComponent } from '../ui/icon/app-icon.component';
             <div class="min-w-0">
               @if (eyebrow()) {
                 <p
-                  class="font-mono-tabular text-[11px] font-semibold uppercase tracking-widest text-[#D91E2A]"
+                  class="font-mono-tabular text-[11px] font-semibold uppercase tracking-widest text-[#B3121D]"
                 >
                   {{ eyebrow() }}
                 </p>
               }
-              <h2 class="truncate text-base font-bold tracking-tight">
+              <h2 [id]="titleId" class="truncate text-base font-bold tracking-tight">
                 {{ title() }}
               </h2>
             </div>
@@ -52,16 +67,40 @@ import { AppIconComponent } from '../ui/icon/app-icon.component';
     }
   `,
 })
-export class SlideOverDrawerComponent {
+export class SlideOverDrawerComponent implements OnDestroy {
   readonly open = input<boolean>(false);
   readonly title = input<string>('');
   readonly eyebrow = input<string>('');
   readonly closed = output<void>();
 
-  @HostListener('document:keydown.escape')
-  onEscape(): void {
-    if (this.open()) {
+  readonly titleId = `drawer-title-${++nextDrawerId}`;
+  private readonly panelRef = viewChild<ElementRef<HTMLElement>>('drawerPanel');
+  private readonly focusGuard = new ModalFocusGuard();
+
+  constructor() {
+    effect(() => {
+      if (this.open()) {
+        this.focusGuard.activate(this.panelRef()?.nativeElement ?? null);
+      } else {
+        this.focusGuard.deactivate();
+      }
+    });
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  onKeydown(event: KeyboardEvent): void {
+    if (!this.open()) return;
+    if (event.key === 'Escape') {
       this.closed.emit();
+      return;
     }
+    this.focusGuard.handleTabKey(
+      event,
+      this.panelRef()?.nativeElement ?? null,
+    );
+  }
+
+  ngOnDestroy(): void {
+    this.focusGuard.deactivate();
   }
 }

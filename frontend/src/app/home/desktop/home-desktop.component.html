@@ -30,7 +30,7 @@
         ></div>
 
         <ul class="relative m-0 grid list-none gap-1 p-0">
-          @for (item of state.navItems; track item.id) {
+          @for (item of state.navItems(); track item.id) {
             <li>
               <button
                 type="button"
@@ -111,6 +111,17 @@
       </div>
 
       <div class="flex items-center gap-2.5">
+        @if (state.canManageBatches()) {
+          <button
+            type="button"
+            class="inline-flex h-10 items-center gap-2 rounded-xl bg-[#D91E2A] px-4 text-xs font-bold text-white transition-all hover:brightness-95 active:scale-[0.97]"
+            (click)="state.setSection('batch'); state.openCreateBatch()"
+          >
+            <app-icon name="plus" [size]="15" />
+            <span>Buat Batch</span>
+          </button>
+        }
+
         <button
           type="button"
           class="inline-flex h-10 items-center gap-2 rounded-xl border border-black/10 bg-white px-3.5 text-xs font-semibold text-[#14171A] transition-colors hover:border-black/25 active:scale-[0.97]"
@@ -122,7 +133,7 @@
 
         <a
           routerLink="/change-password"
-          class="inline-flex h-10 items-center gap-2 rounded-xl bg-[#D91E2A] px-4 text-xs font-bold text-white transition-transform hover:brightness-95 active:scale-[0.97]"
+          class="inline-flex h-10 items-center gap-2 rounded-xl border border-black/10 bg-white px-3.5 text-xs font-semibold text-[#14171A] transition-colors hover:border-black/25 active:scale-[0.97]"
         >
           <app-icon name="lock" [size]="15" />
           <span>Ganti Password</span>
@@ -176,13 +187,13 @@
               <button
                 type="button"
                 class="inline-flex h-10 items-center gap-2 rounded-xl bg-[#D91E2A] px-4 text-xs font-bold text-white transition-transform hover:brightness-95 active:scale-[0.97]"
-                (click)="state.setSection('akses')"
+                (click)="state.setSection('batch')"
               >
-                <span>Buka Matriks Akses</span>
+                <span>{{ state.canManageBatches() ? 'Kelola Jadwal Batch' : 'Lihat Jadwal Kunjungan' }}</span>
                 <app-icon name="arrow-up-right" [size]="15" />
               </button>
               <span class="font-mono-tabular text-xs text-[#5C636A]">
-                {{ state.accessEntries().length }} izin terdaftar pada role ini
+                {{ state.canManageBatches() ? state.accessEntries().length + ' izin aktif' : 'ADM Engine Plant' }}
               </span>
             </div>
           </article>
@@ -227,7 +238,7 @@
                 <dd class="font-mono-tabular mt-1 text-sm font-medium">
                   {{
                     user().lastLoginAt
-                      ? (user().lastLoginAt | date: 'dd MMM yyyy · HH:mm')
+                      ? (user().lastLoginAt | date: 'dd MMMM yyyy · HH:mm') + ' WIB'
                       : 'Sesi pertama'
                   }}
                 </dd>
@@ -267,43 +278,229 @@
             </div>
           </article>
 
-          <!-- Permissions Preview Bento (8 cols) -->
-          <article
-            class="spotlight-card col-span-12 rounded-2xl border border-black/10 bg-white p-6 transition-colors hover:border-black/25 lg:col-span-8"
-            (mousemove)="onCardMouseMove($event)"
-          >
-            <div class="flex items-center justify-between gap-2">
-              <span
-                class="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5C636A]"
-              >
-                HAK AKSES AKTIF
-              </span>
-              <button
-                type="button"
-                class="font-mono-tabular text-xs font-semibold text-[#D91E2A] hover:underline"
-                (click)="state.setSection('akses')"
-              >
-                Kelola Semua →
-              </button>
-            </div>
-
-            <div class="mt-4 flex flex-wrap gap-2">
-              @for (entry of state.accessEntries(); track entry.id) {
+          @if (state.canManageBatches()) {
+            <article
+              class="spotlight-card col-span-12 rounded-2xl border border-black/10 bg-white p-6 transition-colors hover:border-black/25 lg:col-span-8"
+              (mousemove)="onCardMouseMove($event)"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span
+                  class="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5C636A]"
+                >
+                  HAK AKSES AKTIF
+                </span>
                 <button
                   type="button"
-                  class="font-mono-tabular inline-flex items-center gap-2 rounded-xl border border-black/10 bg-[#F7F8F5] px-3 py-2 text-xs font-semibold text-[#14171A] transition-all hover:border-[#D91E2A] hover:bg-white active:scale-[0.97]"
-                  (click)="state.openDetail(entry)"
+                  class="font-mono-tabular text-xs font-semibold text-[#B3121D] hover:underline"
+                  (click)="state.setSection('akses')"
                 >
-                  <span class="h-1.5 w-1.5 rounded-full bg-[#D91E2A]"></span>
-                  <span>{{ entry.code }}</span>
+                  Kelola Semua →
                 </button>
-              } @empty {
-                <p class="text-sm text-[#5C636A]">
-                  Tidak ada permission eksplisit pada role ini.
-                </p>
+              </div>
+
+              <div class="mt-4 flex flex-wrap gap-2">
+                @for (entry of state.accessEntries(); track entry.id) {
+                  <button
+                    type="button"
+                    class="font-mono-tabular inline-flex items-center gap-2 rounded-xl border border-black/10 bg-[#F7F8F5] px-3 py-2 text-xs font-semibold text-[#14171A] transition-all hover:border-[#D91E2A] hover:bg-white active:scale-[0.97]"
+                    (click)="state.openDetail(entry)"
+                  >
+                    <span class="h-1.5 w-1.5 rounded-full bg-[#D91E2A]"></span>
+                    <span>{{ entry.code }}</span>
+                  </button>
+                } @empty {
+                  <p class="text-sm text-[#5C636A]">
+                    Tidak ada permission eksplisit pada role ini.
+                  </p>
+                }
+              </div>
+            </article>
+          } @else {
+            <article
+              class="spotlight-card col-span-12 rounded-2xl border border-black/10 bg-white p-6 transition-colors hover:border-black/25 lg:col-span-8"
+              (mousemove)="onCardMouseMove($event)"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span
+                  class="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5C636A]"
+                >
+                  INFORMASI KEGIATAN
+                </span>
+                <button
+                  type="button"
+                  class="font-mono-tabular text-xs font-semibold text-[#B3121D] hover:underline"
+                  (click)="state.setSection('batch')"
+                >
+                  Lihat Jadwal →
+                </button>
+              </div>
+              <div class="mt-4 grid gap-3 sm:grid-cols-3">
+                <div class="rounded-xl border border-black/10 bg-[#F7F8F5] p-3.5">
+                  <span class="inline-block h-2 w-2 rounded-full bg-[#D91E2A]"></span>
+                  <p class="mt-2 text-xs font-bold">Tur Engine Plant</p>
+                  <p class="mt-0.5 text-[11px] text-[#5C636A]">Kunjungan area produksi bersama keluarga.</p>
+                </div>
+                <div class="rounded-xl border border-black/10 bg-[#F7F8F5] p-3.5">
+                  <span class="inline-block h-2 w-2 rounded-full bg-[#FACC15]"></span>
+                  <p class="mt-2 text-xs font-bold">Area Keluarga</p>
+                  <p class="mt-0.5 text-[11px] text-[#5C636A]">Wahana anak, foto, dan ramah tamah.</p>
+                </div>
+                <div class="rounded-xl border border-black/10 bg-[#F7F8F5] p-3.5">
+                  <span class="inline-block h-2 w-2 rounded-full bg-[#3E9A2B]"></span>
+                  <p class="mt-2 text-xs font-bold">Titik Kumpul</p>
+                  <p class="mt-0.5 text-[11px] text-[#5C636A]">Lobby Utama ADM Engine Plant.</p>
+                </div>
+              </div>
+            </article>
+          }
+        </section>
+      }
+
+      @case ('batch') {
+        <!-- Batch Management / Jadwal Kunjungan + Slide-Over Drawer -->
+        <section class="rounded-2xl border border-black/10 bg-white p-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            @if (state.canManageBatches()) {
+              <div class="flex flex-wrap items-center gap-2">
+                @for (chip of state.batchStatusChips(); track chip.id) {
+                  <button
+                    type="button"
+                    class="inline-flex h-9 items-center gap-2 rounded-full border px-3.5 text-xs font-semibold transition-all active:scale-[0.97]"
+                    [class]="
+                      state.batchStatusFilter() === chip.id
+                        ? 'border-[#D91E2A] bg-[#D91E2A] text-white'
+                        : 'border-black/10 bg-[#F7F8F5] text-[#14171A] hover:border-black/25'
+                    "
+                    (click)="state.batchStatusFilter.set($any(chip.id))"
+                  >
+                    <span>{{ chip.label }}</span>
+                    @if (chip.count !== undefined) {
+                      <span class="font-mono-tabular opacity-80">
+                        {{ chip.count }}
+                      </span>
+                    }
+                  </button>
+                }
+              </div>
+            } @else {
+              <div>
+                <h2 class="text-base font-bold tracking-tight">Jadwal Kunjungan Terbuka</h2>
+                <p class="text-xs text-[#5C636A]">Daftar sesi Family Visit ADM Engine Plant yang sedang dibuka.</p>
+              </div>
+            }
+
+            <div class="flex items-center gap-2.5">
+              <div class="relative w-56">
+                <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#5C636A]">
+                  <app-icon name="search" [size]="15" />
+                </span>
+                <input
+                  type="search"
+                  aria-label="Cari kode atau nama batch"
+                  [value]="state.batchSearchQuery()"
+                  (input)="state.batchSearchQuery.set($any($event.target).value)"
+                  placeholder="Cari kode atau nama batch..."
+                  class="h-9 w-full rounded-xl border border-black/10 bg-[#F7F8F5] pl-9 pr-3 text-xs font-medium text-[#14171A] outline-none placeholder:text-[#5C636A] focus:border-[#D91E2A] focus:bg-white"
+                />
+              </div>
+
+              @if (state.canManageBatches()) {
+                <button
+                  type="button"
+                  class="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#D91E2A] px-3.5 text-xs font-bold text-white transition-all hover:brightness-95 active:scale-[0.97]"
+                  (click)="state.openCreateBatch()"
+                >
+                  <app-icon name="plus" [size]="15" />
+                  <span>Tambah Batch</span>
+                </button>
               }
             </div>
-          </article>
+          </div>
+
+          @if (state.batchError()) {
+            <p
+              class="mt-4 rounded-xl border border-[#D91E2A]/30 bg-[#D91E2A]/10 px-4 py-2.5 text-xs font-semibold text-[#B3121D]"
+              role="alert"
+            >
+              {{ state.batchError() }}
+            </p>
+          }
+
+          <div class="mt-5 overflow-x-auto rounded-xl border border-black/10">
+            <table class="w-full min-w-[720px] border-collapse text-left text-sm">
+              <thead class="border-b border-black/10 bg-[#F7F8F5]">
+                <tr>
+                  <th class="font-mono-tabular px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#5C636A]">Kode</th>
+                  <th class="font-mono-tabular px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#5C636A]">Nama Batch</th>
+                  <th class="font-mono-tabular px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#5C636A]">Jadwal</th>
+                  <th class="font-mono-tabular px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#5C636A]">Kuota</th>
+                  <th class="font-mono-tabular px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#5C636A]">Status</th>
+                  <th class="px-4 py-3 text-right text-[11px] font-semibold uppercase tracking-wider text-[#5C636A]">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-black/10">
+                @if (state.batchesLoading()) {
+                  <tr>
+                    <td colspan="6" class="px-4 py-10 text-center text-xs text-[#5C636A]">
+                      Memuat daftar batch...
+                    </td>
+                  </tr>
+                } @else {
+                  @for (batch of state.filteredBatches(); track batch.id) {
+                    <tr
+                      class="transition-colors hover:bg-[#F7F8F5]/80"
+                    >
+                      <td class="font-mono-tabular px-4 py-3.5 text-xs font-bold text-[#14171A]">
+                        {{ batch.code }}
+                      </td>
+                      <td class="px-4 py-3.5 text-xs font-semibold text-[#14171A]">
+                        {{ batch.name }}
+                        <span class="block text-[11px] font-normal text-[#5C636A]">
+                          {{ batch.location }}
+                        </span>
+                      </td>
+                      <td class="font-mono-tabular px-4 py-3.5 text-xs text-[#5C636A]">
+                        {{ batch.visitDate | date: 'dd MMM yyyy' }} · {{ batch.startTime }}–{{ batch.endTime }} WIB
+                      </td>
+                      <td class="font-mono-tabular px-4 py-3.5 text-xs font-bold text-[#14171A]">
+                        {{ batch.quota }}
+                      </td>
+                      <td class="px-4 py-3.5">
+                        <span
+                          class="font-mono-tabular inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase"
+                          [class]="
+                            batch.status === 'open'
+                              ? 'border-[#3E9A2B]/30 bg-[#3E9A2B]/10 text-[#2E7A1F]'
+                              : batch.status === 'draft'
+                                ? 'border-[#FACC15]/50 bg-[#FACC15]/20 text-[#14171A]'
+                                : 'border-black/10 bg-black/5 text-[#5C636A]'
+                          "
+                        >
+                          {{ batch.status === 'open' ? 'Dibuka' : batch.status === 'draft' ? 'Draf' : 'Ditutup' }}
+                        </span>
+                      </td>
+                      <td class="px-4 py-3.5 text-right">
+                        <button
+                          type="button"
+                          class="inline-flex items-center gap-1 rounded-lg border border-black/15 bg-white px-3 py-1.5 text-xs font-semibold text-[#14171A] transition-colors hover:border-[#D91E2A] hover:text-[#B3121D] active:scale-[0.97]"
+                          (click)="state.openBatchDetail(batch)"
+                        >
+                          {{ state.canManageBatches() ? 'Kelola' : 'Detail' }}
+                          <app-icon name="chevron-right" [size]="14" />
+                        </button>
+                      </td>
+                    </tr>
+                  } @empty {
+                    <tr>
+                      <td colspan="6" class="px-4 py-10 text-center text-xs text-[#5C636A]">
+                        {{ state.canManageBatches() ? 'Belum ada batch. Klik "Tambah Batch" untuk membuat jadwal baru.' : 'Belum ada jadwal kunjungan yang dibuka saat ini.' }}
+                      </td>
+                    </tr>
+                  }
+                }
+              </tbody>
+            </table>
+          </div>
         </section>
       }
 
@@ -343,6 +540,7 @@
               </span>
               <input
                 type="search"
+                aria-label="Cari permission atau modul"
                 [value]="state.searchQuery()"
                 (input)="state.searchQuery.set($any($event.target).value)"
                 placeholder="Cari permission atau modul..."
@@ -352,8 +550,8 @@
           </div>
 
           <!-- Interactive Data Table (Row click opens Slide-Over Drawer) -->
-          <div class="mt-5 overflow-hidden rounded-xl border border-black/10">
-            <table class="w-full border-collapse text-left text-sm">
+          <div class="mt-5 overflow-x-auto rounded-xl border border-black/10">
+            <table class="w-full min-w-[680px] border-collapse text-left text-sm">
               <thead class="border-b border-black/10 bg-[#F7F8F5]">
                 <tr>
                   <th class="font-mono-tabular px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#5C636A]">
@@ -397,12 +595,14 @@
                       </span>
                     </td>
                     <td class="px-4 py-3.5 text-right">
-                      <span
-                        class="inline-flex items-center gap-1 rounded-lg border border-black/10 bg-white px-2.5 py-1 text-xs font-semibold text-[#14171A] opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+                      <button
+                        type="button"
+                        class="inline-flex items-center gap-1 rounded-lg border border-black/15 bg-white px-3 py-1.5 text-xs font-semibold text-[#14171A] transition-colors hover:border-[#D91E2A] hover:text-[#B3121D] active:scale-[0.97]"
+                        (click)="state.openDetail(entry); $event.stopPropagation()"
                       >
                         Detail
                         <app-icon name="chevron-right" [size]="14" />
-                      </span>
+                      </button>
                     </td>
                   </tr>
                 } @empty {
@@ -537,6 +737,160 @@
       >
         Tutup Panel
       </button>
+    </div>
+  }
+</app-slide-over-drawer>
+
+<!-- Desktop Slide-Over Side Drawer: Buat Batch Baru -->
+<app-slide-over-drawer
+  [open]="state.batchCreateOpen()"
+  title="Buat Batch Baru"
+  eyebrow="ADMIN · JADWAL FAMILY VISIT"
+  (closed)="state.closeCreateBatch()"
+>
+  <app-batch-form
+    [saving]="state.batchesSaving()"
+    [errorMessage]="state.batchError()"
+    (submitted)="state.createBatch($event)"
+    (cancelled)="state.closeCreateBatch()"
+  />
+</app-slide-over-drawer>
+
+<!-- Desktop Slide-Over Side Drawer: Kelola Detail Batch -->
+<app-slide-over-drawer
+  [open]="state.selectedBatch() !== null"
+  [title]="state.selectedBatch()?.name ?? 'Detail Batch'"
+  [eyebrow]="state.selectedBatch()?.code ?? 'BATCH'"
+  (closed)="state.closeBatchDetail()"
+>
+  @if (state.selectedBatch(); as batch) {
+    <div class="grid gap-5">
+      <dl class="grid grid-cols-2 gap-3">
+        <div class="rounded-xl border border-black/10 bg-[#F7F8F5] p-3.5">
+          <dt class="font-mono-tabular text-[10px] uppercase tracking-wider text-[#5C636A]">
+            Tanggal
+          </dt>
+          <dd class="font-mono-tabular mt-1 text-sm font-bold">{{ batch.visitDate | date: 'dd MMMM yyyy' }}</dd>
+        </div>
+        <div class="rounded-xl border border-black/10 bg-[#F7F8F5] p-3.5">
+          <dt class="font-mono-tabular text-[10px] uppercase tracking-wider text-[#5C636A]">
+            Waktu
+          </dt>
+          <dd class="font-mono-tabular mt-1 text-sm font-bold">
+            {{ batch.startTime }} – {{ batch.endTime }} WIB
+          </dd>
+        </div>
+        <div class="rounded-xl border border-black/10 p-3.5">
+          <dt class="font-mono-tabular text-[10px] uppercase tracking-wider text-[#5C636A]">
+            Kuota
+          </dt>
+          <dd class="font-mono-tabular mt-1 text-base font-bold text-[#B3121D]">
+            {{ batch.quota }} peserta
+          </dd>
+        </div>
+        <div class="rounded-xl border border-black/10 p-3.5">
+          <dt class="font-mono-tabular text-[10px] uppercase tracking-wider text-[#5C636A]">
+            Lokasi
+          </dt>
+          <dd class="mt-1 text-sm font-bold">{{ batch.location }}</dd>
+        </div>
+      </dl>
+
+      @if (batch.notes) {
+        <div class="rounded-xl border border-black/10 bg-[#F7F8F5] p-3.5">
+          <span class="font-mono-tabular text-[10px] uppercase tracking-wider text-[#5C636A]">
+            Catatan
+          </span>
+          <p class="mt-1 text-xs leading-relaxed text-[#14171A]">{{ batch.notes }}</p>
+        </div>
+      }
+
+      @if (state.canManageBatches()) {
+        <div>
+          <span class="font-mono-tabular block text-[11px] font-bold uppercase tracking-wider text-[#5C636A]">
+            Ubah Status Batch
+          </span>
+          <div class="mt-2 grid grid-cols-3 gap-2">
+            <button
+              type="button"
+              class="h-10 rounded-xl border text-xs font-bold transition-all active:scale-[0.97]"
+              [class]="
+                batch.status === 'open'
+                  ? 'border-[#3E9A2B] bg-[#3E9A2B] text-white'
+                  : 'border-black/10 bg-[#F7F8F5] text-[#14171A]'
+              "
+              (click)="state.updateBatchStatus(batch.id, 'open')"
+            >
+              Dibuka
+            </button>
+            <button
+              type="button"
+              class="h-10 rounded-xl border text-xs font-bold transition-all active:scale-[0.97]"
+              [class]="
+                batch.status === 'draft'
+                  ? 'border-[#FACC15] bg-[#FACC15] text-[#14171A]'
+                  : 'border-black/10 bg-[#F7F8F5] text-[#14171A]'
+              "
+              (click)="state.updateBatchStatus(batch.id, 'draft')"
+            >
+              Draf
+            </button>
+            <button
+              type="button"
+              class="h-10 rounded-xl border text-xs font-bold transition-all active:scale-[0.97]"
+              [class]="
+                batch.status === 'closed'
+                  ? 'border-[#14171A] bg-[#14171A] text-white'
+                  : 'border-black/10 bg-[#F7F8F5] text-[#14171A]'
+              "
+              (click)="state.updateBatchStatus(batch.id, 'closed')"
+            >
+              Ditutup
+            </button>
+          </div>
+        </div>
+
+        @if (state.confirmDeleteBatchId() === batch.id) {
+          <div class="rounded-xl border border-[#D91E2A]/30 bg-[#D91E2A]/10 p-4">
+            <p class="text-xs font-bold text-[#B3121D]">
+              Yakin ingin menghapus batch "{{ batch.name }}"? Tindakan ini tidak dapat dibatalkan.
+            </p>
+            <div class="mt-3 grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                class="h-10 rounded-xl border border-black/10 bg-white text-xs font-bold text-[#14171A] active:scale-[0.97]"
+                (click)="state.cancelDeleteBatch()"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                class="h-10 rounded-xl bg-[#D91E2A] text-xs font-bold text-white active:scale-[0.97]"
+                (click)="state.confirmDeleteBatch(batch.id)"
+              >
+                Ya, Hapus
+              </button>
+            </div>
+          </div>
+        } @else {
+          <button
+            type="button"
+            class="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#D91E2A]/30 bg-[#D91E2A]/10 text-xs font-bold text-[#B3121D] transition-colors hover:bg-[#D91E2A] hover:text-white active:scale-[0.97]"
+            (click)="state.requestDeleteBatch(batch.id)"
+          >
+            <app-icon name="trash" [size]="15" />
+            <span>Hapus Batch</span>
+          </button>
+        }
+      } @else {
+        <button
+          type="button"
+          class="inline-flex h-11 w-full items-center justify-center rounded-xl bg-[#14171A] text-xs font-bold text-white active:scale-[0.97]"
+          (click)="state.closeBatchDetail()"
+        >
+          Tutup
+        </button>
+      }
     </div>
   }
 </app-slide-over-drawer>
