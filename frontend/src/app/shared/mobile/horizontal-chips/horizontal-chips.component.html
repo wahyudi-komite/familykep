@@ -11,8 +11,8 @@
       class="inline-flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-4 text-sm font-semibold transition-all duration-200 active:scale-[0.97]"
       [class]="
         option.id === selectedId()
-          ? 'border-[#FF4F28] bg-[#FF4F28] text-white'
-          : 'border-black/10 bg-white text-[#111111] hover:border-black/25'
+          ? 'border-[#D91E2A] bg-[#D91E2A] text-white'
+          : 'border-black/10 bg-white text-[#14171A] hover:border-black/25'
       "
       [attr.aria-selected]="option.id === selectedId()"
       (click)="selectedChange.emit(option.id)"
@@ -24,7 +24,7 @@
           [class]="
             option.id === selectedId()
               ? 'bg-white/20 text-white'
-              : 'bg-black/5 text-[#6B6A66]'
+              : 'bg-black/5 text-[#5C636A]'
           "
         >
           {{ option.count }}

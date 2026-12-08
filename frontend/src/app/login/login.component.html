@@ -1,61 +1,175 @@
-<div class="login-page">
-  <section class="brand-panel">
-    <span class="eyebrow">ADM Family Visit</span>
-    <h1>Portal Internal</h1>
-    <p>
-      Masuk untuk mengakses informasi kunjungan keluarga, jadwal, dan data
-      peserta.
-    </p>
-    <ul>
-      <li>Autentikasi cookie httpOnly</li>
-      <li>Access token 8 jam &amp; refresh token 30 hari</li>
-      <li>Kontrol akses berbasis role dan permission</li>
-    </ul>
-  </section>
-
-  <section class="form-panel">
-    <div class="card">
-      <span class="eyebrow">Employee Day auth</span>
-      <h2>Sign in</h2>
-      <p class="muted">Gunakan akun internal yang diberikan admin.</p>
-
-      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
-        <label for="username">Username</label>
-        <input
-          id="username"
-          type="text"
-          formControlName="username"
-          autocomplete="username"
-          placeholder="superadmin"
+<div class="min-h-dvh bg-[#F7F8F5] text-[#14171A] md:h-dvh md:overflow-hidden md:p-4">
+  <div class="flex min-h-dvh w-full flex-col md:grid md:h-full md:min-h-0 md:grid-cols-12 md:items-stretch md:gap-4">
+    <!-- Left / Top: Daylight Editorial Event Showcase (Full Height on Desktop) -->
+    <section
+      class="relative flex flex-col justify-between bg-[#F7F8F5] md:col-span-7 md:h-full md:min-h-0 md:rounded-3xl md:border md:border-black/10 md:bg-white md:p-5 lg:col-span-8"
+    >
+      <!-- Banner Image Frame -->
+      <div class="relative overflow-hidden md:min-h-0 md:flex-1 md:rounded-2xl md:border md:border-black/10">
+        <img
+          src="images/family-visit-banner.jpg"
+          alt="Family Visit ADM Engine Plant Daihatsu"
+          class="h-52 w-full object-cover object-center sm:h-64 md:h-full"
         />
-        @if (form.controls.username.touched && form.controls.username.invalid) {
-          <small class="error">Username wajib diisi (maks. 50 karakter).</small>
-        }
 
-        <label for="password">Password</label>
-        <input
-          id="password"
-          type="password"
-          formControlName="password"
-          autocomplete="current-password"
-          placeholder="••••••••"
-        />
-        @if (form.controls.password.touched && form.controls.password.invalid) {
-          <small class="error">Password minimal 8 karakter.</small>
-        }
+        <!-- Top Floating Event Tag -->
+        <div
+          class="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/90 px-3 py-1.5 backdrop-blur-md"
+        >
+          <div class="voxel-accent-bar" aria-hidden="true">
+            <span class="bg-[#D91E2A]"></span>
+            <span class="bg-[#FACC15]"></span>
+            <span class="bg-[#0284C7]"></span>
+            <span class="bg-[#3E9A2B]"></span>
+          </div>
+          <span class="font-mono-tabular text-[10px] font-bold uppercase tracking-[0.14em] text-[#14171A]">
+            DAIHATSU · ADM ENGINE PLANT
+          </span>
+        </div>
+      </div>
 
-        @if (errorMessage()) {
-          <p class="alert" role="alert">{{ errorMessage() }}</p>
-        }
+      <!-- Editorial Welcome Copy (Desktop) -->
+      <div class="hidden p-4 pt-5 md:block">
+        <span class="font-mono-tabular text-[11px] font-bold uppercase tracking-[0.18em] text-[#D91E2A]">
+          SELAMAT DATANG
+        </span>
+        <h1 class="mt-1.5 text-3xl font-extrabold tracking-tight text-[#14171A]">
+          Portal Family Visit
+        </h1>
+        <p class="mt-2 max-w-xl text-sm leading-relaxed text-[#5C636A]">
+          Senang menyambut Anda dan keluarga di
+          <strong class="font-semibold text-[#14171A]">ADM Engine Plant</strong>.
+          Masuk ke aplikasi untuk mengakses panduan kunjungan, daftar akses, dan
+          rangkaian aktivitas keluarga hari ini.
+        </p>
 
-        <button type="submit" [disabled]="loading()">
-          {{ loading() ? 'Memeriksa...' : 'Masuk' }}
-        </button>
-      </form>
+        <!-- 3 Tactile Event Micro-Cards -->
+        <div class="mt-5 grid grid-cols-3 gap-2.5">
+          <div class="rounded-xl border border-black/10 bg-[#F7F8F5] p-3">
+            <span class="inline-block h-2 w-2 rounded-full bg-[#D91E2A]"></span>
+            <p class="mt-2 text-xs font-bold text-[#14171A]">Tur Plant</p>
+            <p class="mt-0.5 text-[11px] text-[#5C636A]">Area produksi ADM</p>
+          </div>
+          <div class="rounded-xl border border-black/10 bg-[#F7F8F5] p-3">
+            <span class="inline-block h-2 w-2 rounded-full bg-[#FACC15]"></span>
+            <p class="mt-2 text-xs font-bold text-[#14171A]">Family Zone</p>
+            <p class="mt-0.5 text-[11px] text-[#5C636A]">Wahana &amp; aktivitas</p>
+          </div>
+          <div class="rounded-xl border border-black/10 bg-[#F7F8F5] p-3">
+            <span class="inline-block h-2 w-2 rounded-full bg-[#3E9A2B]"></span>
+            <p class="mt-2 text-xs font-bold text-[#14171A]">Check-In</p>
+            <p class="mt-0.5 text-[11px] text-[#5C636A]">Akses cepat peserta</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <p class="hint">
-        Lupa password? Hubungi admin internal untuk reset kredensial.
+    <!-- Right / Bottom: Tactile Sign-In Card (Full Height on Desktop, Sheet feel on Mobile) -->
+    <section
+      class="relative z-10 -mt-5 flex flex-1 flex-col justify-between rounded-t-3xl border-t border-black/10 bg-white px-5 pb-6 pt-3 md:col-span-5 md:mt-0 md:h-full md:rounded-3xl md:border md:p-8 lg:col-span-4 lg:p-10"
+      style="padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));"
+    >
+      <div class="my-auto w-full">
+        <!-- Mobile Drag Handle Motif -->
+        <div class="mb-4 flex justify-center md:hidden" aria-hidden="true">
+          <span class="h-1 w-10 rounded-full bg-black/15"></span>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <app-brand-mark />
+          <span class="font-mono-tabular rounded-full border border-black/10 bg-[#F7F8F5] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#5C636A]">
+            PORTAL MASUK
+          </span>
+        </div>
+
+        <div class="mt-6">
+          <h2 class="text-2xl font-extrabold tracking-tight text-[#14171A]">
+            Selamat Datang
+          </h2>
+          <p class="mt-1 text-xs leading-relaxed text-[#5C636A] sm:text-sm">
+            Masuk menggunakan NPK atau username akun internal Anda.
+          </p>
+        </div>
+
+        <form class="mt-6 grid gap-4" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <div>
+            <label
+              for="username"
+              class="font-mono-tabular block text-[11px] font-bold uppercase tracking-wider text-[#5C636A]"
+            >
+              NPK / Username
+            </label>
+            <input
+              id="username"
+              type="text"
+              formControlName="username"
+              autocomplete="username"
+              placeholder="Contoh: 23893 atau superadmin"
+              class="mt-1.5 h-12 w-full rounded-xl border border-black/15 bg-[#F7F8F5] px-3.5 text-sm font-medium text-[#14171A] outline-none transition-all placeholder:text-[#5C636A]/60 focus:border-[#D91E2A] focus:bg-white focus:ring-4 focus:ring-[#D91E2A]/10"
+            />
+            @if (form.controls.username.touched && form.controls.username.invalid) {
+              <small class="mt-1.5 block text-xs font-medium text-[#D91E2A]">
+                Username wajib diisi (maks. 50 karakter).
+              </small>
+            }
+          </div>
+
+          <div>
+            <label
+              for="password"
+              class="font-mono-tabular block text-[11px] font-bold uppercase tracking-wider text-[#5C636A]"
+            >
+              Password
+            </label>
+            <div class="relative mt-1.5">
+              <input
+                id="password"
+                [type]="showPassword() ? 'text' : 'password'"
+                formControlName="password"
+                autocomplete="current-password"
+                placeholder="Masukkan password"
+                class="h-12 w-full rounded-xl border border-black/15 bg-[#F7F8F5] pl-3.5 pr-12 text-sm font-medium text-[#14171A] outline-none transition-all placeholder:text-[#5C636A]/60 focus:border-[#D91E2A] focus:bg-white focus:ring-4 focus:ring-[#D91E2A]/10"
+              />
+              <button
+                type="button"
+                class="absolute right-1 top-1/2 inline-flex h-10 min-w-[44px] min-h-[44px] -translate-y-1/2 items-center justify-center rounded-lg text-[#5C636A] transition-colors hover:text-[#14171A] active:scale-[0.95]"
+                [attr.aria-label]="showPassword() ? 'Sembunyikan password' : 'Lihat password'"
+                (click)="togglePasswordVisibility()"
+              >
+                <app-icon [name]="showPassword() ? 'eye-off' : 'eye'" [size]="18" />
+              </button>
+            </div>
+            @if (form.controls.password.touched && form.controls.password.invalid) {
+              <small class="mt-1.5 block text-xs font-medium text-[#D91E2A]">
+                Password minimal 8 karakter.
+              </small>
+            }
+          </div>
+
+          @if (errorMessage()) {
+            <p
+              class="rounded-xl border border-[#D91E2A]/30 bg-[#D91E2A]/10 px-3.5 py-2.5 text-xs font-semibold text-[#D91E2A]"
+              role="alert"
+            >
+              {{ errorMessage() }}
+            </p>
+          }
+
+          <button
+            type="submit"
+            [disabled]="loading()"
+            class="mt-2 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#D91E2A] px-4 text-sm font-bold text-white transition-all hover:brightness-95 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            <span>{{ loading() ? 'Memverifikasi...' : 'Masuk ke Aplikasi' }}</span>
+            <app-icon name="arrow-right" [size]="17" />
+          </button>
+        </form>
+      </div>
+
+      <p class="mt-6 border-t border-black/10 pt-4 text-xs leading-relaxed text-[#5C636A]">
+        Butuh bantuan akses atau lupa password? Hubungi panitia atau admin
+        internal ADM Engine Plant.
       </p>
-    </div>
-  </section>
+    </section>
+  </div>
 </div>

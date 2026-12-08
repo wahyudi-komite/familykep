@@ -9,6 +9,8 @@ import {
 import { Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { AuthService } from '../core/services/auth.service';
+import { BrandMarkComponent } from '../shared/ui/brand-mark/brand-mark.component';
+import { AppIconComponent } from '../shared/ui/icon/app-icon.component';
 
 function passwordsMatch(
   control: AbstractControl,
@@ -24,7 +26,7 @@ function passwordsMatch(
 
 @Component({
   selector: 'app-change-password',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, BrandMarkComponent, AppIconComponent],
   templateUrl: './change-password.component.html',
   styleUrl: './change-password.component.scss',
 })

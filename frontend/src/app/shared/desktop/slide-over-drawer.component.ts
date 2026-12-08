@@ -12,7 +12,7 @@ import { AppIconComponent } from '../ui/icon/app-icon.component';
         (click)="closed.emit()"
       >
         <aside
-          class="relative flex h-full w-full max-w-[440px] flex-col border-l border-black/10 bg-white text-[#111111] animate-spring-drawer"
+          class="relative flex h-full w-full max-w-[440px] flex-col border-l border-black/10 bg-white text-[#14171A] animate-spring-drawer"
           role="dialog"
           aria-modal="true"
           [attr.aria-label]="title() || 'Panel Detail'"
@@ -24,7 +24,7 @@ import { AppIconComponent } from '../ui/icon/app-icon.component';
             <div class="min-w-0">
               @if (eyebrow()) {
                 <p
-                  class="font-mono-tabular text-[11px] font-semibold uppercase tracking-widest text-[#FF4F28]"
+                  class="font-mono-tabular text-[11px] font-semibold uppercase tracking-widest text-[#D91E2A]"
                 >
                   {{ eyebrow() }}
                 </p>
@@ -36,7 +36,7 @@ import { AppIconComponent } from '../ui/icon/app-icon.component';
 
             <button
               type="button"
-              class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 bg-[#F6F5F2] text-[#111111] transition-colors hover:border-black/25 hover:bg-black/5 active:scale-[0.97]"
+              class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 bg-[#F7F8F5] text-[#14171A] transition-colors hover:border-black/25 hover:bg-black/5 active:scale-[0.97]"
               aria-label="Tutup panel"
               (click)="closed.emit()"
             >

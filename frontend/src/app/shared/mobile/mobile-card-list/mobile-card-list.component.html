@@ -1,6 +1,6 @@
 @if (items().length === 0) {
   <div
-    class="rounded-2xl border border-dashed border-black/15 bg-white px-4 py-8 text-center text-sm text-[#6B6A66]"
+    class="rounded-2xl border border-dashed border-black/15 bg-white px-4 py-8 text-center text-sm text-[#5C636A]"
   >
     <p class="m-0">{{ emptyMessage() }}</p>
   </div>
@@ -8,7 +8,7 @@
   <ul class="m-0 grid list-none gap-2.5 p-0">
     @for (item of items(); track item.id) {
       <li
-        class="flex items-center justify-between gap-3 rounded-2xl border border-black/10 bg-white py-3.5 pl-4 pr-2.5 transition-colors active:bg-[#F6F5F2]"
+        class="flex items-center justify-between gap-3 rounded-2xl border border-black/10 bg-white py-3.5 pl-4 pr-2.5 transition-colors active:bg-[#F7F8F5]"
       >
         <div
           class="min-w-0 flex-1 cursor-pointer"
@@ -16,13 +16,13 @@
         >
           <div class="flex flex-wrap items-center gap-2">
             <span
-              class="font-mono-tabular break-all text-sm font-semibold text-[#111111]"
+              class="font-mono-tabular break-all text-sm font-semibold text-[#14171A]"
             >
               {{ item.title }}
             </span>
             @if (item.badge) {
               <span
-                class="font-mono-tabular rounded-full border border-[#FF4F28]/25 bg-[#FF4F28]/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FF4F28]"
+                class="font-mono-tabular rounded-full border border-[#D91E2A]/25 bg-[#D91E2A]/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#D91E2A]"
               >
                 {{ item.badge }}
               </span>
@@ -30,14 +30,14 @@
           </div>
 
           @if (item.subtitle) {
-            <p class="mt-1 text-xs leading-relaxed text-[#6B6A66]">
+            <p class="mt-1 text-xs leading-relaxed text-[#5C636A]">
               {{ item.subtitle }}
             </p>
           }
 
           @if (item.meta) {
             <span
-              class="font-mono-tabular mt-1.5 inline-block text-[11px] text-[#6B6A66]/80"
+              class="font-mono-tabular mt-1.5 inline-block text-[11px] text-[#5C636A]/80"
             >
               {{ item.meta }}
             </span>
@@ -46,7 +46,7 @@
 
         <button
           type="button"
-          class="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full text-[#6B6A66] transition-transform hover:bg-black/5 active:scale-[0.97]"
+          class="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full text-[#5C636A] transition-transform hover:bg-black/5 active:scale-[0.97]"
           [attr.aria-label]="'Aksi untuk ' + item.title"
           (click)="actionClicked.emit(item)"
         >

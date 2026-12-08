@@ -1,24 +1,26 @@
-<div class="flex h-dvh flex-col overflow-hidden bg-[#F6F5F2] text-[#111111]">
+<div class="flex h-dvh flex-col overflow-hidden bg-[#F7F8F5] text-[#14171A]">
   <!-- Collapsible Sticky Top App Bar -->
   <header
-    class="z-30 flex shrink-0 items-center justify-between gap-2 border-b border-black/10 bg-[#F6F5F2]/90 px-3 backdrop-blur-md transition-[height] duration-200 ease-out"
+    class="z-30 flex shrink-0 items-center justify-between gap-2 border-b border-black/10 bg-[#F7F8F5]/90 px-3 backdrop-blur-md transition-[height] duration-200 ease-out"
     [class]="headerCompact() ? 'h-11' : 'h-14'"
   >
     <div class="flex min-w-0 items-center gap-1">
       @if (state.activeSection() !== 'beranda') {
         <button
           type="button"
-          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-[#111111] transition-transform active:scale-[0.97]"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-[#14171A] transition-transform active:scale-[0.97]"
           aria-label="Kembali ke Beranda"
           (click)="selectTab('beranda')"
         >
           <app-icon name="chevron-left" [size]="20" />
         </button>
       } @else {
-        <span
-          class="ml-1 inline-block h-2 w-2 rounded-full bg-[#FF4F28]"
-          aria-hidden="true"
-        ></span>
+        <div class="voxel-accent-bar ml-1 mr-1.5" aria-hidden="true">
+          <span class="bg-[#D91E2A]"></span>
+          <span class="bg-[#FACC15]"></span>
+          <span class="bg-[#0284C7]"></span>
+          <span class="bg-[#3E9A2B]"></span>
+        </div>
       }
       <h1
         class="truncate font-bold tracking-tight transition-all duration-200"
@@ -35,7 +37,7 @@
       (click)="state.profileSheetOpen.set(true)"
     >
       <span
-        class="font-mono-tabular flex h-8 w-8 items-center justify-center rounded-full bg-[#111111] text-xs font-bold text-white"
+        class="font-mono-tabular flex h-8 w-8 items-center justify-center rounded-full bg-[#14171A] text-xs font-bold text-white"
       >
         {{ state.userInitials() }}
       </span>
@@ -50,55 +52,68 @@
   >
     @switch (state.activeSection()) {
       @case ('beranda') {
-        <!-- Editorial Hero Card -->
-        <section class="rounded-2xl border border-black/10 bg-white p-5">
-          <div class="flex items-center justify-between gap-2">
+        <!-- Editorial Hero Card + Event Banner -->
+        <section class="overflow-hidden rounded-2xl border border-black/10 bg-white">
+          <div class="relative h-36 w-full border-b border-black/10 bg-[#14171A]">
+            <img
+              src="images/family-visit-banner.jpg"
+              alt="Family Visit ADM Engine Plant Daihatsu"
+              class="h-full w-full object-cover object-center"
+            />
             <span
-              class="font-mono-tabular inline-flex items-center gap-1.5 rounded-full border border-[#FF4F28]/30 bg-[#FF4F28]/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FF4F28]"
+              class="font-mono-tabular absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#14171A]/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-md"
             >
-              <span class="h-1.5 w-1.5 rounded-full bg-[#FF4F28]"></span>
-              {{ user().role.name }}
-            </span>
-            <span class="font-mono-tabular text-[11px] text-[#6B6A66]">
-              ID #{{ user().id }}
+              <span class="h-1.5 w-1.5 rounded-full bg-[#D91E2A]"></span>
+              DAIHATSU · ADM
             </span>
           </div>
 
-          <h2 class="mt-3.5 text-2xl font-bold tracking-tight">
-            Halo, {{ user().name }}
-          </h2>
-          <p class="mt-1.5 text-xs leading-relaxed text-[#6B6A66]">
-            Sesi menggunakan cookie
-            <code class="font-mono-tabular rounded bg-black/5 px-1 py-0.5 text-[#111111]">httpOnly</code>
-            tanpa penyimpanan token di
-            <code class="font-mono-tabular rounded bg-black/5 px-1 py-0.5 text-[#111111]">localStorage</code>.
-          </p>
+          <div class="p-5">
+            <div class="flex items-center justify-between gap-2">
+              <span
+                class="font-mono-tabular inline-flex items-center gap-1.5 rounded-full border border-[#D91E2A]/30 bg-[#D91E2A]/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#D91E2A]"
+              >
+                {{ user().role.name }}
+              </span>
+              <span class="font-mono-tabular text-[11px] text-[#5C636A]">
+                ID #{{ user().id }}
+              </span>
+            </div>
 
-          <dl class="mt-4 grid grid-cols-2 gap-2.5">
-            <div class="rounded-xl border border-black/10 bg-[#F6F5F2] p-3">
-              <dt class="font-mono-tabular text-[10px] uppercase tracking-wider text-[#6B6A66]">
-                Username
-              </dt>
-              <dd class="font-mono-tabular mt-1 truncate text-xs font-bold">
-                {{ user().username }}
-              </dd>
-            </div>
-            <div class="rounded-xl border border-black/10 bg-[#F6F5F2] p-3">
-              <dt class="font-mono-tabular text-[10px] uppercase tracking-wider text-[#6B6A66]">
-                Total Login
-              </dt>
-              <dd class="font-mono-tabular mt-1 text-base font-bold text-[#FF4F28]">
-                {{ user().loginCount }}x
-              </dd>
-            </div>
-          </dl>
+            <h2 class="mt-3 text-2xl font-bold tracking-tight">
+              Selamat Datang, {{ user().name }}!
+            </h2>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#5C636A]">
+              Senang menyambut Anda di <strong class="font-semibold text-[#14171A]">Portal Family Visit ADM Engine Plant</strong>.
+              Nikmati pengalaman kunjungan bersama keluarga hari ini.
+            </p>
+
+            <dl class="mt-4 grid grid-cols-2 gap-2.5">
+              <div class="rounded-xl border border-black/10 bg-[#F7F8F5] p-3">
+                <dt class="font-mono-tabular text-[10px] uppercase tracking-wider text-[#5C636A]">
+                  Username
+                </dt>
+                <dd class="font-mono-tabular mt-1 truncate text-xs font-bold">
+                  {{ user().username }}
+                </dd>
+              </div>
+              <div class="rounded-xl border border-black/10 bg-[#F7F8F5] p-3">
+                <dt class="font-mono-tabular text-[10px] uppercase tracking-wider text-[#5C636A]">
+                  Total Login
+                </dt>
+                <dd class="font-mono-tabular mt-1 text-base font-bold text-[#D91E2A]">
+                  {{ user().loginCount }}x
+                </dd>
+              </div>
+            </dl>
+          </div>
         </section>
 
         <!-- Quick Status Cards -->
         <section class="mt-3 grid gap-2.5">
           <article class="flex items-center justify-between gap-3 rounded-2xl border border-black/10 bg-white p-4">
             <div>
-              <span class="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-[#6B6A66]">
+              <span class="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-[#5C636A]">
                 Status Kredensial
               </span>
               <p class="mt-0.5 text-sm font-bold">
@@ -109,8 +124,8 @@
               class="font-mono-tabular rounded-full px-2.5 py-1 text-[10px] font-bold"
               [class]="
                 user().cpasswd === 0
-                  ? 'bg-[#FF4F28]/15 text-[#FF4F28]'
-                  : 'bg-black/5 text-[#111111]'
+                  ? 'bg-[#D91E2A]/15 text-[#D91E2A]'
+                  : 'bg-black/5 text-[#14171A]'
               "
             >
               {{ user().isActive ? 'AKTIF' : 'NONAKTIF' }}
@@ -119,7 +134,7 @@
 
           <button
             type="button"
-            class="flex min-h-[56px] w-full items-center justify-between rounded-2xl border border-black/10 bg-[#111111] p-4 text-left text-white transition-transform active:scale-[0.97]"
+            class="flex min-h-[56px] w-full items-center justify-between rounded-2xl border border-black/10 bg-[#14171A] p-4 text-left text-white transition-transform active:scale-[0.97]"
             (click)="selectTab('akses')"
           >
             <div>
@@ -130,13 +145,13 @@
                 {{ state.accessEntries().length }} Izin Terdaftar
               </p>
             </div>
-            <span class="text-[#FF4F28]">
+            <span class="text-[#D91E2A]">
               <app-icon name="arrow-up-right" [size]="20" />
             </span>
           </button>
 
           <article class="rounded-2xl border border-black/10 bg-white p-4">
-            <span class="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-[#6B6A66]">
+            <span class="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-[#5C636A]">
               Login Terakhir
             </span>
             <p class="font-mono-tabular mt-1 text-xs font-semibold">
@@ -153,7 +168,7 @@
       @case ('akses') {
         <section class="grid gap-3">
           <div class="relative">
-            <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6B6A66]">
+            <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5C636A]">
               <app-icon name="search" [size]="16" />
             </span>
             <input
@@ -161,7 +176,7 @@
               [value]="state.searchQuery()"
               (input)="state.searchQuery.set($any($event.target).value)"
               placeholder="Cari izin atau modul..."
-              class="h-11 w-full rounded-xl border border-black/10 bg-white pl-10 pr-4 text-sm text-[#111111] outline-none placeholder:text-[#6B6A66] focus:border-[#FF4F28]"
+              class="h-11 w-full rounded-xl border border-black/10 bg-white pl-10 pr-4 text-sm text-[#14171A] outline-none placeholder:text-[#5C636A] focus:border-[#D91E2A]"
             />
           </div>
 
@@ -185,7 +200,7 @@
 
           <a
             routerLink="/change-password"
-            class="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[#FF4F28] px-4 text-sm font-bold text-white transition-transform active:scale-[0.97]"
+            class="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[#D91E2A] px-4 text-sm font-bold text-white transition-transform active:scale-[0.97]"
           >
             <app-icon name="lock" [size]="16" />
             <span>Ganti Password Sekarang</span>
@@ -197,7 +212,7 @@
         <section class="rounded-2xl border border-black/10 bg-white p-5">
           <div class="flex items-center gap-3.5">
             <div
-              class="font-mono-tabular flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#111111] text-sm font-bold text-white"
+              class="font-mono-tabular flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#14171A] text-sm font-bold text-white"
             >
               {{ state.userInitials() }}
             </div>
@@ -205,12 +220,12 @@
               <h2 class="truncate text-base font-bold tracking-tight">
                 {{ user().name }}
               </h2>
-              <p class="font-mono-tabular truncate text-xs text-[#6B6A66]">
+              <p class="font-mono-tabular truncate text-xs text-[#5C636A]">
                 &#64;{{ user().username }} · {{ user().role.name }}
               </p>
             </div>
           </div>
-          <p class="mt-3 text-xs leading-relaxed text-[#6B6A66]">
+          <p class="mt-3 text-xs leading-relaxed text-[#5C636A]">
             {{ user().role.description || 'Tidak ada deskripsi role.' }}
           </p>
         </section>
@@ -218,7 +233,7 @@
         <section class="mt-3 grid gap-2">
           <a
             routerLink="/change-password"
-            class="flex min-h-[48px] items-center justify-between rounded-2xl border border-black/10 bg-white px-4 text-sm font-semibold text-[#111111] transition-transform active:scale-[0.97]"
+            class="flex min-h-[48px] items-center justify-between rounded-2xl border border-black/10 bg-white px-4 text-sm font-semibold text-[#14171A] transition-transform active:scale-[0.97]"
           >
             <span>Ganti Password</span>
             <app-icon name="chevron-right" [size]="18" />
@@ -226,7 +241,7 @@
 
           <button
             type="button"
-            class="flex min-h-[48px] w-full items-center justify-between rounded-2xl border border-black/10 bg-white px-4 text-sm font-semibold text-[#111111] transition-transform active:scale-[0.97]"
+            class="flex min-h-[48px] w-full items-center justify-between rounded-2xl border border-black/10 bg-white px-4 text-sm font-semibold text-[#14171A] transition-transform active:scale-[0.97]"
             (click)="triggerRefresh()"
           >
             <span>Sinkronkan Profil Sesi</span>
@@ -235,7 +250,7 @@
 
           <button
             type="button"
-            class="flex min-h-[48px] w-full items-center justify-between rounded-2xl border border-[#FF4F28]/30 bg-[#FF4F28]/10 px-4 text-sm font-bold text-[#FF4F28] transition-transform active:scale-[0.97]"
+            class="flex min-h-[48px] w-full items-center justify-between rounded-2xl border border-[#D91E2A]/30 bg-[#D91E2A]/10 px-4 text-sm font-bold text-[#D91E2A] transition-transform active:scale-[0.97]"
             (click)="triggerLogout()"
           >
             <span>Keluar dari Sesi</span>
@@ -266,13 +281,13 @@
         class="flex min-h-[48px] min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold transition-all duration-200 active:scale-[0.97]"
         [class]="
           state.activeSection() === item.id
-            ? 'bg-[#111111] text-white'
-            : 'text-[#6B6A66]'
+            ? 'bg-[#14171A] text-white'
+            : 'text-[#5C636A]'
         "
         (click)="selectTab(item.id)"
       >
         <span
-          [class]="state.activeSection() === item.id ? 'text-[#FF4F28]' : ''"
+          [class]="state.activeSection() === item.id ? 'text-[#D91E2A]' : ''"
         >
           <app-icon [name]="item.icon" [size]="19" />
         </span>
@@ -292,7 +307,7 @@
   <div class="grid gap-2.5">
     <a
       routerLink="/change-password"
-      class="flex min-h-[48px] items-center justify-between rounded-xl border border-black/10 bg-[#F6F5F2] px-4 text-sm font-semibold text-[#111111] active:scale-[0.97]"
+      class="flex min-h-[48px] items-center justify-between rounded-xl border border-black/10 bg-[#F7F8F5] px-4 text-sm font-semibold text-[#14171A] active:scale-[0.97]"
       (click)="state.quickSheetOpen.set(false)"
     >
       <span>Ganti Password</span>
@@ -300,7 +315,7 @@
     </a>
     <button
       type="button"
-      class="flex min-h-[48px] w-full items-center justify-between rounded-xl border border-black/10 bg-[#F6F5F2] px-4 text-sm font-semibold text-[#111111] active:scale-[0.97]"
+      class="flex min-h-[48px] w-full items-center justify-between rounded-xl border border-black/10 bg-[#F7F8F5] px-4 text-sm font-semibold text-[#14171A] active:scale-[0.97]"
       (click)="triggerRefresh()"
     >
       <span>Sinkronkan Data Sesi</span>
@@ -308,7 +323,7 @@
     </button>
     <button
       type="button"
-      class="flex min-h-[48px] w-full items-center justify-between rounded-xl border border-[#FF4F28]/30 bg-[#FF4F28]/10 px-4 text-sm font-bold text-[#FF4F28] active:scale-[0.97]"
+      class="flex min-h-[48px] w-full items-center justify-between rounded-xl border border-[#D91E2A]/30 bg-[#D91E2A]/10 px-4 text-sm font-bold text-[#D91E2A] active:scale-[0.97]"
       (click)="triggerLogout()"
     >
       <span>Keluar</span>
@@ -324,23 +339,23 @@
   eyebrow="AKUN AKTIF"
   (closed)="state.profileSheetOpen.set(false)"
 >
-  <div class="mb-4 rounded-xl border border-black/10 bg-[#F6F5F2] p-3.5">
+  <div class="mb-4 rounded-xl border border-black/10 bg-[#F7F8F5] p-3.5">
     <p class="text-sm font-bold">{{ user().name }}</p>
-    <p class="font-mono-tabular mt-0.5 text-xs text-[#6B6A66]">
+    <p class="font-mono-tabular mt-0.5 text-xs text-[#5C636A]">
       &#64;{{ user().username }} · {{ user().role.name }}
     </p>
   </div>
   <div class="grid gap-2.5">
     <a
       routerLink="/change-password"
-      class="flex min-h-[48px] items-center justify-center rounded-xl bg-[#111111] px-4 text-sm font-bold text-white active:scale-[0.97]"
+      class="flex min-h-[48px] items-center justify-center rounded-xl bg-[#14171A] px-4 text-sm font-bold text-white active:scale-[0.97]"
       (click)="state.profileSheetOpen.set(false)"
     >
       Ganti Password
     </a>
     <button
       type="button"
-      class="flex min-h-[48px] w-full items-center justify-center rounded-xl border border-[#FF4F28]/30 bg-[#FF4F28]/10 px-4 text-sm font-bold text-[#FF4F28] active:scale-[0.97]"
+      class="flex min-h-[48px] w-full items-center justify-center rounded-xl border border-[#D91E2A]/30 bg-[#D91E2A]/10 px-4 text-sm font-bold text-[#D91E2A] active:scale-[0.97]"
       (click)="triggerLogout()"
     >
       Keluar
@@ -357,30 +372,30 @@
 >
   @if (state.selectedEntry(); as entry) {
     <div class="grid gap-3">
-      <div class="rounded-xl border border-black/10 bg-[#F6F5F2] p-3.5">
-        <p class="text-xs leading-relaxed text-[#111111]">
+      <div class="rounded-xl border border-black/10 bg-[#F7F8F5] p-3.5">
+        <p class="text-xs leading-relaxed text-[#14171A]">
           {{ entry.description }}
         </p>
       </div>
       <div class="grid grid-cols-2 gap-2.5">
         <div class="rounded-xl border border-black/10 p-3">
-          <span class="font-mono-tabular text-[10px] uppercase text-[#6B6A66]">
+          <span class="font-mono-tabular text-[10px] uppercase text-[#5C636A]">
             Modul
           </span>
           <p class="mt-0.5 text-xs font-bold">{{ entry.module }}</p>
         </div>
         <div class="rounded-xl border border-black/10 p-3">
-          <span class="font-mono-tabular text-[10px] uppercase text-[#6B6A66]">
+          <span class="font-mono-tabular text-[10px] uppercase text-[#5C636A]">
             Endpoint
           </span>
-          <p class="font-mono-tabular mt-0.5 truncate text-xs font-bold text-[#FF4F28]">
+          <p class="font-mono-tabular mt-0.5 truncate text-xs font-bold text-[#D91E2A]">
             {{ entry.endpointHint }}
           </p>
         </div>
       </div>
       <button
         type="button"
-        class="mt-1 flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#111111] text-sm font-bold text-white active:scale-[0.97]"
+        class="mt-1 flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#14171A] text-sm font-bold text-white active:scale-[0.97]"
         (click)="state.closeDetail()"
       >
         Tutup

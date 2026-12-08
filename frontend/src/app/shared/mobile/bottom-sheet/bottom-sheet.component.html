@@ -5,7 +5,7 @@
     role="presentation"
   >
     <section
-      class="flex max-h-[85dvh] w-full flex-col rounded-t-2xl border-t border-black/10 bg-white text-[#111111] animate-spring-sheet"
+      class="flex max-h-[85dvh] w-full flex-col rounded-t-2xl border-t border-black/10 bg-white text-[#14171A] animate-spring-sheet"
       style="padding-bottom: calc(1rem + env(safe-area-inset-bottom));"
       role="dialog"
       aria-modal="true"
@@ -23,7 +23,7 @@
           <div class="min-w-0">
             @if (eyebrow()) {
               <p
-                class="font-mono-tabular text-[11px] font-semibold uppercase tracking-widest text-[#FF4F28]"
+                class="font-mono-tabular text-[11px] font-semibold uppercase tracking-widest text-[#D91E2A]"
               >
                 {{ eyebrow() }}
               </p>
@@ -35,7 +35,7 @@
 
           <button
             type="button"
-            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-black/10 bg-[#F6F5F2] text-[#111111] active:scale-[0.97]"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-black/10 bg-[#F7F8F5] text-[#14171A] active:scale-[0.97]"
             (click)="closed.emit()"
             aria-label="Tutup panel"
           >

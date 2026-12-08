@@ -4,9 +4,12 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { finalize } from 'rxjs';
 import { AuthService } from '../core/services/auth.service';
 
+import { BrandMarkComponent } from '../shared/ui/brand-mark/brand-mark.component';
+import { AppIconComponent } from '../shared/ui/icon/app-icon.component';
+
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, BrandMarkComponent, AppIconComponent],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
 })
@@ -17,7 +20,12 @@ export class LoginComponent {
   private readonly formBuilder = inject(FormBuilder);
 
   readonly loading = signal(false);
+  readonly showPassword = signal(false);
   readonly errorMessage = signal<string | null>(null);
+
+  togglePasswordVisibility(): void {
+    this.showPassword.update((v) => !v);
+  }
 
   readonly form = this.formBuilder.nonNullable.group({
     username: ['', [Validators.required, Validators.maxLength(50)]],

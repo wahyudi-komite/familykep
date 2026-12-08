@@ -3,11 +3,14 @@
 @theme {
   --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --color-canvas: #f6f5f2;
+  --color-canvas: #f7f8f5;
   --color-surface: #ffffff;
-  --color-ink: #111111;
-  --color-muted: #6b6a66;
-  --color-accent: #ff4f28;
+  --color-ink: #14171a;
+  --color-muted: #5c636a;
+  --color-accent: #d91e2a;
+  --color-sky: #0284c7;
+  --color-meadow: #3e9a2b;
+  --color-sun: #facc15;
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
@@ -22,8 +25,8 @@
   body {
     min-height: 100%;
     font-family: var(--font-sans);
-    background-color: #f6f5f2;
-    color: #111111;
+    background-color: #f7f8f5;
+    color: #14171a;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -52,7 +55,7 @@
   }
 }
 
-/* Cursor-following spotlight surface for desktop Bento cards */
+/* Cursor-following spotlight surface for desktop Bento cards (Daihatsu Red) */
 .spotlight-card {
   position: relative;
   overflow: hidden;
@@ -66,13 +69,26 @@
     transition: opacity 220ms ease;
     background: radial-gradient(
       360px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(255, 79, 40, 0.08),
+      rgba(217, 30, 42, 0.07),
       transparent 60%
     );
   }
 
   &:hover::before {
     opacity: 1;
+  }
+}
+
+/* Tactile voxel block micro-accent bar */
+.voxel-accent-bar {
+  display: inline-grid;
+  grid-template-columns: repeat(4, 6px);
+  gap: 3px;
+
+  span {
+    width: 6px;
+    height: 6px;
+    border-radius: 1.5px;
   }
 }
 

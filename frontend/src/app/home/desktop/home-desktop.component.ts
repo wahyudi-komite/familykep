@@ -3,12 +3,13 @@ import { Component, computed, inject, input, output, signal } from '@angular/cor
 import { RouterLink } from '@angular/router';
 import { AuthUser } from '../../core/models/auth.models';
 import { SlideOverDrawerComponent } from '../../shared/desktop/slide-over-drawer.component';
+import { BrandMarkComponent } from '../../shared/ui/brand-mark/brand-mark.component';
 import { AppIconComponent } from '../../shared/ui/icon/app-icon.component';
 import { HomeDashboardStateService } from '../state/home-dashboard-state.service';
 
 @Component({
   selector: 'app-home-desktop',
-  imports: [DatePipe, RouterLink, AppIconComponent, SlideOverDrawerComponent],
+  imports: [DatePipe, RouterLink, AppIconComponent, BrandMarkComponent, SlideOverDrawerComponent],
   templateUrl: './home-desktop.component.html',
   styleUrl: './home-desktop.component.scss',
 })

@@ -41,7 +41,7 @@ export class HomeMobileComponent {
   readonly pageTitle = computed(() => {
     switch (this.state.activeSection()) {
       case 'beranda':
-        return 'FamilyKep';
+        return 'Family Visit · ADM';
       case 'akses':
         return 'Matriks Akses';
       case 'keamanan':
