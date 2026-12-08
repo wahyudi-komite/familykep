@@ -1,0 +1,61 @@
+<div class="login-page">
+  <section class="brand-panel">
+    <span class="eyebrow">ADM Family Visit</span>
+    <h1>Portal Internal</h1>
+    <p>
+      Masuk untuk mengakses informasi kunjungan keluarga, jadwal, dan data
+      peserta.
+    </p>
+    <ul>
+      <li>Autentikasi cookie httpOnly</li>
+      <li>Access token 8 jam &amp; refresh token 30 hari</li>
+      <li>Kontrol akses berbasis role dan permission</li>
+    </ul>
+  </section>
+
+  <section class="form-panel">
+    <div class="card">
+      <span class="eyebrow">Employee Day auth</span>
+      <h2>Sign in</h2>
+      <p class="muted">Gunakan akun internal yang diberikan admin.</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <label for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          formControlName="username"
+          autocomplete="username"
+          placeholder="superadmin"
+        />
+        @if (form.controls.username.touched && form.controls.username.invalid) {
+          <small class="error">Username wajib diisi (maks. 50 karakter).</small>
+        }
+
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          autocomplete="current-password"
+          placeholder="••••••••"
+        />
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <small class="error">Password minimal 8 karakter.</small>
+        }
+
+        @if (errorMessage()) {
+          <p class="alert" role="alert">{{ errorMessage() }}</p>
+        }
+
+        <button type="submit" [disabled]="loading()">
+          {{ loading() ? 'Memeriksa...' : 'Masuk' }}
+        </button>
+      </form>
+
+      <p class="hint">
+        Lupa password? Hubungi admin internal untuk reset kredensial.
+      </p>
+    </div>
+  </section>
+</div>

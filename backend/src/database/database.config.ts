@@ -1,0 +1,34 @@
+import type { DataSourceOptions } from 'typeorm';
+import { PermissionEntity } from '../roles/entities/permission.entity.js';
+import { RoleEntity } from '../roles/entities/role.entity.js';
+import { UserEntity } from '../users/entities/user.entity.js';
+import { InitialAuth1733000000000 } from './migrations/1733000000000-InitialAuth.js';
+import { AddUserTokenVersion1733000001000 } from './migrations/1733000001000-AddUserTokenVersion.js';
+
+export const REGISTERED_ENTITIES = [RoleEntity, PermissionEntity, UserEntity];
+
+export const REGISTERED_MIGRATIONS = [
+  InitialAuth1733000000000,
+  AddUserTokenVersion1733000001000,
+];
+
+export function buildDatabaseOptions(
+  env: Record<string, string | undefined>,
+): DataSourceOptions {
+  const port = Number(env['DB_PORT'] ?? 3306);
+  return {
+    type: 'mysql',
+    host: env['DB_HOST'] ?? 'localhost',
+    port: Number.isFinite(port) && port > 0 ? port : 3306,
+    username: env['DB_USERNAME'] ?? 'root',
+    password: env['DB_PASSWORD'] ?? '',
+    database: env['DB_NAME'] ?? 'familykep',
+    charset: 'utf8mb4',
+    timezone: 'Z',
+    synchronize: false,
+    migrationsRun: false,
+    logging: env['NODE_ENV'] === 'development' ? ['error', 'warn'] : ['error'],
+    entities: REGISTERED_ENTITIES,
+    migrations: REGISTERED_MIGRATIONS,
+  };
+}

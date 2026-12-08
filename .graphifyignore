@@ -1,0 +1,11 @@
+# Generated agent skill copies are not part of the application corpus.
+backend/.agents/
+backend/.claude/
+backend/README.md
+backend/AGENTS.md
+backend/CLAUDE.md
+frontend/README.md
+frontend/.vscode/
+
+# Graph output
+graphify-out/
