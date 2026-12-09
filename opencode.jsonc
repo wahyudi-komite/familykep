@@ -1,0 +1,14 @@
+{
+  // Cloudflare API MCP server (remote, OAuth).
+  // Setelah file ini tersimpan, jalankan `/mcps` di OpenCode lalu pilih `cloudflare`
+  // dan sign in. Tools: search, execute, docs, whoami (Code Mode, ~1k token).
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "cloudflare": {
+        "type": "remote",
+        "url": "https://mcp.cloudflare.com/mcp"
+      }
+    }
+  }
+}

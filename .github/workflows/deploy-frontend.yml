@@ -1,0 +1,141 @@
+name: Deploy Frontend
+
+on:
+  push:
+    branches:
+      - master
+      - dev
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/deploy-frontend.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test frontend
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci --no-audit --no-fund
+
+      - name: Unit tests
+        working-directory: frontend
+        env:
+          CI: 'true'
+        run: npm test
+
+      - name: Build production bundle
+        working-directory: frontend
+        run: npx ng build --configuration production
+
+      - name: Package production artifact
+        run: |
+          set -euo pipefail
+          test -f frontend/dist/frontend/browser/index.html
+          mkdir -p release/production
+          cp -r frontend/dist/frontend/browser/. release/production/
+          test -f release/production/_redirects
+          du -sh release/production
+
+      - name: Build staging bundle
+        working-directory: frontend
+        run: npx ng build --configuration staging
+
+      - name: Package staging artifact
+        run: |
+          set -euo pipefail
+          test -f frontend/dist/frontend/browser/index.html
+          mkdir -p release/development
+          cp -r frontend/dist/frontend/browser/. release/development/
+          du -sh release/development
+
+      - name: Upload production artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-production
+          path: release/production
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Upload development artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-development
+          path: release/development
+          retention-days: 7
+          if-no-files-found: error
+
+  deploy-production:
+    name: Deploy production (master)
+    needs: build
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+
+    environment:
+      name: production
+      url: https://familykep.my.id
+
+    concurrency:
+      group: deploy-frontend-production
+      cancel-in-progress: false
+
+    timeout-minutes: 15
+
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: frontend-production
+          path: dist
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=familykep --branch=master --commit-dirty=true
+
+  deploy-development:
+    name: Deploy development (dev)
+    needs: build
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+
+    environment:
+      name: development
+      url: https://dev.familykep.my.id
+
+    concurrency:
+      group: deploy-frontend-development
+      cancel-in-progress: false
+
+    timeout-minutes: 15
+
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: frontend-development
+          path: dist
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=familykep-dev --branch=master --commit-dirty=true
