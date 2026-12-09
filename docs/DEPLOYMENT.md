@@ -54,9 +54,14 @@ api.familykep.my.id      A   187.77.127.151
 dev-api.familykep.my.id  A   187.77.127.151
 ```
 
-Gunakan mode **DNS only** (awan abu-abu) jika memakai Cloudflare. Dengan proxy
-aktif, `app.set('trust proxy', 1)` akan membaca IP Cloudflare, bukan IP klien,
-sehingga rate limit tidak akurat.
+Zona ini memakai nameserver Jagoan Hosting (`ns1/ns2.jagoanhosting.com`), sedangkan
+apex/www saat ini di-proxy Cloudflare. Tambahkan kedua record di panel DNS Jagoan
+(atau Cloudflare bila zona di-flatten ke sana).
+
+Gunakan mode **DNS only** (awan abu-abu) untuk `api` dan `dev-api` jika memakai
+Cloudflare. Dengan proxy aktif, `app.set('trust proxy', 1)` akan membaca IP
+Cloudflare, bukan IP klien, sehingga rate limit tidak akurat; verifikasi HTTP-01
+Certbot juga bisa terganggu.
 
 Cek propagasi:
 
