@@ -69,7 +69,7 @@ export class HomeDashboardStateService {
   readonly navItems = computed<NavItem[]>(() => {
     const isAdmin = this.canManageBatches();
     const items: NavItem[] = [
-      { id: 'beranda', label: 'Ringkasan', shortLabel: 'Beranda', icon: 'home' },
+      { id: 'beranda', label: 'Dashboard', shortLabel: 'Beranda', icon: 'home' },
       {
         id: 'batch',
         label: isAdmin ? 'Kelola Batch' : 'Jadwal Kunjungan',

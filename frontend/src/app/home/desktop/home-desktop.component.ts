@@ -47,7 +47,7 @@ export class HomeDesktopComponent {
     const current = this.state.navItems().find(
       (item) => item.id === this.state.activeSection(),
     );
-    return current?.label ?? 'Ringkasan';
+    return current?.label ?? 'Dashboard';
   });
 
   toggleSidebar(): void {
