@@ -243,20 +243,18 @@ Repo → **Settings → Environments → New environment**:
 
 ### 8.2 Isi secrets di masing-masing environment
 
-| Secret           | Nilai                                    |
-| ---------------- | ---------------------------------------- |
-| `VPS_HOST`       | `187.77.127.151`                         |
-| `VPS_USERNAME`   | `wahyudi`                                |
-| `VPS_PASSWORD`   | password SSH user tersebut               |
-| `VPS_PORT`       | `22`                                     |
+| Secret           | Nilai                                                        |
+| ---------------- | ------------------------------------------------------------ |
+| `VPS_HOST`       | `187.77.127.151`                                             |
+| `VPS_USERNAME`   | `wahyudi`                                                    |
+| `VPS_SSH_KEY`    | isi private key CI (ed25519, tanpa passphrase)                |
+| `VPS_PORT`       | `22`                                                         |
 
-Kedua environment memakai nilai yang sama; pemisahan environment berguna untuk
-menambah approval manual atau membatasi akses di kemudian hari.
-
-> Disarankan migrasi ke SSH key (`key:` pada `appleboy/ssh-action`) daripada
-> password. Buat keypair khusus CI, tambahkan public key ke
-> `~/.ssh/authorized_keys`, lalu ganti `password:` menjadi
-> `key: ${{ secrets.VPS_SSH_KEY }}`.
+CI memakai **SSH key khusus**, bukan password. Public key-nya sudah ditambahkan ke
+`~/.ssh/authorized_keys` user deploy dengan komentar `familykep-ci`. Private key
+hanya disimpan di GitHub Secrets; jangan commit atau menaruhnya di server.
+Untuk rotasi: buat keypair baru, ganti baris public key lama di
+`authorized_keys`, lalu perbarui secret `VPS_SSH_KEY`.
 
 ### 8.3 Workflow
 
