@@ -22,6 +22,12 @@ export class UserEntity {
   @Column({ type: 'varchar', length: 150 })
   name: string;
 
+  @Column({ type: 'varchar', length: 30, nullable: true })
+  wa: string | null;
+
+  @Column({ name: 'family_status', type: 'varchar', length: 10, nullable: true })
+  familyStatus: string | null;
+
   @Column({ type: 'varchar', length: 191, select: false })
   @Exclude()
   password: string;

@@ -4,12 +4,11 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { finalize } from 'rxjs';
 import { AuthService } from '../core/services/auth.service';
 
-import { BrandMarkComponent } from '../shared/ui/brand-mark/brand-mark.component';
 import { AppIconComponent } from '../shared/ui/icon/app-icon.component';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, BrandMarkComponent, AppIconComponent],
+  imports: [ReactiveFormsModule, AppIconComponent],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
 })
@@ -56,7 +55,7 @@ export class LoginComponent {
         },
         error: (error: { status?: number; error?: { message?: string } }) => {
           if (error.status === 401) {
-            this.errorMessage.set('Username atau password salah.');
+            this.errorMessage.set('NPK atau password salah.');
           } else if (error.status === 423) {
             this.errorMessage.set(
               'Akun Anda nonaktif. Hubungi admin untuk mengaktifkan kembali.',

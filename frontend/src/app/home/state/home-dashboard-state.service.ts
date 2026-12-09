@@ -4,8 +4,11 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { BatchItem, BatchStatus, CreateBatchRequest } from '../../core/models/batch.models';
 import {
   CreateRundownRequest,
+  CreateUserRequest,
+  PlatformUserSummary,
   RundownItem,
   UpdateRundownRequest,
+  UpdateUserRequest,
 } from '../../core/models/rundown.models';
 import { AuthService } from '../../core/services/auth.service';
 import { BatchParticipantsService } from '../../core/services/batch-participants.service';
@@ -19,11 +22,21 @@ export type NavSectionId =
   | 'beranda'
   | 'batch'
   | 'rundown'
+  | 'users'
   | 'akses'
   | 'keamanan'
   | 'akun';
 
 export type BatchDetailTab = 'detail' | 'rundown' | 'peserta';
+
+export type UserSortKey =
+  | 'username'
+  | 'name'
+  | 'wa'
+  | 'familyStatus'
+  | 'role'
+  | 'batchCode'
+  | 'isActive';
 
 export interface NavItem {
   id: NavSectionId;
@@ -80,6 +93,18 @@ export class HomeDashboardStateService {
 
     if (isAdmin) {
       items.push(
+        {
+          id: 'rundown',
+          label: 'Kelola Rundown',
+          shortLabel: 'Rundown',
+          icon: 'calendar',
+        },
+        {
+          id: 'users',
+          label: 'Kelola User',
+          shortLabel: 'User',
+          icon: 'users',
+        },
         { id: 'akses', label: 'Matriks Akses', shortLabel: 'Akses', icon: 'key' },
         { id: 'keamanan', label: 'Keamanan', shortLabel: 'Aman', icon: 'shield' },
       );
@@ -107,6 +132,95 @@ export class HomeDashboardStateService {
   readonly selectedEntry = signal<AccessEntry | null>(null);
   readonly quickSheetOpen = signal<boolean>(false);
   readonly profileSheetOpen = signal<boolean>(false);
+
+  // User management state (admin)
+  readonly users = this.usersService.users;
+  readonly usersLoading = this.usersService.loading;
+  readonly usersSaving = this.usersService.saving;
+  readonly userSearchQuery = signal<string>('');
+  readonly userRoleFilter = signal<'all' | 'participant' | 'admin' | 'superadmin'>('all');
+  readonly userStatusFilter = signal<'all' | 'active' | 'inactive'>('all');
+  readonly userSortKey = signal<UserSortKey>('username');
+  readonly userSortDir = signal<'asc' | 'desc'>('asc');
+  readonly userDrawerOpen = signal<boolean>(false);
+  readonly editingUser = signal<PlatformUserSummary | null>(null);
+  readonly userError = signal<string | null>(null);
+  readonly userFeedback = signal<string | null>(null);
+
+  readonly userRoleChips = computed<ChipItem[]>(() => {
+    const all = this.users();
+    return [
+      { id: 'all', label: 'Semua', count: all.length },
+      {
+        id: 'participant',
+        label: 'Peserta',
+        count: all.filter((u) => u.role.toLowerCase() === 'participant').length,
+      },
+      {
+        id: 'admin',
+        label: 'Admin',
+        count: all.filter((u) => u.role.toLowerCase() === 'admin').length,
+      },
+      {
+        id: 'superadmin',
+        label: 'Superadmin',
+        count: all.filter((u) => u.role.toLowerCase() === 'superadmin').length,
+      },
+    ];
+  });
+
+  readonly filteredUsers = computed<PlatformUserSummary[]>(() => {
+    const role = this.userRoleFilter();
+    const status = this.userStatusFilter();
+    const query = this.userSearchQuery().trim().toLowerCase();
+    const sortKey = this.userSortKey();
+    const sortFactor = this.userSortDir() === 'asc' ? 1 : -1;
+
+    const filtered = this.users().filter((item) => {
+      const matchRole = role === 'all' || item.role.toLowerCase() === role;
+      const matchStatus =
+        status === 'all' ||
+        (status === 'active' ? item.isActive : !item.isActive);
+      const matchQuery =
+        !query ||
+        item.username.toLowerCase().includes(query) ||
+        item.name.toLowerCase().includes(query) ||
+        (item.wa ?? '').toLowerCase().includes(query) ||
+        (item.familyStatus ?? '').toLowerCase().includes(query) ||
+        (item.batchCode ?? '').toLowerCase().includes(query);
+      return matchRole && matchStatus && matchQuery;
+    });
+
+    return [...filtered].sort((a, b) => {
+      if (sortKey === 'isActive') {
+        const cmp = Number(b.isActive) - Number(a.isActive);
+        return (cmp !== 0 ? cmp : a.username.localeCompare(b.username, 'id', { numeric: true })) * sortFactor;
+      }
+
+      const av = (a[sortKey] ?? '').toString().trim();
+      const bv = (b[sortKey] ?? '').toString().trim();
+      if (!av && !bv) {
+        return a.username.localeCompare(b.username, 'id', { numeric: true });
+      }
+      if (!av) return 1;
+      if (!bv) return -1;
+
+      const cmp = av.localeCompare(bv, 'id', {
+        numeric: true,
+        sensitivity: 'base',
+      });
+      return (cmp !== 0 ? cmp : a.username.localeCompare(b.username, 'id', { numeric: true })) * sortFactor;
+    });
+  });
+
+  toggleUserSort(key: UserSortKey): void {
+    if (this.userSortKey() === key) {
+      this.userSortDir.update((d) => (d === 'asc' ? 'desc' : 'asc'));
+    } else {
+      this.userSortKey.set(key);
+      this.userSortDir.set('asc');
+    }
+  }
 
   // Batch state
   readonly batches = this.batchesService.batches;
@@ -194,6 +308,18 @@ export class HomeDashboardStateService {
         batch.location.toLowerCase().includes(query);
       return matchStatus && matchQuery;
     });
+  });
+
+  readonly rundownBatches = computed<BatchItem[]>(() => {
+    const query = this.batchSearchQuery().trim().toLowerCase();
+
+    return this.visibleBatches().filter(
+      (batch) =>
+        !query ||
+        batch.code.toLowerCase().includes(query) ||
+        batch.name.toLowerCase().includes(query) ||
+        batch.location.toLowerCase().includes(query),
+    );
   });
 
   readonly accessEntries = computed<AccessEntry[]>(() => {
@@ -297,7 +423,16 @@ export class HomeDashboardStateService {
         if (resolved === 'batch') {
           this.loadBatches();
         } else if (resolved === 'rundown') {
-          this.loadMeRundown();
+          if (this.canManageBatches()) {
+            this.loadBatches();
+          } else {
+            this.loadMeRundown();
+          }
+        } else if (resolved === 'users' && this.canManageBatches()) {
+          this.loadUsers();
+          if (this.batches().length === 0) {
+            this.loadBatches();
+          }
         }
       });
   }
@@ -317,8 +452,129 @@ export class HomeDashboardStateService {
     if (target === 'batch') {
       this.loadBatches();
     } else if (target === 'rundown') {
-      this.loadMeRundown();
+      if (this.canManageBatches()) {
+        this.loadBatches();
+      } else {
+        this.loadMeRundown();
+      }
+    } else if (target === 'users' && this.canManageBatches()) {
+      this.loadUsers();
+      if (this.batches().length === 0) {
+        this.loadBatches();
+      }
     }
+  }
+
+  loadUsers(): void {
+    this.userError.set(null);
+    this.usersService.loadAll().subscribe({
+      error: (err: { error?: { message?: string } }) => {
+        this.userError.set(
+          err?.error?.message ?? 'Gagal memuat daftar user.',
+        );
+      },
+    });
+  }
+
+  openCreateUser(): void {
+    if (!this.canManageBatches()) return;
+    this.userError.set(null);
+    this.userFeedback.set(null);
+    this.editingUser.set(null);
+    this.userDrawerOpen.set(true);
+    if (this.batches().length === 0) {
+      this.loadBatches();
+    }
+  }
+
+  openEditUser(user: PlatformUserSummary): void {
+    if (!this.canManageBatches()) return;
+    this.userError.set(null);
+    this.userFeedback.set(null);
+    this.editingUser.set(user);
+    this.userDrawerOpen.set(true);
+    if (this.batches().length === 0) {
+      this.loadBatches();
+    }
+  }
+
+  closeUserDrawer(): void {
+    this.userDrawerOpen.set(false);
+    this.editingUser.set(null);
+    this.userError.set(null);
+  }
+
+  createUser(payload: CreateUserRequest): void {
+    this.userError.set(null);
+    this.userFeedback.set(null);
+    this.usersService.create(payload).subscribe({
+      next: (created) => {
+        this.userDrawerOpen.set(false);
+        this.userFeedback.set(
+          `User ${created.username} (${created.name}) berhasil dibuat.`,
+        );
+      },
+      error: (err: { error?: { message?: string | string[] } }) => {
+        const msg = err?.error?.message;
+        this.userError.set(
+          Array.isArray(msg) ? msg.join(', ') : (msg ?? 'Gagal membuat user.'),
+        );
+      },
+    });
+  }
+
+  updateUser(id: number, payload: UpdateUserRequest): void {
+    this.userError.set(null);
+    this.userFeedback.set(null);
+    this.usersService.update(id, payload).subscribe({
+      next: (updated) => {
+        this.userDrawerOpen.set(false);
+        this.editingUser.set(null);
+        this.userFeedback.set(
+          `Data user ${updated.username} berhasil diperbarui.`,
+        );
+      },
+      error: (err: { error?: { message?: string | string[] } }) => {
+        const msg = err?.error?.message;
+        this.userError.set(
+          Array.isArray(msg)
+            ? msg.join(', ')
+            : (msg ?? 'Gagal memperbarui data user.'),
+        );
+      },
+    });
+  }
+
+  toggleUserActive(user: PlatformUserSummary): void {
+    this.userError.set(null);
+    this.userFeedback.set(null);
+    this.usersService.update(user.id, { isActive: !user.isActive }).subscribe({
+      next: (updated) => {
+        this.userFeedback.set(
+          `User ${updated.username} ${updated.isActive ? 'diaktifkan' : 'dinonaktifkan'}.`,
+        );
+      },
+      error: (err: { error?: { message?: string } }) => {
+        this.userError.set(
+          err?.error?.message ?? 'Gagal mengubah status user.',
+        );
+      },
+    });
+  }
+
+  resetUserPassword(user: PlatformUserSummary): void {
+    this.userError.set(null);
+    this.userFeedback.set(null);
+    this.usersService.resetPassword(user.id, {}).subscribe({
+      next: (res) => {
+        this.userFeedback.set(res.message);
+      },
+      error: (err: { error?: { message?: string } }) => {
+        this.userError.set(
+          err?.error?.message ?? 'Gagal mereset password user.',
+        );
+      },
+    });
   }
 
   loadBatches(): void {
@@ -431,9 +687,9 @@ export class HomeDashboardStateService {
     });
   }
 
-  openBatchDetail(batch: BatchItem): void {
+  openBatchDetail(batch: BatchItem, tab: BatchDetailTab = 'detail'): void {
     this.confirmDeleteBatchId.set(null);
-    this.batchDetailTab.set('detail');
+    this.batchDetailTab.set(tab);
     this.rundownError.set(null);
     this.participantsError.set(null);
     this.participantNotice.set(null);
@@ -456,6 +712,10 @@ export class HomeDashboardStateService {
       });
       this.usersService.loadAll().subscribe();
     }
+  }
+
+  openRundownManager(batch: BatchItem): void {
+    this.openBatchDetail(batch, 'rundown');
   }
 
   closeBatchDetail(): void {

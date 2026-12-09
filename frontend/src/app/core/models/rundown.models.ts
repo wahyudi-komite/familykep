@@ -47,14 +47,46 @@ export interface AssignParticipantResponse extends BatchParticipantSummary {
   previousBatchId: number | null;
 }
 
+export type AllowedUserRole = 'participant' | 'admin' | 'superadmin';
+
 export interface PlatformUserSummary {
   id: number;
   username: string;
   name: string;
+  wa: string | null;
+  familyStatus: string | null;
   role: string;
   batchId: number | null;
   batchCode: string | null;
   isActive: boolean;
+  cpasswd: number;
+  lastLoginAt: string | null;
+  loginCount: number;
+  createdAt: string;
+}
+
+export interface CreateUserRequest {
+  username: string;
+  name: string;
+  wa?: string;
+  familyStatus?: string;
+  roleName: AllowedUserRole;
+  batchId?: number | null;
+  password?: string;
+  isActive?: boolean;
+}
+
+export interface UpdateUserRequest {
+  name?: string;
+  wa?: string | null;
+  familyStatus?: string | null;
+  roleName?: AllowedUserRole;
+  batchId?: number | null;
+  isActive?: boolean;
+}
+
+export interface ResetUserPasswordRequest {
+  password?: string;
 }
 
 export interface MeRundownBatch {

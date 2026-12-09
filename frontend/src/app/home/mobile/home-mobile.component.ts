@@ -13,6 +13,7 @@ import { AppIconComponent } from '../../shared/ui/icon/app-icon.component';
 import { BatchDetailTabsComponent } from '../shared/batch-detail-tabs/batch-detail-tabs.component';
 import { BatchFormComponent } from '../shared/batch-form/batch-form.component';
 import { RundownDisplayComponent } from '../shared/rundown-display/rundown-display.component';
+import { UserFormComponent } from '../shared/user-form/user-form.component';
 import {
   HomeDashboardStateService,
   NavSectionId,
@@ -31,6 +32,7 @@ import {
     MobileCardListComponent,
     MobileFabComponent,
     RundownDisplayComponent,
+    UserFormComponent,
   ],
   templateUrl: './home-mobile.component.html',
   styleUrl: './home-mobile.component.scss',
@@ -53,7 +55,11 @@ export class HomeMobileComponent {
           ? 'Kelola Batch'
           : 'Jadwal Kunjungan';
       case 'rundown':
-        return 'Rundown Saya';
+        return this.state.canManageBatches()
+          ? 'Kelola Rundown'
+          : 'Rundown Saya';
+      case 'users':
+        return 'Kelola User';
       case 'akses':
         return 'Matriks Akses';
       case 'keamanan':
@@ -70,6 +76,33 @@ export class HomeMobileComponent {
       subtitle: `${formatDate(batch.visitDate, 'dd MMM yyyy', 'id-ID')} (${batch.startTime}–${batch.endTime} WIB) · Kuota ${batch.quota}`,
       badge: batch.status,
       meta: batch.location,
+    })),
+  );
+
+  readonly rundownCards = computed<MobileCardItem[]>(() =>
+    this.state.rundownBatches().map((batch) => ({
+      id: String(batch.id),
+      title: `${batch.code} · ${batch.name}`,
+      subtitle: `${formatDate(batch.visitDate, 'dd MMM yyyy', 'id-ID')} (${batch.startTime}–${batch.endTime} WIB)`,
+      badge: batch.status,
+      meta: batch.location,
+    })),
+  );
+
+  readonly userCards = computed<MobileCardItem[]>(() =>
+    this.state.filteredUsers().map((item) => ({
+      id: String(item.id),
+      title: `${item.username} · ${item.name}`,
+      subtitle: [
+        item.role.toUpperCase(),
+        item.batchCode ?? 'Tanpa Batch',
+        item.familyStatus ?? null,
+        item.wa ?? null,
+      ]
+        .filter(Boolean)
+        .join(' · '),
+      badge: item.isActive ? 'Aktif' : 'Nonaktif',
+      meta: item.cpasswd === 0 ? 'Wajib ganti password saat login' : 'Password aktif',
     })),
   );
 
@@ -114,6 +147,20 @@ export class HomeMobileComponent {
     const found = this.state.batches().find((b) => String(b.id) === item.id);
     if (found) {
       this.state.openBatchDetail(found);
+    }
+  }
+
+  onRundownCardAction(item: MobileCardItem): void {
+    const found = this.state.batches().find((b) => String(b.id) === item.id);
+    if (found) {
+      this.state.openRundownManager(found);
+    }
+  }
+
+  onUserCardAction(item: MobileCardItem): void {
+    const found = this.state.users().find((u) => String(u.id) === item.id);
+    if (found) {
+      this.state.openEditUser(found);
     }
   }
 
