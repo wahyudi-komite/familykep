@@ -30,9 +30,15 @@ export function buildDatabaseOptions(
   env: Record<string, string | undefined>,
 ): DataSourceOptions {
   const port = Number(env['DB_PORT'] ?? 3306);
+  const host = env['DB_HOST'] ?? 'localhost';
+  // MySQL 8 memakai caching_sha2_password. Untuk koneksi loopback tanpa TLS,
+  // mysql2 perlu izin mengambil public key server; untuk DB remote tetap wajib
+  // memakai TLS atau serverPublicKey.
+  const isLoopbackHost =
+    host === 'localhost' || host === '127.0.0.1' || host === '::1';
   return {
     type: 'mysql',
-    host: env['DB_HOST'] ?? 'localhost',
+    host,
     port: Number.isFinite(port) && port > 0 ? port : 3306,
     username: env['DB_USERNAME'] ?? 'root',
     password: env['DB_PASSWORD'] ?? '',
@@ -44,5 +50,6 @@ export function buildDatabaseOptions(
     logging: env['NODE_ENV'] === 'development' ? ['error', 'warn'] : ['error'],
     entities: REGISTERED_ENTITIES,
     migrations: REGISTERED_MIGRATIONS,
+    extra: isLoopbackHost ? { allowPublicKeyRetrieval: true } : undefined,
   };
 }
