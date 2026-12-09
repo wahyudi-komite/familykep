@@ -89,6 +89,9 @@ export class HomeDashboardStateService {
   readonly canManageRoles = computed(() =>
     this.authService.hasPermission('roles.write'),
   );
+  readonly isSuperAdmin = computed(
+    () => this.user()?.role.name.toLowerCase() === 'superadmin',
+  );
 
   readonly navItems = computed<NavItem[]>(() => {
     const isAdmin = this.canManageBatches();
@@ -116,14 +119,16 @@ export class HomeDashboardStateService {
           shortLabel: 'User',
           icon: 'users',
         },
-        {
-          id: 'roles',
-          label: 'Kelola Roles',
-          shortLabel: 'Roles',
-          icon: 'shield',
-        },
-        { id: 'akses', label: 'Matriks Akses', shortLabel: 'Akses', icon: 'key' },
       );
+
+      if (this.isSuperAdmin()) {
+        items.push({
+          id: 'akses',
+          label: 'Superadmin',
+          shortLabel: 'Super',
+          icon: 'shield',
+        });
+      }
     } else {
       items.push({
         id: 'rundown',
@@ -146,9 +151,7 @@ export class HomeDashboardStateService {
   readonly adminMenuOpen = signal<boolean>(true);
   readonly adminSheetOpen = signal<boolean>(false);
   readonly isAdminSubSection = computed(() =>
-    ['batch', 'rundown', 'users', 'roles', 'akses'].includes(
-      this.activeSection(),
-    ),
+    ['batch', 'rundown', 'users'].includes(this.activeSection()),
   );
   readonly adminSubItems: NavItem[] = [
     {
@@ -169,9 +172,17 @@ export class HomeDashboardStateService {
       shortLabel: 'User',
       icon: 'users',
     },
+  ];
+
+  readonly superAdminMenuOpen = signal<boolean>(true);
+  readonly superAdminSheetOpen = signal<boolean>(false);
+  readonly isSuperAdminSubSection = computed(() =>
+    ['roles', 'akses'].includes(this.activeSection()),
+  );
+  readonly superAdminSubItems: NavItem[] = [
     {
       id: 'roles',
-      label: 'Roles',
+      label: 'Kelola Roles',
       shortLabel: 'Roles',
       icon: 'shield',
     },
@@ -496,7 +507,7 @@ export class HomeDashboardStateService {
       .pipe(takeUntilDestroyed())
       .subscribe((params) => {
         const tab = params.get('tab') as NavSectionId | null;
-        const allowed = this.navItems().some((item) => item.id === tab);
+        const allowed = this.canOpenSection(tab);
         const resolved: NavSectionId = tab && allowed ? tab : 'beranda';
         this.activeSection.set(resolved);
         if (resolved === 'beranda') {
@@ -516,20 +527,35 @@ export class HomeDashboardStateService {
           if (this.batches().length === 0) {
             this.loadBatches();
           }
-        } else if (resolved === 'roles' && this.canManageBatches()) {
+        } else if (resolved === 'roles' && this.isSuperAdmin()) {
           this.loadRoles();
         }
       });
   }
 
+  private canOpenSection(section: NavSectionId | null): boolean {
+    if (!section) return false;
+    if (this.navItems().some((item) => item.id === section)) {
+      return true;
+    }
+    return (
+      this.isSuperAdmin() &&
+      this.superAdminSubItems.some((item) => item.id === section)
+    );
+  }
+
   setSection(section: NavSectionId): void {
-    const allowed = this.navItems().some((item) => item.id === section);
+    const allowed = this.canOpenSection(section);
     const target: NavSectionId = allowed ? section : 'beranda';
     this.activeSection.set(target);
     this.confirmDeleteBatchId.set(null);
     this.adminSheetOpen.set(false);
-    if (['batch', 'rundown', 'users', 'roles', 'akses'].includes(target)) {
+    this.superAdminSheetOpen.set(false);
+    if (['batch', 'rundown', 'users'].includes(target)) {
       this.adminMenuOpen.set(true);
+    }
+    if (['roles', 'akses'].includes(target)) {
+      this.superAdminMenuOpen.set(true);
     }
 
     void this.router.navigate([], {

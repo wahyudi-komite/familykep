@@ -5,6 +5,7 @@ import {
   inject,
   input,
   output,
+  signal,
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { BatchItem } from '../../../core/models/batch.models';
@@ -191,15 +192,41 @@ import {
                 Kembalikan password ke <code class="font-mono-tabular font-semibold">FamilyKEP</code> dan paksa ganti saat login.
               </p>
             </div>
-            <button
-              type="button"
-              [disabled]="saving()"
-              class="inline-flex h-9 items-center rounded-lg border border-black/15 bg-white px-3 text-xs font-semibold text-[#14171A] transition-colors hover:border-[#D91E2A] hover:text-[#B3121D] disabled:opacity-50"
-              (click)="resetPasswordRequested.emit(currentUser)"
-            >
-              Reset Password
-            </button>
+            @if (!confirmResetPassword()) {
+              <button
+                type="button"
+                [disabled]="saving()"
+                class="inline-flex h-9 items-center rounded-lg border border-black/15 bg-white px-3 text-xs font-semibold text-[#14171A] transition-colors hover:border-[#D91E2A] hover:text-[#B3121D] disabled:opacity-50"
+                (click)="confirmResetPassword.set(true)"
+              >
+                Reset Password
+              </button>
+            } @else {
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  [disabled]="saving()"
+                  class="inline-flex h-9 items-center rounded-lg border border-black/15 bg-white px-3 text-xs font-semibold text-[#5C636A] transition-colors hover:text-[#14171A] disabled:opacity-50"
+                  (click)="confirmResetPassword.set(false)"
+                >
+                  Batal
+                </button>
+                <button
+                  type="button"
+                  [disabled]="saving()"
+                  class="inline-flex h-9 items-center rounded-lg bg-[#D91E2A] px-3 text-xs font-bold text-white transition-all hover:brightness-95 active:scale-[0.98] disabled:opacity-50"
+                  (click)="confirmReset(currentUser)"
+                >
+                  Ya, Reset Password
+                </button>
+              </div>
+            }
           </div>
+          @if (confirmResetPassword()) {
+            <p class="mt-2.5 rounded-lg border border-[#D91E2A]/25 bg-[#D91E2A]/10 px-3 py-2 text-[11px] font-semibold text-[#B3121D]">
+              Konfirmasi: password akun {{ currentUser.username }} akan direset ke FamilyKEP dan seluruh sesi aktifnya akan dicabut.
+            </p>
+          }
         </div>
       }
 
@@ -237,6 +264,7 @@ export class UserFormComponent {
   readonly cancelled = output<void>();
 
   readonly isEditMode = computed(() => this.user() !== null);
+  readonly confirmResetPassword = signal<boolean>(false);
 
   readonly form = this.formBuilder.group({
     username: ['', [Validators.required, Validators.maxLength(50)]],
@@ -252,6 +280,7 @@ export class UserFormComponent {
   constructor() {
     effect(() => {
       const target = this.user();
+      this.confirmResetPassword.set(false);
       if (target) {
         this.form.reset({
           username: target.username,
@@ -278,6 +307,11 @@ export class UserFormComponent {
         this.form.controls.username.enable({ emitEvent: false });
       }
     });
+  }
+
+  confirmReset(user: PlatformUserSummary): void {
+    this.confirmResetPassword.set(false);
+    this.resetPasswordRequested.emit(user);
   }
 
   submit(): void {

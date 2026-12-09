@@ -111,7 +111,72 @@
                     </ul>
                   }
                 </li>
-              } @else if (item.id !== 'rundown' && item.id !== 'users' && item.id !== 'roles' && item.id !== 'akses') {
+              } @else if (item.id === 'akses') {
+                <li>
+                  <button
+                    type="button"
+                    class="flex h-11 w-full items-center justify-between gap-2 rounded-xl px-3 text-left text-sm font-semibold transition-colors duration-200"
+                    [class]="
+                      state.isSuperAdminSubSection() && (!state.superAdminMenuOpen() || sidebarCollapsed())
+                        ? 'bg-[#14171A] text-white'
+                        : state.isSuperAdminSubSection()
+                          ? 'bg-[#F7F8F5] text-[#14171A]'
+                          : 'text-[#5C636A] hover:text-[#14171A]'
+                    "
+                    [title]="sidebarCollapsed() ? 'Superadmin' : ''"
+                    (click)="state.superAdminMenuOpen.set(!state.superAdminMenuOpen())"
+                  >
+                    <span class="flex min-w-0 items-center gap-3">
+                      <span
+                        class="inline-flex shrink-0 items-center justify-center"
+                        [class]="state.isSuperAdminSubSection() ? 'text-[#D91E2A]' : ''"
+                      >
+                        <app-icon name="shield" [size]="18" />
+                      </span>
+                      @if (!sidebarCollapsed()) {
+                        <span class="truncate">Superadmin</span>
+                      }
+                    </span>
+                    @if (!sidebarCollapsed()) {
+                      <span
+                        class="inline-flex shrink-0 transition-transform duration-200"
+                        [class.rotate-90]="state.superAdminMenuOpen()"
+                      >
+                        <app-icon name="chevron-right" [size]="15" />
+                      </span>
+                    }
+                  </button>
+
+                  @if (state.superAdminMenuOpen() && !sidebarCollapsed()) {
+                    <ul class="ml-4 mt-1 grid list-none gap-1 border-l border-black/10 p-0 pl-2.5">
+                      @for (sub of state.superAdminSubItems; track sub.id) {
+                        <li>
+                          <button
+                            type="button"
+                            class="flex h-10 w-full items-center gap-2.5 rounded-xl px-3 text-left text-xs font-semibold transition-colors duration-200"
+                            [class]="
+                              state.activeSection() === sub.id
+                                ? 'bg-[#14171A] text-white'
+                                : 'text-[#5C636A] hover:bg-[#F7F8F5] hover:text-[#14171A]'
+                            "
+                            (click)="state.setSection(sub.id)"
+                          >
+                            <span
+                              class="inline-flex shrink-0 items-center justify-center"
+                              [class]="
+                                state.activeSection() === sub.id ? 'text-[#D91E2A]' : ''
+                              "
+                            >
+                              <app-icon [name]="sub.icon" [size]="16" />
+                            </span>
+                            <span class="truncate">{{ sub.label }}</span>
+                          </button>
+                        </li>
+                      }
+                    </ul>
+                  }
+                </li>
+              } @else if (item.id !== 'rundown' && item.id !== 'users' && item.id !== 'roles') {
                 <li>
                   <button
                     type="button"
@@ -309,57 +374,9 @@
             </div>
           </article>
 
-          <!-- Telemetry Bento (5 cols) -->
+          <!-- Role & Status Bento (5 cols) -->
           <article
-            class="spotlight-card col-span-12 flex flex-col justify-between rounded-2xl border border-black/10 bg-[#14171A] p-6 text-white lg:col-span-5"
-            (mousemove)="onCardMouseMove($event)"
-          >
-            <div class="flex items-center justify-between">
-              <span
-                class="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60"
-              >
-                TELEMETRI SESI
-              </span>
-              <span class="text-[#D91E2A]">
-                <app-icon name="activity" [size]="18" />
-              </span>
-            </div>
-
-            <dl class="mt-6 grid grid-cols-2 gap-3">
-              <div class="rounded-xl border border-white/10 bg-white/5 p-3.5">
-                <dt class="font-mono-tabular text-[10px] uppercase tracking-wider text-white/60">
-                  Username
-                </dt>
-                <dd class="font-mono-tabular mt-1 truncate text-sm font-semibold">
-                  {{ user().username }}
-                </dd>
-              </div>
-              <div class="rounded-xl border border-white/10 bg-white/5 p-3.5">
-                <dt class="font-mono-tabular text-[10px] uppercase tracking-wider text-white/60">
-                  Total Login
-                </dt>
-                <dd class="font-mono-tabular mt-1 text-xl font-bold text-[#D91E2A]">
-                  {{ user().loginCount }}x
-                </dd>
-              </div>
-              <div class="col-span-2 rounded-xl border border-white/10 bg-white/5 p-3.5">
-                <dt class="font-mono-tabular text-[10px] uppercase tracking-wider text-white/60">
-                  Login Terakhir
-                </dt>
-                <dd class="font-mono-tabular mt-1 text-sm font-medium">
-                  {{
-                    user().lastLoginAt
-                      ? (user().lastLoginAt | date: 'dd MMMM yyyy · HH:mm') + ' WIB'
-                      : 'Sesi pertama'
-                  }}
-                </dd>
-              </div>
-            </dl>
-          </article>
-
-          <!-- Role & Status Bento (4 cols) -->
-          <article
-            class="spotlight-card col-span-12 rounded-2xl border border-black/10 bg-white p-6 transition-colors hover:border-black/25 lg:col-span-4"
+            class="spotlight-card col-span-12 flex flex-col justify-between rounded-2xl border border-black/10 bg-white p-6 transition-colors hover:border-black/25 lg:col-span-5"
             (mousemove)="onCardMouseMove($event)"
           >
             <span
@@ -410,7 +427,7 @@
 
           @if (state.canManageBatches()) {
             <article
-              class="spotlight-card col-span-12 rounded-2xl border border-black/10 bg-white p-6 transition-colors hover:border-black/25 lg:col-span-8"
+              class="spotlight-card col-span-12 rounded-2xl border border-black/10 bg-white p-6 transition-colors hover:border-black/25"
               (mousemove)="onCardMouseMove($event)"
             >
               <div class="flex items-center justify-between gap-2">
@@ -447,7 +464,7 @@
             </article>
           } @else {
             <article
-              class="spotlight-card col-span-12 rounded-2xl border border-black/10 bg-white p-6 transition-colors hover:border-black/25 lg:col-span-8"
+              class="spotlight-card col-span-12 rounded-2xl border border-black/10 bg-white p-6 transition-colors hover:border-black/25"
               (mousemove)="onCardMouseMove($event)"
             >
               <div class="flex items-center justify-between gap-2">

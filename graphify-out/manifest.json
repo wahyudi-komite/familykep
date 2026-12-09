@@ -25,7 +25,7 @@
     "semantic_hash": "a8835bc301e3d95e12f50e5aaf9dc780"
   },
   "backend/src/app.module.ts": {
-    "mtime": 1796790173.0772798,
+    "mtime": 1796792435.186799,
     "ast_hash": "671f3e804a131ffe7fe36278c3593a7e",
     "semantic_hash": ""
   },
@@ -115,8 +115,8 @@
     "semantic_hash": "8e4f34a79e6ec4747dd86e606b7638ed"
   },
   "backend/src/database/database.config.ts": {
-    "mtime": 1796789487.409446,
-    "ast_hash": "1f6214d5056df44a3fd9d993c55fb38b",
+    "mtime": 1796801630.6334746,
+    "ast_hash": "9c66c55dc68f756455c285cf2ff0a7c9",
     "semantic_hash": ""
   },
   "backend/src/database/migrations/1733000000000-InitialAuth.ts": {
@@ -225,8 +225,8 @@
     "semantic_hash": ""
   },
   "frontend/src/app/core/guards/auth.guard.ts": {
-    "mtime": 1796791599.776738,
-    "ast_hash": "2a89d29feab2f2835f104dc997a6ca7f",
+    "mtime": 1796792435.1940315,
+    "ast_hash": "93112018f2d595bfd2830f69a1639dc7",
     "semantic_hash": ""
   },
   "frontend/src/app/core/interceptors/auth.interceptor.ts": {
@@ -240,12 +240,12 @@
     "semantic_hash": ""
   },
   "frontend/src/app/core/services/auth.service.ts": {
-    "mtime": 1796791599.984256,
-    "ast_hash": "d59f4660b7c3228cf681f2457193f86e",
+    "mtime": 1796792435.1952102,
+    "ast_hash": "ca55cd3544821898bf3e369de9f23458",
     "semantic_hash": ""
   },
   "frontend/src/app/home/home.component.ts": {
-    "mtime": 1796791600.1088855,
+    "mtime": 1796792435.197209,
     "ast_hash": "2cbd29c09973ff55b5fb8d67cdccc0be",
     "semantic_hash": ""
   },
@@ -325,18 +325,18 @@
     "semantic_hash": ""
   },
   "frontend/src/app/home/desktop/home-desktop.component.ts": {
-    "mtime": 1796791750.3593001,
+    "mtime": 1796792435.197209,
     "ast_hash": "6b8886613202bde0eb1d8024626f5360",
     "semantic_hash": ""
   },
   "frontend/src/app/home/mobile/home-mobile.component.ts": {
-    "mtime": 1796790366.5084553,
+    "mtime": 1796792435.1997778,
     "ast_hash": "dd713367817f0f77b081c40374801827",
     "semantic_hash": ""
   },
   "frontend/src/app/home/state/home-dashboard-state.service.ts": {
-    "mtime": 1796791961.0846157,
-    "ast_hash": "5a4a98a264e1277962041e85d2ae9622",
+    "mtime": 1796796159.5686443,
+    "ast_hash": "5d984d1f91f5a4def2cccf9950195d36",
     "semantic_hash": ""
   },
   "frontend/src/app/shared/desktop/slide-over-drawer.component.ts": {
@@ -375,13 +375,13 @@
     "semantic_hash": ""
   },
   "frontend/src/app/home/desktop/home-desktop.component.html": {
-    "mtime": 1796791961.162416,
-    "ast_hash": "1d6cfda646440053bdc6edfa455b4e1a",
+    "mtime": 1796799246.9280431,
+    "ast_hash": "7470e7677d1d10d874451807218d8b01",
     "semantic_hash": ""
   },
   "frontend/src/app/home/mobile/home-mobile.component.html": {
-    "mtime": 1796791961.255127,
-    "ast_hash": "30035c7278732b1cef66a15657fa9d5e",
+    "mtime": 1796792663.6437175,
+    "ast_hash": "d514a38c37e1fdf579bc9e99f057900a",
     "semantic_hash": ""
   },
   "frontend/src/app/shared/mobile/bottom-sheet/bottom-sheet.component.html": {
@@ -600,53 +600,68 @@
     "semantic_hash": ""
   },
   "frontend/src/app/home/shared/user-form/user-form.component.ts": {
-    "mtime": 1796789487.426898,
-    "ast_hash": "17836eea5dae894fab2743f211bb2a6f",
+    "mtime": 1796796548.3053176,
+    "ast_hash": "5b65f8de797dafaecfd121c8d0106c1a",
     "semantic_hash": ""
   },
   "backend/src/roles/dto/create-role.dto.ts": {
-    "mtime": 1796790172.8651638,
+    "mtime": 1796792435.1878035,
     "ast_hash": "ba8d0112ad7dffb303cd01cc275f8eea",
     "semantic_hash": ""
   },
   "backend/src/roles/dto/update-role.dto.ts": {
-    "mtime": 1796790172.8993447,
+    "mtime": 1796792435.1878035,
     "ast_hash": "e7c78f4f58503c8055a4ef4003c810e9",
     "semantic_hash": ""
   },
   "backend/src/roles/roles.controller.ts": {
-    "mtime": 1796790172.9772465,
+    "mtime": 1796792435.188804,
     "ast_hash": "30633673fa8c320f5097479988d691c9",
     "semantic_hash": ""
   },
   "backend/src/roles/roles.module.ts": {
-    "mtime": 1796790173.0403965,
+    "mtime": 1796792435.1898038,
     "ast_hash": "684c441bde96f2f382a2a2a689550ae0",
     "semantic_hash": ""
   },
   "backend/src/roles/roles.service.spec.ts": {
-    "mtime": 1796790173.111385,
+    "mtime": 1796792435.1898038,
     "ast_hash": "1c0ff678e1a8b000019e600084ca205f",
     "semantic_hash": ""
   },
   "backend/src/roles/roles.service.ts": {
-    "mtime": 1796790172.932646,
+    "mtime": 1796792435.191015,
     "ast_hash": "a67eea13c8c2caa0a427ed57c651125d",
     "semantic_hash": ""
   },
   "frontend/src/app/core/models/role.models.ts": {
-    "mtime": 1796790194.080496,
-    "ast_hash": "6d756d96698ce6c063ad34a21ae54c7a",
+    "mtime": 1796792435.1940315,
+    "ast_hash": "1f06db33f8e9a9765d422b674aea3e6f",
     "semantic_hash": ""
   },
   "frontend/src/app/core/services/roles.service.ts": {
-    "mtime": 1796790194.4207067,
-    "ast_hash": "23c78805599e4ce2ccf40467edc6b163",
+    "mtime": 1796792435.1952102,
+    "ast_hash": "ea62213355b0a62fe267c1dd332ce4ea",
     "semantic_hash": ""
   },
   "frontend/src/app/home/shared/role-form/role-form.component.ts": {
-    "mtime": 1796790366.3787942,
-    "ast_hash": "a20cb1b4023d4ab04b40c2ac0d5cdfa9",
+    "mtime": 1796792435.2005174,
+    "ast_hash": "8730ac5222d62194345cfababf162ede",
+    "semantic_hash": ""
+  },
+  "backend/deploy.sh": {
+    "mtime": 1796799914.1804845,
+    "ast_hash": "4ce65be96065877e0ec2e964c769ace0",
+    "semantic_hash": ""
+  },
+  ".github/workflows/deploy-backend.yml": {
+    "mtime": 1796802065.3966796,
+    "ast_hash": "fa14c84c60353543f3990d5a39272ddc",
+    "semantic_hash": ""
+  },
+  "docs/DEPLOYMENT.md": {
+    "mtime": 1796802423.3769524,
+    "ast_hash": "b6f8814d7c5cd95523afafbf4c7fefc6",
     "semantic_hash": ""
   }
 }

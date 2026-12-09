@@ -1,16 +1,16 @@
 # Graph Report - familykep  (2026-12-09)
 
 ## Corpus Check
-- 119 files · ~51,174 words
+- 121 files · ~53,536 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 806 nodes · 1458 edges · 47 communities (36 shown, 11 thin omitted)
+- 831 nodes · 1482 edges · 51 communities (39 shown, 12 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 29 edges (avg confidence: 0.77)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `efbc4c44`
+- Built from commit: `ca72350f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -57,6 +57,10 @@
 - [[_COMMUNITY_Community 44|Community 44]]
 - [[_COMMUNITY_Community 45|Community 45]]
 - [[_COMMUNITY_Community 46|Community 46]]
+- [[_COMMUNITY_Community 47|Community 47]]
+- [[_COMMUNITY_Community 48|Community 48]]
+- [[_COMMUNITY_Community 49|Community 49]]
+- [[_COMMUNITY_Community 50|Community 50]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `HomeDashboardStateService` - 44 edges
@@ -77,9 +81,9 @@
   frontend/src/app/home/home.component.html → docs/AUTHENTICATION.md
 - `Home Session Metadata Panel` --shares_data_with--> `RBAC Model (roles, permissions, role_permissions, users.role_id)`  [INFERRED]
   frontend/src/app/home/home.component.html → docs/AUTHENTICATION.md
+- `HomeComponent` --calls--> `AuthService`  [EXTRACTED]
+  frontend/src/app/home/home.component.ts → backend/src/auth/auth.service.ts
 - `AuthService` --references--> `Auth Models (AuthUser / AuthRole / LoginRequest / ChangePasswordRequest)`  [EXTRACTED]
-  backend/src/auth/auth.service.ts → frontend/src/app/core/models/auth.models.ts
-- `AuthService` --shares_data_with--> `AuthUser`  [EXTRACTED]
   backend/src/auth/auth.service.ts → frontend/src/app/core/models/auth.models.ts
 
 ## Import Cycles
@@ -99,23 +103,23 @@
 - **RBAC Enforcement Surface** — authentication_rbac_model, authentication_permissions_guard, authentication_jwt_auth_guard, home_permission_card [INFERRED 0.80]
 - **Documented Security Posture Set** — authentication_bcrypt_hashing, authentication_login_throttling, authentication_refresh_rotation, authentication_jwt_env_config, home_security_checklist [INFERRED 0.80]
 
-## Communities (47 total, 11 thin omitted)
+## Communities (51 total, 12 thin omitted)
 
 ### Community 0 - "Community 0"
-Cohesion: 0.06
-Nodes (29): AddUserTokenVersion Migration (1733000001000), App e2e Spec, ACCESS_SECRET, REFRESH_SECRET, AppDataSource, buildDatabaseOptions(), AppDataSource (TypeORM CLI DataSource), CurrentUser (+21 more)
+Cohesion: 0.11
+Nodes (11): AddUserTokenVersion Migration (1733000001000), ALLOWED_USER_ROLES, AllowedUserRole, CreateUserDto, UpdateUserDto, UsersController, Actor, normalizedFamilyStatus() (+3 more)
 
 ### Community 1 - "Community 1"
-Cohesion: 0.07
-Nodes (25): AuthModule, BatchesModule, findJwtSecretProblems(), isValidDuration(), isValidHttpUrl(), isValidPort(), NODE_ENVIRONMENTS, NodeEnvironment (+17 more)
+Cohesion: 0.11
+Nodes (19): AuthModule, BatchesModule, findJwtSecretProblems(), isValidDuration(), isValidHttpUrl(), isValidPort(), NODE_ENVIRONMENTS, NodeEnvironment (+11 more)
 
 ### Community 2 - "Community 2"
-Cohesion: 0.07
-Nodes (32): Angular Workspace Configuration, appConfig (Application Config), App Root Component, Application Routes, App Component Tests, AuthRuntimeConfig, getAccessTokenCookieOptions(), getAuthRuntimeConfig() (+24 more)
+Cohesion: 0.08
+Nodes (22): AuthRuntimeConfig, getAccessTokenCookieOptions(), getAuthRuntimeConfig(), getClearCookieOptions(), getRefreshTokenCookieOptions(), parseDurationToMs(), AuthController, methodHandler() (+14 more)
 
 ### Community 3 - "Community 3"
-Cohesion: 0.15
-Nodes (6): environment, AuthRole, AuthUser, ChangePasswordRequest, LoginRequest, AuthService
+Cohesion: 0.07
+Nodes (16): App, appConfig, routes, HomeDesktopComponent, environment, authGuard(), guestGuard(), requirePasswordChangedGuard() (+8 more)
 
 ### Community 4 - "Community 4"
 Cohesion: 0.11
@@ -154,8 +158,8 @@ Cohesion: 0.11
 Nodes (18): 1. Intent & alasan, 2. Goals, 3. Non-goals, 4. Anti-goals, 5. Constraints, 6. Pendekatan yang dipertimbangkan, 7.1 Model data, 7.2 API (+10 more)
 
 ### Community 13 - "Community 13"
-Cohesion: 0.22
-Nodes (7): App, appConfig, routes, authGuard(), guestGuard(), requirePasswordChangedGuard(), authInterceptor()
+Cohesion: 0.11
+Nodes (15): App e2e Spec, AppDataSource (TypeORM CLI DataSource), CreateRoleDto, UpdateRoleDto, PermissionEntity, RoleEntity, Environment Validation (validateEnvironment), InitialAuth Migration (1733000000000) (+7 more)
 
 ### Community 14 - "Community 14"
 Cohesion: 0.29
@@ -170,27 +174,23 @@ Cohesion: 0.33
 Nodes (5): collection, compilerOptions, deleteOutDir, $schema, sourceRoot
 
 ### Community 21 - "Community 21"
-Cohesion: 0.29
-Nodes (6): ChipOption, HorizontalChipsComponent, AppIconComponent, MobileCardListComponent, MobileFabComponent, RundownDisplayComponent
+Cohesion: 0.22
+Nodes (6): BrandMarkComponent, AppIconComponent, MobileCardListComponent, MobileFabComponent, RundownDisplayComponent, UserFormComponent
 
 ### Community 22 - "Community 22"
 Cohesion: 0.14
 Nodes (13): Audit UI/UX — Family Visit Portal (Frontend), Checklist tindak lanjut, Fondasi, Metode, P0 — Perlu segera diperbaiki, P1 — Penting, tapi tidak memblokir, P2 — Perbaikan bertahap, Quick wins (½–1 hari) (+5 more)
 
-### Community 23 - "Community 23"
-Cohesion: 0.07
-Nodes (6): CreateRoleRequest, RolePermissionItem, RoleSummary, UpdateRoleRequest, RolesService, HomeDashboardStateService
-
 ### Community 24 - "Community 24"
-Cohesion: 0.18
+Cohesion: 0.19
 Nodes (10): BatchItem, BatchStatus, CreateBatchRequest, UpdateBatchRequest, BatchesService, extractSeriesPrefix(), getItemStatus(), getRundownTimelineStatuses() (+2 more)
 
 ### Community 25 - "Community 25"
-Cohesion: 0.18
+Cohesion: 0.16
 Nodes (5): RundownController, AssignParticipantDto, CopyRundownDto, CreateRundownItemDto, UpdateRundownItemDto
 
 ### Community 26 - "Community 26"
-Cohesion: 0.11
+Cohesion: 0.10
 Nodes (7): REGISTERED_ENTITIES, REGISTERED_MIGRATIONS, InitialAuth1733000000000, AddUserTokenVersion1733000001000, CreateBatchesTable1733000002000, AddRundownAndBatchAssignment1733000003000, AddUserWaAndFamilyStatus1733000004000
 
 ### Community 27 - "Community 27"
@@ -198,8 +198,8 @@ Cohesion: 0.18
 Nodes (10): Authentication, Database, Endpoints, Environment, Login request, Login response, Runbook, Security notes (+2 more)
 
 ### Community 28 - "Community 28"
-Cohesion: 0.29
-Nodes (6): AssignParticipantResponse, BatchParticipantsResponse, MeRundownResponse, ParticipantSummary, BatchEntity, BatchRundownEntity
+Cohesion: 0.23
+Nodes (5): AppDataSource, buildDatabaseOptions(), BatchEntity, UserEntity, UsersModule
 
 ### Community 29 - "Community 29"
 Cohesion: 0.21
@@ -210,44 +210,60 @@ Cohesion: 0.17
 Nodes (10): AppIconName, CreateRundownRequest, RundownItem, UpdateRundownRequest, RundownService, AccessEntry, BatchDetailTab, ChipItem (+2 more)
 
 ### Community 31 - "Community 31"
-Cohesion: 0.19
-Nodes (6): AllowedUserRole, CreateUserRequest, PlatformUserSummary, ResetUserPasswordRequest, UpdateUserRequest, UsersService
+Cohesion: 0.22
+Nodes (4): CreateUserRequest, PlatformUserSummary, UpdateUserRequest, UsersService
 
 ### Community 32 - "Community 32"
-Cohesion: 0.23
-Nodes (7): AssignParticipantResponse, BatchParticipantsResponse, BatchParticipantSummary, MeRundownBatch, MeRundownResponse, BatchParticipantsService, MeRundownService
+Cohesion: 0.21
+Nodes (8): AllowedUserRole, AssignParticipantResponse, BatchParticipantsResponse, BatchParticipantSummary, MeRundownBatch, MeRundownResponse, BatchParticipantsService, MeRundownService
 
-### Community 33 - "Community 33"
-Cohesion: 0.24
-Nodes (3): BatchFormComponent, BrandMarkComponent, UserFormComponent
+### Community 35 - "Community 35"
+Cohesion: 0.13
+Nodes (8): AssignParticipantResponse, BatchParticipantsResponse, BatchParticipantsService, MeRundownResponse, ParticipantSummary, MeRundownController, CurrentUser, RequirePermissions()
+
+### Community 38 - "Community 38"
+Cohesion: 0.10
+Nodes (20): 10. Operasi dan verifikasi, 11. Rollback, 12. Backup database (disarankan), 13. Troubleshooting, 14. Catatan frontend, 1. Prasyarat di VPS, 2. DNS, 3. Database MySQL (+12 more)
 
 ### Community 46 - "Community 46"
 Cohesion: 0.67
 Nodes (3): Nest CLI Config, Oxlint Config, Backend Package Manifest
+
+### Community 47 - "Community 47"
+Cohesion: 0.14
+Nodes (13): Angular Workspace Configuration, appConfig (Application Config), App Root Component, Application Routes, App Component Tests, Production Environment (apiBaseUrl /api/v1), HomeComponent, LoginComponent (+5 more)
+
+### Community 48 - "Community 48"
+Cohesion: 0.24
+Nodes (5): CreateRoleRequest, RolePermissionItem, RoleSummary, UpdateRoleRequest, RolesService
+
+### Community 49 - "Community 49"
+Cohesion: 0.67
+Nodes (3): NVM_DIR, usage(), deploy.sh script
 
 ## Ambiguous Edges - Review These
 - `Login DTO` → `AuthenticatedUser Interface`  [AMBIGUOUS]
   backend/src/auth/dto/login.dto.ts · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **215 isolated node(s):** `{ ObserveModule, ObserveInstrument }`, `SYSTEM_ROLES`, `BatchDetailTab`, `UserSortKey`, `AccessEntry` (+210 more)
+- **233 isolated node(s):** `1. Prasyarat di VPS`, `2. DNS`, `3. Database MySQL`, `4. Checkout kode di VPS`, `Production` (+228 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **11 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **12 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **What is the exact relationship between `Login DTO` and `AuthenticatedUser Interface`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
-- **Why does `AuthService` connect `Community 2` to `Community 0`, `Community 3`, `Community 5`?**
-  _High betweenness centrality (0.235) - this node is a cross-community bridge._
-- **Why does `AuthUser` connect `Community 3` to `Community 33`, `Community 2`, `Community 21`?**
-  _High betweenness centrality (0.175) - this node is a cross-community bridge._
-- **Why does `UserEntity` connect `Community 0` to `Community 1`, `Community 26`, `Community 28`?**
-  _High betweenness centrality (0.063) - this node is a cross-community bridge._
+- **Why does `AuthService` connect `Community 2` to `Community 3`, `Community 5`, `Community 47`?**
+  _High betweenness centrality (0.221) - this node is a cross-community bridge._
+- **Why does `AuthUser` connect `Community 3` to `Community 2`, `Community 21`?**
+  _High betweenness centrality (0.165) - this node is a cross-community bridge._
+- **Why does `UserEntity` connect `Community 28` to `Community 0`, `Community 2`, `Community 35`, `Community 37`, `Community 13`, `Community 26`?**
+  _High betweenness centrality (0.059) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `UsersService` (e.g. with `AddUserTokenVersion Migration (1733000001000)` and `PermissionEntity`) actually correct?**
   _`UsersService` has 3 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `{ ObserveModule, ObserveInstrument }`, `SYSTEM_ROLES`, `BatchDetailTab` to the rest of the system?**
-  _215 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `1. Prasyarat di VPS`, `2. DNS`, `3. Database MySQL` to the rest of the system?**
+  _233 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.056943056943056944 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.10873440285204991 - nodes in this community are weakly interconnected._

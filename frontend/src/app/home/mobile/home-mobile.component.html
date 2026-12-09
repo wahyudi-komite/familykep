@@ -523,7 +523,14 @@
 
   <!-- Floating Bottom Dock -->
   <nav
-    class="fixed inset-x-3 z-35 grid grid-cols-4 rounded-2xl border border-black/10 bg-white/90 p-1.5 backdrop-blur-md"
+    class="fixed inset-x-3 z-35 grid rounded-2xl border border-black/10 bg-white/90 p-1.5 backdrop-blur-md"
+    [class]="
+      state.canManageBatches()
+        ? state.isSuperAdmin()
+          ? 'grid-cols-4'
+          : 'grid-cols-3'
+        : 'grid-cols-4'
+    "
     style="bottom: calc(0.65rem + env(safe-area-inset-bottom));"
     aria-label="Navigasi utama"
   >
@@ -545,7 +552,23 @@
             </span>
             <span class="max-w-full truncate px-0.5">Admin</span>
           </button>
-        } @else if (item.id !== 'rundown' && item.id !== 'users' && item.id !== 'roles' && item.id !== 'akses') {
+        } @else if (item.id === 'akses') {
+          <button
+            type="button"
+            class="flex min-h-[48px] min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold transition-all duration-200 active:scale-[0.97]"
+            [class]="
+              state.isSuperAdminSubSection()
+                ? 'bg-[#14171A] text-white'
+                : 'text-[#5C636A]'
+            "
+            (click)="state.superAdminSheetOpen.set(true)"
+          >
+            <span [class]="state.isSuperAdminSubSection() ? 'text-[#D91E2A]' : ''">
+              <app-icon name="shield" [size]="19" />
+            </span>
+            <span class="max-w-full truncate px-0.5">Super</span>
+          </button>
+        } @else if (item.id !== 'rundown' && item.id !== 'users' && item.id !== 'roles') {
           <button
             type="button"
             class="flex min-h-[48px] min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold transition-all duration-200 active:scale-[0.97]"
@@ -598,6 +621,37 @@
 >
   <div class="grid gap-2">
     @for (sub of state.adminSubItems; track sub.id) {
+      <button
+        type="button"
+        class="flex min-h-[52px] w-full items-center justify-between rounded-2xl border px-4 text-left text-sm font-semibold transition-all active:scale-[0.98]"
+        [class]="
+          state.activeSection() === sub.id
+            ? 'border-[#14171A] bg-[#14171A] text-white'
+            : 'border-black/10 bg-[#F7F8F5] text-[#14171A]'
+        "
+        (click)="selectTab(sub.id)"
+      >
+        <span class="flex items-center gap-3">
+          <span [class]="state.activeSection() === sub.id ? 'text-[#D91E2A]' : 'text-[#5C636A]'">
+            <app-icon [name]="sub.icon" [size]="18" />
+          </span>
+          <span>{{ sub.label }}</span>
+        </span>
+        <app-icon name="chevron-right" [size]="17" />
+      </button>
+    }
+  </div>
+</app-bottom-sheet>
+
+<!-- Spring Bottom Sheet: Sub-Menu Superadmin -->
+<app-bottom-sheet
+  [open]="state.superAdminSheetOpen()"
+  title="Menu Superadmin"
+  eyebrow="KONTROL PENUH PLATFORM"
+  (closed)="state.superAdminSheetOpen.set(false)"
+>
+  <div class="grid gap-2">
+    @for (sub of state.superAdminSubItems; track sub.id) {
       <button
         type="button"
         class="flex min-h-[52px] w-full items-center justify-between rounded-2xl border px-4 text-left text-sm font-semibold transition-all active:scale-[0.98]"

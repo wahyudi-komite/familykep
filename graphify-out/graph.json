@@ -184,1228 +184,1469 @@
   },
   "nodes": [
     {
+      "label": "DEPLOYMENT.md",
+      "file_type": "document",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L1",
+      "id": "docs_deployment",
+      "community": 38,
+      "norm_label": "deployment.md"
+    },
+    {
+      "label": "Deployment Backend \u2014 VPS `187.77.127.151`",
+      "file_type": "document",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L1",
+      "id": "docs_deployment_deployment_backend_vps_187_77_127_151",
+      "community": 38,
+      "norm_label": "deployment backend \u2014 vps `187.77.127.151`"
+    },
+    {
+      "label": "1. Prasyarat di VPS",
+      "file_type": "document",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L17",
+      "id": "docs_deployment_1_prasyarat_di_vps",
+      "community": 38,
+      "norm_label": "1. prasyarat di vps"
+    },
+    {
+      "label": "2. DNS",
+      "file_type": "document",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L48",
+      "id": "docs_deployment_2_dns",
+      "community": 38,
+      "norm_label": "2. dns"
+    },
+    {
+      "label": "3. Database MySQL",
+      "file_type": "document",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L75",
+      "id": "docs_deployment_3_database_mysql",
+      "community": 38,
+      "norm_label": "3. database mysql"
+    },
+    {
+      "label": "4. Checkout kode di VPS",
+      "file_type": "document",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L115",
+      "id": "docs_deployment_4_checkout_kode_di_vps",
+      "community": 38,
+      "norm_label": "4. checkout kode di vps"
+    },
+    {
+      "label": "5. Konfigurasi `.env`",
+      "file_type": "document",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L129",
+      "id": "docs_deployment_5_konfigurasi_env",
+      "community": 38,
+      "norm_label": "5. konfigurasi `.env`"
+    },
+    {
+      "label": "Production",
+      "file_type": "document",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L134",
+      "id": "docs_deployment_production",
+      "community": 38,
+      "norm_label": "production"
+    },
+    {
+      "label": "Development",
+      "file_type": "document",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L150",
+      "id": "docs_deployment_development",
+      "community": 38,
+      "norm_label": "development"
+    },
+    {
+      "label": "6. Bootstrap pertama (manual, sekali per environment)",
+      "file_type": "document",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L167",
+      "id": "docs_deployment_6_bootstrap_pertama_manual_sekali_per_environment",
+      "community": 38,
+      "norm_label": "6. bootstrap pertama (manual, sekali per environment)"
+    },
+    {
+      "label": "7. Nginx + HTTPS",
+      "file_type": "document",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L213",
+      "id": "docs_deployment_7_nginx_https",
+      "community": 38,
+      "norm_label": "7. nginx + https"
+    },
+    {
+      "label": "8. GitHub Actions",
+      "file_type": "document",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L240",
+      "id": "docs_deployment_8_github_actions",
+      "community": 38,
+      "norm_label": "8. github actions"
+    },
+    {
+      "label": "8.1 Buat Environment",
+      "file_type": "document",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L242",
+      "id": "docs_deployment_8_1_buat_environment",
+      "community": 38,
+      "norm_label": "8.1 buat environment"
+    },
+    {
+      "label": "8.2 Isi secrets di masing-masing environment",
+      "file_type": "document",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L249",
+      "id": "docs_deployment_8_2_isi_secrets_di_masing_masing_environment",
+      "community": 38,
+      "norm_label": "8.2 isi secrets di masing-masing environment"
+    },
+    {
+      "label": "8.3 Workflow",
+      "file_type": "document",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L264",
+      "id": "docs_deployment_8_3_workflow",
+      "community": 38,
+      "norm_label": "8.3 workflow"
+    },
+    {
+      "label": "9. Alur deploy harian",
+      "file_type": "document",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L276",
+      "id": "docs_deployment_9_alur_deploy_harian",
+      "community": 38,
+      "norm_label": "9. alur deploy harian"
+    },
+    {
+      "label": "10. Operasi dan verifikasi",
+      "file_type": "document",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L307",
+      "id": "docs_deployment_10_operasi_dan_verifikasi",
+      "community": 38,
+      "norm_label": "10. operasi dan verifikasi"
+    },
+    {
+      "label": "11. Rollback",
+      "file_type": "document",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L333",
+      "id": "docs_deployment_11_rollback",
+      "community": 38,
+      "norm_label": "11. rollback"
+    },
+    {
+      "label": "12. Backup database (disarankan)",
+      "file_type": "document",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L356",
+      "id": "docs_deployment_12_backup_database_disarankan",
+      "community": 38,
+      "norm_label": "12. backup database (disarankan)"
+    },
+    {
+      "label": "13. Troubleshooting",
+      "file_type": "document",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L372",
+      "id": "docs_deployment_13_troubleshooting",
+      "community": 38,
+      "norm_label": "13. troubleshooting"
+    },
+    {
+      "label": "14. Catatan frontend",
+      "file_type": "document",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L387",
+      "id": "docs_deployment_14_catatan_frontend",
+      "community": 38,
+      "norm_label": "14. catatan frontend"
+    },
+    {
+      "label": "deploy.sh",
+      "file_type": "code",
+      "source_file": "backend/deploy.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "community": 49,
+      "norm_label": "deploy.sh",
+      "id": "backend_deploy"
+    },
+    {
+      "label": "deploy.sh script",
+      "file_type": "code",
+      "source_file": "backend/deploy.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "community": 49,
+      "norm_label": "deploy.sh script",
+      "id": "e_nest_2026_12_desember_2026_familykep_backend_deploy_sh__entry"
+    },
+    {
+      "label": "usage()",
+      "file_type": "code",
+      "source_file": "backend/deploy.sh",
+      "source_location": "L12",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "community": 49,
+      "norm_label": "usage()",
+      "id": "backend_deploy_usage"
+    },
+    {
+      "label": "NVM_DIR",
+      "file_type": "code",
+      "source_file": "backend/deploy.sh",
+      "source_location": "L42",
+      "metadata": {
+        "language": "bash",
+        "kind": "code"
+      },
+      "community": 49,
+      "norm_label": "nvm_dir",
+      "id": "backend_deploy_nvm_dir"
+    },
+    {
       "label": "app.module.ts",
       "file_type": "code",
       "source_file": "backend/src/app.module.ts",
       "source_location": "L1",
-      "id": "src_app_module",
       "community": 1,
-      "norm_label": "app.module.ts"
+      "norm_label": "app.module.ts",
+      "id": "src_app_module"
     },
     {
       "label": "{ ObserveModule, ObserveInstrument }",
       "file_type": "code",
       "source_file": "backend/src/app.module.ts",
       "source_location": "L18",
-      "id": "src_app_module_observemodule_observeinstrument",
       "community": 1,
-      "norm_label": "{ observemodule, observeinstrument }"
+      "norm_label": "{ observemodule, observeinstrument }",
+      "id": "src_app_module_observemodule_observeinstrument"
     },
     {
       "label": "AppModule",
       "file_type": "code",
       "source_file": "backend/src/app.module.ts",
       "source_location": "L64",
-      "id": "src_app_module_appmodule",
       "community": 1,
-      "norm_label": "appmodule"
+      "norm_label": "appmodule",
+      "id": "src_app_module_appmodule"
     },
     {
       "label": "create-role.dto.ts",
       "file_type": "code",
       "source_file": "backend/src/roles/dto/create-role.dto.ts",
       "source_location": "L1",
-      "id": "dto_create_role_dto",
-      "community": 1,
-      "norm_label": "create-role.dto.ts"
+      "community": 13,
+      "norm_label": "create-role.dto.ts",
+      "id": "dto_create_role_dto"
     },
     {
       "label": "CreateRoleDto",
       "file_type": "code",
       "source_file": "backend/src/roles/dto/create-role.dto.ts",
       "source_location": "L11",
-      "id": "dto_create_role_dto_createroledto",
-      "community": 1,
-      "norm_label": "createroledto"
+      "community": 13,
+      "norm_label": "createroledto",
+      "id": "dto_create_role_dto_createroledto"
     },
     {
       "label": "update-role.dto.ts",
       "file_type": "code",
       "source_file": "backend/src/roles/dto/update-role.dto.ts",
       "source_location": "L1",
-      "id": "dto_update_role_dto",
-      "community": 1,
-      "norm_label": "update-role.dto.ts"
+      "community": 13,
+      "norm_label": "update-role.dto.ts",
+      "id": "dto_update_role_dto"
     },
     {
       "label": "UpdateRoleDto",
       "file_type": "code",
       "source_file": "backend/src/roles/dto/update-role.dto.ts",
       "source_location": "L10",
-      "id": "dto_update_role_dto_updateroledto",
-      "community": 1,
-      "norm_label": "updateroledto"
+      "community": 13,
+      "norm_label": "updateroledto",
+      "id": "dto_update_role_dto_updateroledto"
     },
     {
       "label": "roles.controller.ts",
       "file_type": "code",
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L1",
-      "id": "roles_roles_controller",
-      "community": 1,
-      "norm_label": "roles.controller.ts"
+      "community": 13,
+      "norm_label": "roles.controller.ts",
+      "id": "roles_roles_controller"
     },
     {
       "label": "RolesController",
       "file_type": "code",
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L21",
-      "id": "roles_roles_controller_rolescontroller",
-      "community": 1,
-      "norm_label": "rolescontroller"
+      "community": 13,
+      "norm_label": "rolescontroller",
+      "id": "roles_roles_controller_rolescontroller"
     },
     {
       "label": ".constructor()",
       "file_type": "code",
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L22",
-      "id": "roles_roles_controller_rolescontroller_constructor",
-      "community": 1,
-      "norm_label": ".constructor()"
+      "community": 13,
+      "norm_label": ".constructor()",
+      "id": "roles_roles_controller_rolescontroller_constructor"
     },
     {
       "label": ".findAll()",
       "file_type": "code",
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L26",
-      "id": "roles_roles_controller_rolescontroller_findall",
-      "community": 1,
-      "norm_label": ".findall()"
+      "community": 13,
+      "norm_label": ".findall()",
+      "id": "roles_roles_controller_rolescontroller_findall"
     },
     {
       "label": ".findAllPermissions()",
       "file_type": "code",
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L32",
-      "id": "roles_roles_controller_rolescontroller_findallpermissions",
-      "community": 1,
-      "norm_label": ".findallpermissions()"
+      "community": 13,
+      "norm_label": ".findallpermissions()",
+      "id": "roles_roles_controller_rolescontroller_findallpermissions"
     },
     {
       "label": ".create()",
       "file_type": "code",
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L38",
-      "id": "roles_roles_controller_rolescontroller_create",
-      "community": 1,
-      "norm_label": ".create()"
+      "community": 13,
+      "norm_label": ".create()",
+      "id": "roles_roles_controller_rolescontroller_create"
     },
     {
       "label": ".update()",
       "file_type": "code",
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L44",
-      "id": "roles_roles_controller_rolescontroller_update",
-      "community": 1,
-      "norm_label": ".update()"
+      "community": 13,
+      "norm_label": ".update()",
+      "id": "roles_roles_controller_rolescontroller_update"
     },
     {
       "label": ".remove()",
       "file_type": "code",
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L53",
-      "id": "roles_roles_controller_rolescontroller_remove",
-      "community": 1,
-      "norm_label": ".remove()"
+      "community": 13,
+      "norm_label": ".remove()",
+      "id": "roles_roles_controller_rolescontroller_remove"
     },
     {
       "label": "roles.module.ts",
       "file_type": "code",
       "source_file": "backend/src/roles/roles.module.ts",
       "source_location": "L1",
-      "id": "roles_roles_module",
-      "community": 1,
-      "norm_label": "roles.module.ts"
+      "community": 13,
+      "norm_label": "roles.module.ts",
+      "id": "roles_roles_module"
     },
     {
       "label": "RolesModule",
       "file_type": "code",
       "source_file": "backend/src/roles/roles.module.ts",
       "source_location": "L17",
-      "id": "roles_roles_module_rolesmodule",
       "community": 1,
-      "norm_label": "rolesmodule"
+      "norm_label": "rolesmodule",
+      "id": "roles_roles_module_rolesmodule"
     },
     {
       "label": "roles.service.spec.ts",
       "file_type": "code",
       "source_file": "backend/src/roles/roles.service.spec.ts",
       "source_location": "L1",
-      "id": "roles_roles_service_spec",
-      "community": 0,
-      "norm_label": "roles.service.spec.ts"
+      "community": 13,
+      "norm_label": "roles.service.spec.ts",
+      "id": "roles_roles_service_spec"
     },
     {
       "label": "createMocks()",
       "file_type": "code",
       "source_file": "backend/src/roles/roles.service.spec.ts",
       "source_location": "L11",
-      "id": "roles_roles_service_spec_createmocks",
-      "community": 0,
-      "norm_label": "createmocks()"
+      "community": 13,
+      "norm_label": "createmocks()",
+      "id": "roles_roles_service_spec_createmocks"
     },
     {
       "label": "roles.service.ts",
       "file_type": "code",
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L1",
-      "id": "roles_roles_service",
-      "community": 1,
-      "norm_label": "roles.service.ts"
+      "community": 13,
+      "norm_label": "roles.service.ts",
+      "id": "roles_roles_service"
     },
     {
       "label": "RolePermissionSummary",
       "file_type": "code",
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L16",
-      "id": "roles_roles_service_rolepermissionsummary",
-      "community": 1,
-      "norm_label": "rolepermissionsummary"
+      "community": 13,
+      "norm_label": "rolepermissionsummary",
+      "id": "roles_roles_service_rolepermissionsummary"
     },
     {
       "label": "RoleSummary",
       "file_type": "code",
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L22",
-      "id": "roles_roles_service_rolesummary",
-      "community": 1,
-      "norm_label": "rolesummary"
+      "community": 13,
+      "norm_label": "rolesummary",
+      "id": "roles_roles_service_rolesummary"
     },
     {
       "label": "SYSTEM_ROLES",
       "file_type": "code",
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L31",
-      "id": "roles_roles_service_system_roles",
-      "community": 1,
-      "norm_label": "system_roles"
+      "community": 13,
+      "norm_label": "system_roles",
+      "id": "roles_roles_service_system_roles"
     },
     {
       "label": "RolesService",
       "file_type": "code",
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L34",
-      "id": "roles_roles_service_rolesservice",
-      "community": 1,
-      "norm_label": "rolesservice"
+      "community": 13,
+      "norm_label": "rolesservice",
+      "id": "roles_roles_service_rolesservice"
     },
     {
       "label": ".constructor()",
       "file_type": "code",
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L35",
-      "id": "roles_roles_service_rolesservice_constructor",
-      "community": 1,
-      "norm_label": ".constructor()"
+      "community": 13,
+      "norm_label": ".constructor()",
+      "id": "roles_roles_service_rolesservice_constructor"
     },
     {
       "label": ".findAllRoles()",
       "file_type": "code",
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L44",
-      "id": "roles_roles_service_rolesservice_findallroles",
-      "community": 1,
-      "norm_label": ".findallroles()"
+      "community": 13,
+      "norm_label": ".findallroles()",
+      "id": "roles_roles_service_rolesservice_findallroles"
     },
     {
       "label": ".findAllPermissions()",
       "file_type": "code",
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L67",
-      "id": "roles_roles_service_rolesservice_findallpermissions",
-      "community": 1,
-      "norm_label": ".findallpermissions()"
+      "community": 13,
+      "norm_label": ".findallpermissions()",
+      "id": "roles_roles_service_rolesservice_findallpermissions"
     },
     {
       "label": ".createRole()",
       "file_type": "code",
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L78",
-      "id": "roles_roles_service_rolesservice_createrole",
-      "community": 1,
-      "norm_label": ".createrole()"
+      "community": 13,
+      "norm_label": ".createrole()",
+      "id": "roles_roles_service_rolesservice_createrole"
     },
     {
       "label": ".updateRole()",
       "file_type": "code",
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L103",
-      "id": "roles_roles_service_rolesservice_updaterole",
-      "community": 1,
-      "norm_label": ".updaterole()"
+      "community": 13,
+      "norm_label": ".updaterole()",
+      "id": "roles_roles_service_rolesservice_updaterole"
     },
     {
       "label": ".deleteRole()",
       "file_type": "code",
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L134",
-      "id": "roles_roles_service_rolesservice_deleterole",
-      "community": 1,
-      "norm_label": ".deleterole()"
+      "community": 13,
+      "norm_label": ".deleterole()",
+      "id": "roles_roles_service_rolesservice_deleterole"
     },
     {
       "label": ".resolvePermissions()",
       "file_type": "code",
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L159",
-      "id": "roles_roles_service_rolesservice_resolvepermissions",
-      "community": 1,
-      "norm_label": ".resolvepermissions()"
+      "community": 13,
+      "norm_label": ".resolvepermissions()",
+      "id": "roles_roles_service_rolesservice_resolvepermissions"
     },
     {
       "label": ".toSummary()",
       "file_type": "code",
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L175",
-      "id": "roles_roles_service_rolesservice_tosummary",
-      "community": 1,
-      "norm_label": ".tosummary()"
+      "community": 13,
+      "norm_label": ".tosummary()",
+      "id": "roles_roles_service_rolesservice_tosummary"
     },
     {
       "label": "auth.guard.ts",
       "file_type": "code",
       "source_file": "frontend/src/app/core/guards/auth.guard.ts",
       "source_location": "L1",
-      "id": "guards_auth_guard",
-      "community": 13,
-      "norm_label": "auth.guard.ts"
+      "community": 3,
+      "norm_label": "auth.guard.ts",
+      "id": "guards_auth_guard"
     },
     {
       "label": "authGuard()",
       "file_type": "code",
       "source_file": "frontend/src/app/core/guards/auth.guard.ts",
       "source_location": "L10",
-      "id": "guards_auth_guard_authguard",
-      "community": 13,
-      "norm_label": "authguard()"
+      "community": 3,
+      "norm_label": "authguard()",
+      "id": "guards_auth_guard_authguard"
     },
     {
       "label": "guestGuard()",
       "file_type": "code",
       "source_file": "frontend/src/app/core/guards/auth.guard.ts",
       "source_location": "L31",
-      "id": "guards_auth_guard_guestguard",
-      "community": 13,
-      "norm_label": "guestguard()"
+      "community": 3,
+      "norm_label": "guestguard()",
+      "id": "guards_auth_guard_guestguard"
     },
     {
       "label": "passwordChangeGuard()",
       "file_type": "code",
       "source_file": "frontend/src/app/core/guards/auth.guard.ts",
       "source_location": "L42",
-      "id": "guards_auth_guard_passwordchangeguard",
-      "community": 13,
-      "norm_label": "passwordchangeguard()"
+      "community": 3,
+      "norm_label": "passwordchangeguard()",
+      "id": "guards_auth_guard_passwordchangeguard"
     },
     {
       "label": "requirePasswordChangedGuard()",
       "file_type": "code",
       "source_file": "frontend/src/app/core/guards/auth.guard.ts",
       "source_location": "L53",
-      "id": "guards_auth_guard_requirepasswordchangedguard",
-      "community": 13,
-      "norm_label": "requirepasswordchangedguard()"
+      "community": 3,
+      "norm_label": "requirepasswordchangedguard()",
+      "id": "guards_auth_guard_requirepasswordchangedguard"
     },
     {
       "label": "role.models.ts",
       "file_type": "code",
       "source_file": "frontend/src/app/core/models/role.models.ts",
       "source_location": "L1",
-      "id": "models_role_models",
-      "community": 23,
-      "norm_label": "role.models.ts"
+      "community": 48,
+      "norm_label": "role.models.ts",
+      "id": "models_role_models"
     },
     {
       "label": "RolePermissionItem",
       "file_type": "code",
       "source_file": "frontend/src/app/core/models/role.models.ts",
       "source_location": "L1",
-      "id": "models_role_models_rolepermissionitem",
-      "community": 23,
-      "norm_label": "rolepermissionitem"
+      "community": 48,
+      "norm_label": "rolepermissionitem",
+      "id": "models_role_models_rolepermissionitem"
     },
     {
       "label": "RoleSummary",
       "file_type": "code",
       "source_file": "frontend/src/app/core/models/role.models.ts",
       "source_location": "L7",
-      "id": "models_role_models_rolesummary",
-      "community": 23,
-      "norm_label": "rolesummary"
+      "community": 48,
+      "norm_label": "rolesummary",
+      "id": "models_role_models_rolesummary"
     },
     {
       "label": "CreateRoleRequest",
       "file_type": "code",
       "source_file": "frontend/src/app/core/models/role.models.ts",
       "source_location": "L16",
-      "id": "models_role_models_createrolerequest",
-      "community": 23,
-      "norm_label": "createrolerequest"
+      "community": 48,
+      "norm_label": "createrolerequest",
+      "id": "models_role_models_createrolerequest"
     },
     {
       "label": "UpdateRoleRequest",
       "file_type": "code",
       "source_file": "frontend/src/app/core/models/role.models.ts",
       "source_location": "L22",
-      "id": "models_role_models_updaterolerequest",
-      "community": 23,
-      "norm_label": "updaterolerequest"
+      "community": 48,
+      "norm_label": "updaterolerequest",
+      "id": "models_role_models_updaterolerequest"
     },
     {
       "label": "auth.service.ts",
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/auth.service.ts",
       "source_location": "L1",
-      "id": "services_auth_service",
       "community": 3,
-      "norm_label": "auth.service.ts"
+      "norm_label": "auth.service.ts",
+      "id": "services_auth_service"
     },
     {
       "label": "AuthService",
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/auth.service.ts",
       "source_location": "L23",
-      "id": "services_auth_service_authservice",
       "community": 3,
-      "norm_label": "authservice"
+      "norm_label": "authservice",
+      "id": "services_auth_service_authservice"
     },
     {
       "label": ".login()",
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/auth.service.ts",
       "source_location": "L47",
-      "id": "services_auth_service_authservice_login",
       "community": 3,
-      "norm_label": ".login()"
+      "norm_label": ".login()",
+      "id": "services_auth_service_authservice_login"
     },
     {
       "label": ".fetchMe()",
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/auth.service.ts",
       "source_location": "L60",
-      "id": "services_auth_service_authservice_fetchme",
       "community": 3,
-      "norm_label": ".fetchme()"
+      "norm_label": ".fetchme()",
+      "id": "services_auth_service_authservice_fetchme"
     },
     {
       "label": ".refresh()",
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/auth.service.ts",
       "source_location": "L66",
-      "id": "services_auth_service_authservice_refresh",
       "community": 3,
-      "norm_label": ".refresh()"
+      "norm_label": ".refresh()",
+      "id": "services_auth_service_authservice_refresh"
     },
     {
       "label": ".changePassword()",
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/auth.service.ts",
       "source_location": "L76",
-      "id": "services_auth_service_authservice_changepassword",
       "community": 3,
-      "norm_label": ".changepassword()"
+      "norm_label": ".changepassword()",
+      "id": "services_auth_service_authservice_changepassword"
     },
     {
       "label": ".hasPermission()",
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/auth.service.ts",
       "source_location": "L93",
-      "id": "services_auth_service_authservice_haspermission",
       "community": 3,
-      "norm_label": ".haspermission()"
+      "norm_label": ".haspermission()",
+      "id": "services_auth_service_authservice_haspermission"
     },
     {
       "label": ".logout()",
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/auth.service.ts",
       "source_location": "L104",
-      "id": "services_auth_service_authservice_logout",
       "community": 3,
-      "norm_label": ".logout()"
+      "norm_label": ".logout()",
+      "id": "services_auth_service_authservice_logout"
     },
     {
       "label": ".skipPasswordChange()",
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/auth.service.ts",
       "source_location": "L117",
-      "id": "services_auth_service_authservice_skippasswordchange",
       "community": 3,
-      "norm_label": ".skippasswordchange()"
+      "norm_label": ".skippasswordchange()",
+      "id": "services_auth_service_authservice_skippasswordchange"
     },
     {
       "label": ".clearSession()",
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/auth.service.ts",
       "source_location": "L124",
-      "id": "services_auth_service_authservice_clearsession",
       "community": 3,
-      "norm_label": ".clearsession()"
+      "norm_label": ".clearsession()",
+      "id": "services_auth_service_authservice_clearsession"
     },
     {
       "label": ".resetPasswordPromptSkip()",
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/auth.service.ts",
       "source_location": "L132",
-      "id": "services_auth_service_authservice_resetpasswordpromptskip",
       "community": 3,
-      "norm_label": ".resetpasswordpromptskip()"
+      "norm_label": ".resetpasswordpromptskip()",
+      "id": "services_auth_service_authservice_resetpasswordpromptskip"
     },
     {
       "label": ".readSkippedFlag()",
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/auth.service.ts",
       "source_location": "L139",
-      "id": "services_auth_service_authservice_readskippedflag",
       "community": 3,
-      "norm_label": ".readskippedflag()"
+      "norm_label": ".readskippedflag()",
+      "id": "services_auth_service_authservice_readskippedflag"
     },
     {
       "label": ".finishLogout()",
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/auth.service.ts",
       "source_location": "L146",
-      "id": "services_auth_service_authservice_finishlogout",
       "community": 3,
-      "norm_label": ".finishlogout()"
+      "norm_label": ".finishlogout()",
+      "id": "services_auth_service_authservice_finishlogout"
     },
     {
       "label": ".persistUser()",
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/auth.service.ts",
       "source_location": "L151",
-      "id": "services_auth_service_authservice_persistuser",
       "community": 3,
-      "norm_label": ".persistuser()"
+      "norm_label": ".persistuser()",
+      "id": "services_auth_service_authservice_persistuser"
     },
     {
       "label": ".readStoredUser()",
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/auth.service.ts",
       "source_location": "L158",
-      "id": "services_auth_service_authservice_readstoreduser",
       "community": 3,
-      "norm_label": ".readstoreduser()"
+      "norm_label": ".readstoreduser()",
+      "id": "services_auth_service_authservice_readstoreduser"
     },
     {
       "label": "roles.service.ts",
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/roles.service.ts",
       "source_location": "L1",
-      "id": "services_roles_service",
-      "community": 23,
-      "norm_label": "roles.service.ts"
+      "community": 48,
+      "norm_label": "roles.service.ts",
+      "id": "services_roles_service"
     },
     {
       "label": "RolesService",
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/roles.service.ts",
       "source_location": "L13",
-      "id": "services_roles_service_rolesservice",
-      "community": 23,
-      "norm_label": "rolesservice"
+      "community": 48,
+      "norm_label": "rolesservice",
+      "id": "services_roles_service_rolesservice"
     },
     {
       "label": ".loadAll()",
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/roles.service.ts",
       "source_location": "L22",
-      "id": "services_roles_service_rolesservice_loadall",
-      "community": 23,
-      "norm_label": ".loadall()"
+      "community": 48,
+      "norm_label": ".loadall()",
+      "id": "services_roles_service_rolesservice_loadall"
     },
     {
       "label": ".loadPermissions()",
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/roles.service.ts",
       "source_location": "L34",
-      "id": "services_roles_service_rolesservice_loadpermissions",
-      "community": 23,
-      "norm_label": ".loadpermissions()"
+      "community": 48,
+      "norm_label": ".loadpermissions()",
+      "id": "services_roles_service_rolesservice_loadpermissions"
     },
     {
       "label": ".create()",
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/roles.service.ts",
       "source_location": "L42",
-      "id": "services_roles_service_rolesservice_create",
-      "community": 23,
-      "norm_label": ".create()"
+      "community": 48,
+      "norm_label": ".create()",
+      "id": "services_roles_service_rolesservice_create"
     },
     {
       "label": ".update()",
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/roles.service.ts",
       "source_location": "L56",
-      "id": "services_roles_service_rolesservice_update",
-      "community": 23,
-      "norm_label": ".update()"
+      "community": 48,
+      "norm_label": ".update()",
+      "id": "services_roles_service_rolesservice_update"
     },
     {
       "label": ".remove()",
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/roles.service.ts",
       "source_location": "L72",
-      "id": "services_roles_service_rolesservice_remove",
-      "community": 23,
-      "norm_label": ".remove()"
+      "community": 48,
+      "norm_label": ".remove()",
+      "id": "services_roles_service_rolesservice_remove"
     },
     {
       "label": "home-desktop.component.ts",
       "file_type": "code",
       "source_file": "frontend/src/app/home/desktop/home-desktop.component.ts",
       "source_location": "L1",
-      "id": "desktop_home_desktop_component",
-      "community": 33,
-      "norm_label": "home-desktop.component.ts"
+      "community": 21,
+      "norm_label": "home-desktop.component.ts",
+      "id": "desktop_home_desktop_component"
     },
     {
       "label": "HomeDesktopComponent",
       "file_type": "code",
       "source_file": "frontend/src/app/home/desktop/home-desktop.component.ts",
       "source_location": "L30",
-      "id": "desktop_home_desktop_component_homedesktopcomponent",
-      "community": 38,
-      "norm_label": "homedesktopcomponent"
+      "community": 3,
+      "norm_label": "homedesktopcomponent",
+      "id": "desktop_home_desktop_component_homedesktopcomponent"
     },
     {
       "label": ".toggleSidebar()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/desktop/home-desktop.component.ts",
       "source_location": "L55",
-      "id": "desktop_home_desktop_component_homedesktopcomponent_togglesidebar",
-      "community": 38,
-      "norm_label": ".togglesidebar()"
+      "community": 3,
+      "norm_label": ".togglesidebar()",
+      "id": "desktop_home_desktop_component_homedesktopcomponent_togglesidebar"
     },
     {
       "label": ".onCardMouseMove()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/desktop/home-desktop.component.ts",
       "source_location": "L59",
-      "id": "desktop_home_desktop_component_homedesktopcomponent_oncardmousemove",
-      "community": 38,
-      "norm_label": ".oncardmousemove()"
+      "community": 3,
+      "norm_label": ".oncardmousemove()",
+      "id": "desktop_home_desktop_component_homedesktopcomponent_oncardmousemove"
     },
     {
       "label": "home.component.ts",
       "file_type": "code",
       "source_file": "frontend/src/app/home/home.component.ts",
       "source_location": "L1",
-      "id": "home_home_component",
-      "community": 38,
-      "norm_label": "home.component.ts"
+      "community": 3,
+      "norm_label": "home.component.ts",
+      "id": "home_home_component"
     },
     {
       "label": "HomeComponent",
       "file_type": "code",
       "source_file": "frontend/src/app/home/home.component.ts",
       "source_location": "L16",
-      "id": "home_home_component_homecomponent",
-      "community": 2,
-      "norm_label": "homecomponent"
+      "community": 47,
+      "norm_label": "homecomponent",
+      "id": "home_home_component_homecomponent"
     },
     {
       "label": ".ngOnInit()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/home.component.ts",
       "source_location": "L21",
-      "id": "home_home_component_homecomponent_ngoninit",
-      "community": 2,
-      "norm_label": ".ngoninit()"
+      "community": 47,
+      "norm_label": ".ngoninit()",
+      "id": "home_home_component_homecomponent_ngoninit"
     },
     {
       "label": ".syncSession()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/home.component.ts",
       "source_location": "L25",
-      "id": "home_home_component_homecomponent_syncsession",
-      "community": 2,
-      "norm_label": ".syncsession()"
+      "community": 47,
+      "norm_label": ".syncsession()",
+      "id": "home_home_component_homecomponent_syncsession"
     },
     {
       "label": ".logout()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/home.component.ts",
       "source_location": "L41",
-      "id": "home_home_component_homecomponent_logout",
-      "community": 2,
-      "norm_label": ".logout()"
+      "community": 47,
+      "norm_label": ".logout()",
+      "id": "home_home_component_homecomponent_logout"
     },
     {
       "label": "home-mobile.component.ts",
       "file_type": "code",
       "source_file": "frontend/src/app/home/mobile/home-mobile.component.ts",
       "source_location": "L1",
-      "id": "mobile_home_mobile_component",
       "community": 21,
-      "norm_label": "home-mobile.component.ts"
+      "norm_label": "home-mobile.component.ts",
+      "id": "mobile_home_mobile_component"
     },
     {
       "label": "HomeMobileComponent",
       "file_type": "code",
       "source_file": "frontend/src/app/home/mobile/home-mobile.component.ts",
       "source_location": "L42",
-      "id": "mobile_home_mobile_component_homemobilecomponent",
       "community": 29,
-      "norm_label": "homemobilecomponent"
+      "norm_label": "homemobilecomponent",
+      "id": "mobile_home_mobile_component_homemobilecomponent"
     },
     {
       "label": ".onContentScroll()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/mobile/home-mobile.component.ts",
       "source_location": "L146",
-      "id": "mobile_home_mobile_component_homemobilecomponent_oncontentscroll",
       "community": 29,
-      "norm_label": ".oncontentscroll()"
+      "norm_label": ".oncontentscroll()",
+      "id": "mobile_home_mobile_component_homemobilecomponent_oncontentscroll"
     },
     {
       "label": ".selectTab()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/mobile/home-mobile.component.ts",
       "source_location": "L158",
-      "id": "mobile_home_mobile_component_homemobilecomponent_selecttab",
       "community": 29,
-      "norm_label": ".selecttab()"
+      "norm_label": ".selecttab()",
+      "id": "mobile_home_mobile_component_homemobilecomponent_selecttab"
     },
     {
       "label": ".onBatchCardAction()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/mobile/home-mobile.component.ts",
       "source_location": "L163",
-      "id": "mobile_home_mobile_component_homemobilecomponent_onbatchcardaction",
       "community": 29,
-      "norm_label": ".onbatchcardaction()"
+      "norm_label": ".onbatchcardaction()",
+      "id": "mobile_home_mobile_component_homemobilecomponent_onbatchcardaction"
     },
     {
       "label": ".onRundownCardAction()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/mobile/home-mobile.component.ts",
       "source_location": "L170",
-      "id": "mobile_home_mobile_component_homemobilecomponent_onrundowncardaction",
       "community": 29,
-      "norm_label": ".onrundowncardaction()"
+      "norm_label": ".onrundowncardaction()",
+      "id": "mobile_home_mobile_component_homemobilecomponent_onrundowncardaction"
     },
     {
       "label": ".onUserCardAction()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/mobile/home-mobile.component.ts",
       "source_location": "L177",
-      "id": "mobile_home_mobile_component_homemobilecomponent_onusercardaction",
       "community": 29,
-      "norm_label": ".onusercardaction()"
+      "norm_label": ".onusercardaction()",
+      "id": "mobile_home_mobile_component_homemobilecomponent_onusercardaction"
     },
     {
       "label": ".onRoleCardAction()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/mobile/home-mobile.component.ts",
       "source_location": "L184",
-      "id": "mobile_home_mobile_component_homemobilecomponent_onrolecardaction",
       "community": 29,
-      "norm_label": ".onrolecardaction()"
+      "norm_label": ".onrolecardaction()",
+      "id": "mobile_home_mobile_component_homemobilecomponent_onrolecardaction"
     },
     {
       "label": ".onAccessCardAction()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/mobile/home-mobile.component.ts",
       "source_location": "L191",
-      "id": "mobile_home_mobile_component_homemobilecomponent_onaccesscardaction",
       "community": 29,
-      "norm_label": ".onaccesscardaction()"
+      "norm_label": ".onaccesscardaction()",
+      "id": "mobile_home_mobile_component_homemobilecomponent_onaccesscardaction"
     },
     {
       "label": ".triggerRefresh()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/mobile/home-mobile.component.ts",
       "source_location": "L198",
-      "id": "mobile_home_mobile_component_homemobilecomponent_triggerrefresh",
       "community": 29,
-      "norm_label": ".triggerrefresh()"
+      "norm_label": ".triggerrefresh()",
+      "id": "mobile_home_mobile_component_homemobilecomponent_triggerrefresh"
     },
     {
       "label": ".triggerLogout()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/mobile/home-mobile.component.ts",
       "source_location": "L204",
-      "id": "mobile_home_mobile_component_homemobilecomponent_triggerlogout",
       "community": 29,
-      "norm_label": ".triggerlogout()"
+      "norm_label": ".triggerlogout()",
+      "id": "mobile_home_mobile_component_homemobilecomponent_triggerlogout"
     },
     {
       "label": "role-form.component.ts",
       "file_type": "code",
       "source_file": "frontend/src/app/home/shared/role-form/role-form.component.ts",
       "source_location": "L1",
-      "id": "role_form_role_form_component",
-      "community": 23,
-      "norm_label": "role-form.component.ts"
+      "community": 48,
+      "norm_label": "role-form.component.ts",
+      "id": "role_form_role_form_component"
     },
     {
       "label": "RoleFormComponent",
       "file_type": "code",
       "source_file": "frontend/src/app/home/shared/role-form/role-form.component.ts",
       "source_location": "L157",
-      "id": "role_form_role_form_component_roleformcomponent",
       "community": 45,
-      "norm_label": "roleformcomponent"
+      "norm_label": "roleformcomponent",
+      "id": "role_form_role_form_component_roleformcomponent"
     },
     {
       "label": ".constructor()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/shared/role-form/role-form.component.ts",
       "source_location": "L184",
-      "id": "role_form_role_form_component_roleformcomponent_constructor",
       "community": 45,
-      "norm_label": ".constructor()"
+      "norm_label": ".constructor()",
+      "id": "role_form_role_form_component_roleformcomponent_constructor"
     },
     {
       "label": ".isPermissionSelected()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/shared/role-form/role-form.component.ts",
       "source_location": "L211",
-      "id": "role_form_role_form_component_roleformcomponent_ispermissionselected",
       "community": 45,
-      "norm_label": ".ispermissionselected()"
+      "norm_label": ".ispermissionselected()",
+      "id": "role_form_role_form_component_roleformcomponent_ispermissionselected"
     },
     {
       "label": ".togglePermission()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/shared/role-form/role-form.component.ts",
       "source_location": "L215",
-      "id": "role_form_role_form_component_roleformcomponent_togglepermission",
       "community": 45,
-      "norm_label": ".togglepermission()"
+      "norm_label": ".togglepermission()",
+      "id": "role_form_role_form_component_roleformcomponent_togglepermission"
     },
     {
       "label": ".submit()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/shared/role-form/role-form.component.ts",
       "source_location": "L221",
-      "id": "role_form_role_form_component_roleformcomponent_submit",
       "community": 45,
-      "norm_label": ".submit()"
+      "norm_label": ".submit()",
+      "id": "role_form_role_form_component_roleformcomponent_submit"
     },
     {
       "label": "home-dashboard-state.service.ts",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L1",
-      "id": "state_home_dashboard_state_service",
       "community": 30,
-      "norm_label": "home-dashboard-state.service.ts"
+      "norm_label": "home-dashboard-state.service.ts",
+      "id": "state_home_dashboard_state_service"
     },
     {
       "label": "NavSectionId",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L27",
-      "id": "state_home_dashboard_state_service_navsectionid",
       "community": 29,
-      "norm_label": "navsectionid"
+      "norm_label": "navsectionid",
+      "id": "state_home_dashboard_state_service_navsectionid"
     },
     {
       "label": "BatchDetailTab",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L37",
-      "id": "state_home_dashboard_state_service_batchdetailtab",
       "community": 30,
-      "norm_label": "batchdetailtab"
+      "norm_label": "batchdetailtab",
+      "id": "state_home_dashboard_state_service_batchdetailtab"
     },
     {
       "label": "UserSortKey",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L39",
-      "id": "state_home_dashboard_state_service_usersortkey",
       "community": 30,
-      "norm_label": "usersortkey"
+      "norm_label": "usersortkey",
+      "id": "state_home_dashboard_state_service_usersortkey"
     },
     {
       "label": "NavItem",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L48",
-      "id": "state_home_dashboard_state_service_navitem",
       "community": 30,
-      "norm_label": "navitem"
+      "norm_label": "navitem",
+      "id": "state_home_dashboard_state_service_navitem"
     },
     {
       "label": "AccessEntry",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L55",
-      "id": "state_home_dashboard_state_service_accessentry",
       "community": 30,
-      "norm_label": "accessentry"
+      "norm_label": "accessentry",
+      "id": "state_home_dashboard_state_service_accessentry"
     },
     {
       "label": "ChipItem",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L67",
-      "id": "state_home_dashboard_state_service_chipitem",
       "community": 30,
-      "norm_label": "chipitem"
+      "norm_label": "chipitem",
+      "id": "state_home_dashboard_state_service_chipitem"
     },
     {
       "label": "HomeDashboardStateService",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L74",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice",
       "community": 23,
-      "norm_label": "homedashboardstateservice"
+      "norm_label": "homedashboardstateservice",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice"
     },
     {
       "label": ".toggleUserSort()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L294",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_toggleusersort",
       "community": 23,
-      "norm_label": ".toggleusersort()"
+      "norm_label": ".toggleusersort()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_toggleusersort"
     },
     {
       "label": ".constructor()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L494",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_constructor",
       "community": 23,
-      "norm_label": ".constructor()"
+      "norm_label": ".constructor()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_constructor"
     },
     {
       "label": ".setSection()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L525",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_setsection",
       "community": 23,
-      "norm_label": ".setsection()"
+      "norm_label": ".setsection()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_setsection"
     },
     {
       "label": ".loadRoles()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L563",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_loadroles",
       "community": 23,
-      "norm_label": ".loadroles()"
+      "norm_label": ".loadroles()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_loadroles"
     },
     {
       "label": ".openCreateRole()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L577",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_opencreaterole",
       "community": 23,
-      "norm_label": ".opencreaterole()"
+      "norm_label": ".opencreaterole()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_opencreaterole"
     },
     {
       "label": ".openEditRole()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L588",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_openeditrole",
-      "community": 23,
-      "norm_label": ".openeditrole()"
+      "community": 48,
+      "norm_label": ".openeditrole()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_openeditrole"
     },
     {
       "label": ".closeRoleDrawer()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L599",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_closeroledrawer",
       "community": 23,
-      "norm_label": ".closeroledrawer()"
+      "norm_label": ".closeroledrawer()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_closeroledrawer"
     },
     {
       "label": ".createRole()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L605",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_createrole",
-      "community": 23,
-      "norm_label": ".createrole()"
+      "community": 48,
+      "norm_label": ".createrole()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_createrole"
     },
     {
       "label": ".updateRole()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L622",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_updaterole",
-      "community": 23,
-      "norm_label": ".updaterole()"
+      "community": 48,
+      "norm_label": ".updaterole()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_updaterole"
     },
     {
       "label": ".deleteRole()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L644",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_deleterole",
       "community": 23,
-      "norm_label": ".deleterole()"
+      "norm_label": ".deleterole()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_deleterole"
     },
     {
       "label": ".loadUsers()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L661",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_loadusers",
       "community": 23,
-      "norm_label": ".loadusers()"
+      "norm_label": ".loadusers()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_loadusers"
     },
     {
       "label": ".openCreateUser()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L672",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_opencreateuser",
       "community": 23,
-      "norm_label": ".opencreateuser()"
+      "norm_label": ".opencreateuser()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_opencreateuser"
     },
     {
       "label": ".openEditUser()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L683",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_openedituser",
       "community": 23,
-      "norm_label": ".openedituser()"
+      "norm_label": ".openedituser()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_openedituser"
     },
     {
       "label": ".closeUserDrawer()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L694",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_closeuserdrawer",
       "community": 23,
-      "norm_label": ".closeuserdrawer()"
+      "norm_label": ".closeuserdrawer()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_closeuserdrawer"
     },
     {
       "label": ".createUser()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L700",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_createuser",
       "community": 31,
-      "norm_label": ".createuser()"
+      "norm_label": ".createuser()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_createuser"
     },
     {
       "label": ".updateUser()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L719",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_updateuser",
       "community": 31,
-      "norm_label": ".updateuser()"
+      "norm_label": ".updateuser()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_updateuser"
     },
     {
       "label": ".toggleUserActive()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L741",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_toggleuseractive",
       "community": 31,
-      "norm_label": ".toggleuseractive()"
+      "norm_label": ".toggleuseractive()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_toggleuseractive"
     },
     {
       "label": ".resetUserPassword()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L758",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_resetuserpassword",
       "community": 31,
-      "norm_label": ".resetuserpassword()"
+      "norm_label": ".resetuserpassword()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_resetuserpassword"
     },
     {
       "label": ".loadBatches()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L773",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_loadbatches",
       "community": 23,
-      "norm_label": ".loadbatches()"
+      "norm_label": ".loadbatches()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_loadbatches"
     },
     {
       "label": ".loadMeRundown()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L784",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_loadmerundown",
       "community": 23,
-      "norm_label": ".loadmerundown()"
+      "norm_label": ".loadmerundown()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_loadmerundown"
     },
     {
       "label": ".openCreateBatch()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L795",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_opencreatebatch",
       "community": 23,
-      "norm_label": ".opencreatebatch()"
+      "norm_label": ".opencreatebatch()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_opencreatebatch"
     },
     {
       "label": ".closeCreateBatch()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L807",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_closecreatebatch",
       "community": 23,
-      "norm_label": ".closecreatebatch()"
+      "norm_label": ".closecreatebatch()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_closecreatebatch"
     },
     {
       "label": ".createBatch()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L812",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_createbatch",
       "community": 24,
-      "norm_label": ".createbatch()"
+      "norm_label": ".createbatch()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_createbatch"
     },
     {
       "label": ".updateBatchStatus()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L844",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_updatebatchstatus",
       "community": 23,
-      "norm_label": ".updatebatchstatus()"
+      "norm_label": ".updatebatchstatus()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_updatebatchstatus"
     },
     {
       "label": ".requestDeleteBatch()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L860",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_requestdeletebatch",
       "community": 23,
-      "norm_label": ".requestdeletebatch()"
+      "norm_label": ".requestdeletebatch()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_requestdeletebatch"
     },
     {
       "label": ".cancelDeleteBatch()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L864",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_canceldeletebatch",
       "community": 23,
-      "norm_label": ".canceldeletebatch()"
+      "norm_label": ".canceldeletebatch()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_canceldeletebatch"
     },
     {
       "label": ".confirmDeleteBatch()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L868",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_confirmdeletebatch",
       "community": 23,
-      "norm_label": ".confirmdeletebatch()"
+      "norm_label": ".confirmdeletebatch()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_confirmdeletebatch"
     },
     {
       "label": ".openBatchDetail()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L883",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_openbatchdetail",
       "community": 23,
-      "norm_label": ".openbatchdetail()"
+      "norm_label": ".openbatchdetail()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_openbatchdetail"
     },
     {
       "label": ".openRundownManager()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L910",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_openrundownmanager",
       "community": 23,
-      "norm_label": ".openrundownmanager()"
+      "norm_label": ".openrundownmanager()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_openrundownmanager"
     },
     {
       "label": ".closeBatchDetail()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L914",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_closebatchdetail",
       "community": 23,
-      "norm_label": ".closebatchdetail()"
+      "norm_label": ".closebatchdetail()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_closebatchdetail"
     },
     {
       "label": ".createRundownItem()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L921",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_createrundownitem",
       "community": 30,
-      "norm_label": ".createrundownitem()"
+      "norm_label": ".createrundownitem()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_createrundownitem"
     },
     {
       "label": ".updateRundownItem()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L935",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_updaterundownitem",
       "community": 30,
-      "norm_label": ".updaterundownitem()"
+      "norm_label": ".updaterundownitem()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_updaterundownitem"
     },
     {
       "label": ".deleteRundownItem()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L953",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_deleterundownitem",
       "community": 23,
-      "norm_label": ".deleterundownitem()"
+      "norm_label": ".deleterundownitem()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_deleterundownitem"
     },
     {
       "label": ".copyRundown()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L964",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_copyrundown",
       "community": 23,
-      "norm_label": ".copyrundown()"
+      "norm_label": ".copyrundown()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_copyrundown"
     },
     {
       "label": ".assignParticipant()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L976",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_assignparticipant",
       "community": 23,
-      "norm_label": ".assignparticipant()"
+      "norm_label": ".assignparticipant()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_assignparticipant"
     },
     {
       "label": ".unassignParticipant()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L998",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_unassignparticipant",
       "community": 23,
-      "norm_label": ".unassignparticipant()"
+      "norm_label": ".unassignparticipant()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_unassignparticipant"
     },
     {
       "label": ".openDetail()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L1013",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_opendetail",
       "community": 23,
-      "norm_label": ".opendetail()"
+      "norm_label": ".opendetail()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_opendetail"
     },
     {
       "label": ".closeDetail()",
       "file_type": "code",
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L1017",
-      "id": "state_home_dashboard_state_service_homedashboardstateservice_closedetail",
       "community": 23,
-      "norm_label": ".closedetail()"
+      "norm_label": ".closedetail()",
+      "id": "state_home_dashboard_state_service_homedashboardstateservice_closedetail"
     },
     {
       "label": ".oxlintrc.json",
@@ -2357,7 +2598,7 @@
       "file_type": "code",
       "source_file": "backend/src/auth/auth.service.spec.ts",
       "source_location": "L1",
-      "community": 0,
+      "community": 2,
       "norm_label": "auth.service.spec.ts",
       "id": "auth_auth_service_spec"
     },
@@ -2366,7 +2607,7 @@
       "file_type": "code",
       "source_file": "backend/src/auth/auth.service.spec.ts",
       "source_location": "L11",
-      "community": 0,
+      "community": 2,
       "norm_label": "access_secret",
       "id": "auth_auth_service_spec_access_secret"
     },
@@ -2375,7 +2616,7 @@
       "file_type": "code",
       "source_file": "backend/src/auth/auth.service.spec.ts",
       "source_location": "L12",
-      "community": 0,
+      "community": 2,
       "norm_label": "refresh_secret",
       "id": "auth_auth_service_spec_refresh_secret"
     },
@@ -2384,7 +2625,7 @@
       "file_type": "code",
       "source_file": "backend/src/auth/auth.service.spec.ts",
       "source_location": "L14",
-      "community": 0,
+      "community": 2,
       "norm_label": "createconfigservice()",
       "id": "auth_auth_service_spec_createconfigservice"
     },
@@ -2393,7 +2634,7 @@
       "file_type": "code",
       "source_file": "backend/src/auth/auth.service.spec.ts",
       "source_location": "L39",
-      "community": 0,
+      "community": 2,
       "norm_label": "createuser()",
       "id": "auth_auth_service_spec_createuser"
     },
@@ -2402,7 +2643,7 @@
       "file_type": "code",
       "source_file": "backend/src/auth/auth.service.spec.ts",
       "source_location": "L69",
-      "community": 0,
+      "community": 2,
       "norm_label": "createusersservicemock()",
       "id": "auth_auth_service_spec_createusersservicemock"
     },
@@ -2456,7 +2697,7 @@
       "file_type": "code",
       "source_file": "backend/src/auth/auth.service.ts",
       "source_location": "L35",
-      "community": 0,
+      "community": 2,
       "norm_label": ".constructor()",
       "id": "auth_auth_service_authservice_constructor"
     },
@@ -2582,7 +2823,7 @@
       "file_type": "code",
       "source_file": "backend/src/auth/guards/permissions.guard.spec.ts",
       "source_location": "L1",
-      "community": 0,
+      "community": 2,
       "norm_label": "permissions.guard.spec.ts",
       "id": "guards_permissions_guard_spec"
     },
@@ -2591,7 +2832,7 @@
       "file_type": "code",
       "source_file": "backend/src/auth/guards/permissions.guard.spec.ts",
       "source_location": "L10",
-      "community": 0,
+      "community": 2,
       "norm_label": "createcontext()",
       "id": "guards_permissions_guard_spec_createcontext"
     },
@@ -2600,7 +2841,7 @@
       "file_type": "code",
       "source_file": "backend/src/auth/guards/permissions.guard.spec.ts",
       "source_location": "L21",
-      "community": 0,
+      "community": 2,
       "norm_label": "createreflector()",
       "id": "guards_permissions_guard_spec_createreflector"
     },
@@ -2609,7 +2850,7 @@
       "file_type": "code",
       "source_file": "backend/src/auth/guards/permissions.guard.ts",
       "source_location": "L1",
-      "community": 0,
+      "community": 2,
       "norm_label": "permissions.guard.ts",
       "id": "guards_permissions_guard"
     },
@@ -2663,7 +2904,7 @@
       "file_type": "code",
       "source_file": "backend/src/batches/batch-participants.service.ts",
       "source_location": "L1",
-      "community": 28,
+      "community": 35,
       "norm_label": "batch-participants.service.ts",
       "id": "batches_batch_participants_service"
     },
@@ -2672,7 +2913,7 @@
       "file_type": "code",
       "source_file": "backend/src/batches/batch-participants.service.ts",
       "source_location": "L13",
-      "community": 28,
+      "community": 35,
       "norm_label": "participantsummary",
       "id": "batches_batch_participants_service_participantsummary"
     },
@@ -2681,7 +2922,7 @@
       "file_type": "code",
       "source_file": "backend/src/batches/batch-participants.service.ts",
       "source_location": "L19",
-      "community": 28,
+      "community": 35,
       "norm_label": "batchparticipantsresponse",
       "id": "batches_batch_participants_service_batchparticipantsresponse"
     },
@@ -2690,7 +2931,7 @@
       "file_type": "code",
       "source_file": "backend/src/batches/batch-participants.service.ts",
       "source_location": "L26",
-      "community": 28,
+      "community": 35,
       "norm_label": "assignparticipantresponse",
       "id": "batches_batch_participants_service_assignparticipantresponse"
     },
@@ -2699,7 +2940,7 @@
       "file_type": "code",
       "source_file": "backend/src/batches/batch-participants.service.ts",
       "source_location": "L31",
-      "community": 28,
+      "community": 35,
       "norm_label": "merundownresponse",
       "id": "batches_batch_participants_service_merundownresponse"
     },
@@ -2825,7 +3066,7 @@
       "file_type": "code",
       "source_file": "backend/src/batches/batches.module.ts",
       "source_location": "L1",
-      "community": 28,
+      "community": 37,
       "norm_label": "batches.module.ts",
       "id": "batches_batches_module"
     },
@@ -3014,7 +3255,7 @@
       "file_type": "code",
       "source_file": "backend/src/batches/entities/batch-rundown.entity.ts",
       "source_location": "L1",
-      "community": 28,
+      "community": 37,
       "norm_label": "batch-rundown.entity.ts",
       "id": "entities_batch_rundown_entity"
     },
@@ -3023,7 +3264,7 @@
       "file_type": "code",
       "source_file": "backend/src/batches/entities/batch-rundown.entity.ts",
       "source_location": "L13",
-      "community": 28,
+      "community": 37,
       "norm_label": "batchrundownentity",
       "id": "entities_batch_rundown_entity_batchrundownentity"
     },
@@ -3032,7 +3273,7 @@
       "file_type": "code",
       "source_file": "backend/src/batches/entities/batch.entity.ts",
       "source_location": "L1",
-      "community": 28,
+      "community": 8,
       "norm_label": "batch.entity.ts",
       "id": "entities_batch_entity"
     },
@@ -3059,7 +3300,7 @@
       "file_type": "code",
       "source_file": "backend/src/batches/me-rundown.controller.ts",
       "source_location": "L1",
-      "community": 0,
+      "community": 35,
       "norm_label": "me-rundown.controller.ts",
       "id": "batches_me_rundown_controller"
     },
@@ -3194,7 +3435,7 @@
       "file_type": "code",
       "source_file": "backend/src/batches/rundown.service.spec.ts",
       "source_location": "L1",
-      "community": 28,
+      "community": 37,
       "norm_label": "rundown.service.spec.ts",
       "id": "batches_rundown_service_spec"
     },
@@ -3203,7 +3444,7 @@
       "file_type": "code",
       "source_file": "backend/src/batches/rundown.service.spec.ts",
       "source_location": "L8",
-      "community": 28,
+      "community": 37,
       "norm_label": "createmocks()",
       "id": "batches_rundown_service_spec_createmocks"
     },
@@ -3212,7 +3453,7 @@
       "file_type": "code",
       "source_file": "backend/src/batches/rundown.service.ts",
       "source_location": "L1",
-      "community": 25,
+      "community": 37,
       "norm_label": "rundown.service.ts",
       "id": "batches_rundown_service"
     },
@@ -3230,7 +3471,7 @@
       "file_type": "code",
       "source_file": "backend/src/batches/rundown.service.ts",
       "source_location": "L15",
-      "community": 28,
+      "community": 37,
       "norm_label": ".constructor()",
       "id": "batches_rundown_service_rundownservice_constructor"
     },
@@ -3302,7 +3543,7 @@
       "file_type": "code",
       "source_file": "backend/src/common/decorators/current-user.decorator.ts",
       "source_location": "L1",
-      "community": 0,
+      "community": 2,
       "norm_label": "current-user.decorator.ts",
       "id": "decorators_current_user_decorator"
     },
@@ -3311,7 +3552,7 @@
       "file_type": "code",
       "source_file": "backend/src/common/decorators/current-user.decorator.ts",
       "source_location": "L9",
-      "community": 0,
+      "community": 35,
       "norm_label": "currentuser",
       "id": "decorators_current_user_decorator_currentuser"
     },
@@ -3320,7 +3561,7 @@
       "file_type": "code",
       "source_file": "backend/src/common/decorators/permissions.decorator.ts",
       "source_location": "L1",
-      "community": 0,
+      "community": 35,
       "norm_label": "permissions.decorator.ts",
       "id": "decorators_permissions_decorator"
     },
@@ -3329,7 +3570,7 @@
       "file_type": "code",
       "source_file": "backend/src/common/decorators/permissions.decorator.ts",
       "source_location": "L10",
-      "community": 0,
+      "community": 35,
       "norm_label": "requirepermissions()",
       "id": "decorators_permissions_decorator_requirepermissions"
     },
@@ -3338,7 +3579,7 @@
       "file_type": "code",
       "source_file": "backend/src/common/decorators/permissions.decorator.ts",
       "source_location": "L16",
-      "community": 0,
+      "community": 35,
       "norm_label": "requireroles()",
       "id": "decorators_permissions_decorator_requireroles"
     },
@@ -3347,7 +3588,7 @@
       "file_type": "code",
       "source_file": "backend/src/common/decorators/public.decorator.ts",
       "source_location": "L1",
-      "community": 2,
+      "community": 1,
       "norm_label": "public.decorator.ts",
       "id": "decorators_public_decorator"
     },
@@ -3356,7 +3597,7 @@
       "file_type": "code",
       "source_file": "backend/src/common/decorators/public.decorator.ts",
       "source_location": "L9",
-      "community": 2,
+      "community": 1,
       "norm_label": "public()",
       "id": "decorators_public_decorator_public"
     },
@@ -3365,7 +3606,7 @@
       "file_type": "code",
       "source_file": "backend/src/common/interfaces/authenticated-request.interface.ts",
       "source_location": "L1",
-      "community": 0,
+      "community": 2,
       "norm_label": "authenticated-request.interface.ts",
       "id": "interfaces_authenticated_request_interface"
     },
@@ -3374,7 +3615,7 @@
       "file_type": "code",
       "source_file": "backend/src/common/interfaces/authenticated-request.interface.ts",
       "source_location": "L4",
-      "community": 0,
+      "community": 2,
       "norm_label": "authenticatedrequest",
       "id": "interfaces_authenticated_request_interface_authenticatedrequest"
     },
@@ -3383,7 +3624,7 @@
       "file_type": "code",
       "source_file": "backend/src/common/interfaces/authenticated-user.interface.ts",
       "source_location": "L1",
-      "community": 0,
+      "community": 2,
       "norm_label": "authenticated-user.interface.ts",
       "id": "interfaces_authenticated_user_interface"
     },
@@ -3392,7 +3633,7 @@
       "file_type": "code",
       "source_file": "backend/src/common/interfaces/authenticated-user.interface.ts",
       "source_location": "L1",
-      "community": 0,
+      "community": 2,
       "norm_label": "authenticateduser",
       "id": "interfaces_authenticated_user_interface_authenticateduser"
     },
@@ -3509,7 +3750,7 @@
       "file_type": "code",
       "source_file": "backend/src/database/data-source.ts",
       "source_location": "L1",
-      "community": 0,
+      "community": 28,
       "norm_label": "data-source.ts",
       "id": "database_data_source"
     },
@@ -3518,7 +3759,7 @@
       "file_type": "code",
       "source_file": "backend/src/database/data-source.ts",
       "source_location": "L6",
-      "community": 0,
+      "community": 28,
       "norm_label": "appdatasource",
       "id": "database_data_source_appdatasource"
     },
@@ -3554,7 +3795,7 @@
       "file_type": "code",
       "source_file": "backend/src/database/database.config.ts",
       "source_location": "L29",
-      "community": 0,
+      "community": 28,
       "norm_label": "builddatabaseoptions()",
       "id": "database_database_config_builddatabaseoptions"
     },
@@ -3743,7 +3984,7 @@
       "file_type": "code",
       "source_file": "backend/src/database/seeds/seed-admin.ts",
       "source_location": "L1",
-      "community": 0,
+      "community": 28,
       "norm_label": "seed-admin.ts",
       "id": "seeds_seed_admin"
     },
@@ -3752,7 +3993,7 @@
       "file_type": "code",
       "source_file": "backend/src/database/seeds/seed-admin.ts",
       "source_location": "L9",
-      "community": 0,
+      "community": 28,
       "norm_label": "seedadmin()",
       "id": "seeds_seed_admin_seedadmin"
     },
@@ -3779,7 +4020,7 @@
       "file_type": "code",
       "source_file": "backend/src/roles/entities/permission.entity.ts",
       "source_location": "L1",
-      "community": 0,
+      "community": 26,
       "norm_label": "permission.entity.ts",
       "id": "entities_permission_entity"
     },
@@ -3788,7 +4029,7 @@
       "file_type": "code",
       "source_file": "backend/src/roles/entities/permission.entity.ts",
       "source_location": "L11",
-      "community": 0,
+      "community": 13,
       "norm_label": "permissionentity",
       "id": "entities_permission_entity_permissionentity"
     },
@@ -3797,7 +4038,7 @@
       "file_type": "code",
       "source_file": "backend/src/roles/entities/role.entity.ts",
       "source_location": "L1",
-      "community": 0,
+      "community": 28,
       "norm_label": "role.entity.ts",
       "id": "entities_role_entity"
     },
@@ -3806,7 +4047,7 @@
       "file_type": "code",
       "source_file": "backend/src/roles/entities/role.entity.ts",
       "source_location": "L14",
-      "community": 0,
+      "community": 13,
       "norm_label": "roleentity",
       "id": "entities_role_entity_roleentity"
     },
@@ -3878,7 +4119,7 @@
       "file_type": "code",
       "source_file": "backend/src/users/entities/user.entity.ts",
       "source_location": "L15",
-      "community": 0,
+      "community": 28,
       "norm_label": "userentity",
       "id": "entities_user_entity_userentity"
     },
@@ -3950,7 +4191,7 @@
       "file_type": "code",
       "source_file": "backend/src/users/users.module.ts",
       "source_location": "L1",
-      "community": 0,
+      "community": 28,
       "norm_label": "users.module.ts",
       "id": "users_users_module"
     },
@@ -3959,7 +4200,7 @@
       "file_type": "code",
       "source_file": "backend/src/users/users.module.ts",
       "source_location": "L16",
-      "community": 0,
+      "community": 28,
       "norm_label": "usersmodule",
       "id": "users_users_module_usersmodule"
     },
@@ -3968,7 +4209,7 @@
       "file_type": "code",
       "source_file": "backend/src/users/users.service.spec.ts",
       "source_location": "L1",
-      "community": 0,
+      "community": 28,
       "norm_label": "users.service.spec.ts",
       "id": "users_users_service_spec"
     },
@@ -3977,7 +4218,7 @@
       "file_type": "code",
       "source_file": "backend/src/users/users.service.spec.ts",
       "source_location": "L13",
-      "community": 0,
+      "community": 28,
       "norm_label": "createmocks()",
       "id": "users_users_service_spec_createmocks"
     },
@@ -4040,7 +4281,7 @@
       "file_type": "code",
       "source_file": "backend/src/users/users.service.ts",
       "source_location": "L57",
-      "community": 0,
+      "community": 28,
       "norm_label": ".constructor()",
       "id": "users_users_service_usersservice_constructor"
     },
@@ -5129,7 +5370,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/app.config.ts",
       "source_location": "L1",
-      "community": 13,
+      "community": 3,
       "norm_label": "app.config.ts",
       "id": "app_app_config"
     },
@@ -5138,7 +5379,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/app.config.ts",
       "source_location": "L19",
-      "community": 13,
+      "community": 3,
       "norm_label": "appconfig",
       "id": "app_app_config_appconfig"
     },
@@ -5147,7 +5388,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/app.routes.ts",
       "source_location": "L1",
-      "community": 13,
+      "community": 3,
       "norm_label": "app.routes.ts",
       "id": "app_app_routes"
     },
@@ -5156,7 +5397,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/app.routes.ts",
       "source_location": "L8",
-      "community": 13,
+      "community": 3,
       "norm_label": "routes",
       "id": "app_app_routes_routes"
     },
@@ -5165,7 +5406,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/app.spec.ts",
       "source_location": "L1",
-      "community": 13,
+      "community": 3,
       "norm_label": "app.spec.ts",
       "id": "app_app_spec"
     },
@@ -5174,7 +5415,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/app.ts",
       "source_location": "L1",
-      "community": 13,
+      "community": 3,
       "norm_label": "app.ts",
       "id": "app_app"
     },
@@ -5183,7 +5424,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/app.ts",
       "source_location": "L10",
-      "community": 13,
+      "community": 3,
       "norm_label": "app",
       "id": "app_app_app"
     },
@@ -5201,7 +5442,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/core/interceptors/auth.interceptor.ts",
       "source_location": "L23",
-      "community": 13,
+      "community": 3,
       "norm_label": "authinterceptor()",
       "id": "interceptors_auth_interceptor_authinterceptor"
     },
@@ -5363,7 +5604,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/core/models/rundown.models.ts",
       "source_location": "L50",
-      "community": 31,
+      "community": 32,
       "norm_label": "alloweduserrole",
       "id": "models_rundown_models_alloweduserrole"
     },
@@ -5399,7 +5640,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/core/models/rundown.models.ts",
       "source_location": "L88",
-      "community": 31,
+      "community": 3,
       "norm_label": "resetuserpasswordrequest",
       "id": "models_rundown_models_resetuserpasswordrequest"
     },
@@ -5471,7 +5712,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/batches.service.ts",
       "source_location": "L1",
-      "community": 3,
+      "community": 24,
       "norm_label": "batches.service.ts",
       "id": "services_batches_service"
     },
@@ -5615,7 +5856,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/users.service.ts",
       "source_location": "L1",
-      "community": 31,
+      "community": 3,
       "norm_label": "users.service.ts",
       "id": "services_users_service"
     },
@@ -5660,7 +5901,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/users.service.ts",
       "source_location": "L76",
-      "community": 31,
+      "community": 3,
       "norm_label": ".resetpassword()",
       "id": "services_users_service_usersservice_resetpassword"
     },
@@ -5669,7 +5910,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/viewport.service.ts",
       "source_location": "L1",
-      "community": 38,
+      "community": 3,
       "norm_label": "viewport.service.ts",
       "id": "services_viewport_service"
     },
@@ -5678,7 +5919,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/viewport.service.ts",
       "source_location": "L6",
-      "community": 38,
+      "community": 3,
       "norm_label": "viewportservice",
       "id": "services_viewport_service_viewportservice"
     },
@@ -5687,7 +5928,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/viewport.service.ts",
       "source_location": "L18",
-      "community": 38,
+      "community": 3,
       "norm_label": ".constructor()",
       "id": "services_viewport_service_viewportservice_constructor"
     },
@@ -5696,7 +5937,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/core/services/viewport.service.ts",
       "source_location": "L22",
-      "community": 38,
+      "community": 3,
       "norm_label": ".ngondestroy()",
       "id": "services_viewport_service_viewportservice_ngondestroy"
     },
@@ -5921,7 +6162,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/home/shared/user-form/user-form.component.ts",
       "source_location": "L1",
-      "community": 31,
+      "community": 21,
       "norm_label": "user-form.component.ts",
       "id": "user_form_user_form_component"
     },
@@ -5930,7 +6171,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/home/shared/user-form/user-form.component.ts",
       "source_location": "L225",
-      "community": 33,
+      "community": 21,
       "norm_label": "userformcomponent",
       "id": "user_form_user_form_component_userformcomponent"
     },
@@ -5939,7 +6180,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/home/shared/user-form/user-form.component.ts",
       "source_location": "L252",
-      "community": 33,
+      "community": 21,
       "norm_label": ".constructor()",
       "id": "user_form_user_form_component_userformcomponent_constructor"
     },
@@ -5948,7 +6189,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/home/shared/user-form/user-form.component.ts",
       "source_location": "L283",
-      "community": 33,
+      "community": 21,
       "norm_label": ".submit()",
       "id": "user_form_user_form_component_userformcomponent_submit"
     },
@@ -5957,7 +6198,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/login/login.component.ts",
       "source_location": "L1",
-      "community": 33,
+      "community": 21,
       "norm_label": "login.component.ts",
       "id": "login_login_component"
     },
@@ -5966,7 +6207,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/login/login.component.ts",
       "source_location": "L15",
-      "community": 2,
+      "community": 47,
       "norm_label": "logincomponent",
       "id": "login_login_component_logincomponent"
     },
@@ -5975,7 +6216,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/login/login.component.ts",
       "source_location": "L25",
-      "community": 2,
+      "community": 47,
       "norm_label": ".togglepasswordvisibility()",
       "id": "login_login_component_logincomponent_togglepasswordvisibility"
     },
@@ -5984,7 +6225,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/login/login.component.ts",
       "source_location": "L34",
-      "community": 2,
+      "community": 47,
       "norm_label": ".submit()",
       "id": "login_login_component_logincomponent_submit"
     },
@@ -5993,7 +6234,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/shared/desktop/slide-over-drawer.component.ts",
       "source_location": "L1",
-      "community": 34,
+      "community": 21,
       "norm_label": "slide-over-drawer.component.ts",
       "id": "desktop_slide_over_drawer_component"
     },
@@ -6038,7 +6279,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/shared/mobile/bottom-sheet/bottom-sheet.component.ts",
       "source_location": "L1",
-      "community": 34,
+      "community": 21,
       "norm_label": "bottom-sheet.component.ts",
       "id": "bottom_sheet_bottom_sheet_component"
     },
@@ -6092,7 +6333,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/shared/mobile/horizontal-chips/horizontal-chips.component.ts",
       "source_location": "L1",
-      "community": 21,
+      "community": 50,
       "norm_label": "horizontal-chips.component.ts",
       "id": "horizontal_chips_horizontal_chips_component"
     },
@@ -6101,7 +6342,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/shared/mobile/horizontal-chips/horizontal-chips.component.ts",
       "source_location": "L3",
-      "community": 21,
+      "community": 50,
       "norm_label": "chipoption",
       "id": "horizontal_chips_horizontal_chips_component_chipoption"
     },
@@ -6110,7 +6351,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/shared/mobile/horizontal-chips/horizontal-chips.component.ts",
       "source_location": "L14",
-      "community": 21,
+      "community": 50,
       "norm_label": "horizontalchipscomponent",
       "id": "horizontal_chips_horizontal_chips_component_horizontalchipscomponent"
     },
@@ -6227,7 +6468,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/shared/ui/brand-mark/brand-mark.component.ts",
       "source_location": "L1",
-      "community": 33,
+      "community": 21,
       "norm_label": "brand-mark.component.ts",
       "id": "brand_mark_brand_mark_component"
     },
@@ -6236,7 +6477,7 @@
       "file_type": "code",
       "source_file": "frontend/src/app/shared/ui/brand-mark/brand-mark.component.ts",
       "source_location": "L28",
-      "community": 33,
+      "community": 21,
       "norm_label": "brandmarkcomponent",
       "id": "brand_mark_brand_mark_component_brandmarkcomponent"
     },
@@ -6308,7 +6549,7 @@
       "file_type": "code",
       "source_file": "frontend/src/main.ts",
       "source_location": "L1",
-      "community": 13,
+      "community": 3,
       "norm_label": "main.ts",
       "id": "frontend_src_main_ts_src_main"
     },
@@ -7046,7 +7287,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Fails fast at boot when config is missing or unsafe (weak/short JWT secrets, wildcard CORS with credentials) instead of silently falling back to development defaults.",
-      "community": 0,
+      "community": 13,
       "norm_label": "environment validation (validateenvironment)",
       "id": "envvalidation_validateenvironment"
     },
@@ -7059,7 +7300,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 13,
       "norm_label": "appdatasource (typeorm cli datasource)",
       "id": "datasource_appdatasource"
     },
@@ -7073,7 +7314,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Authentication foundation modelled on Employee Day 2026: users, roles, role_permissions and cpasswd first-login password change support.",
-      "community": 0,
+      "community": 13,
       "norm_label": "initialauth migration (1733000000000)",
       "id": "initialauth_migration"
     },
@@ -7100,7 +7341,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Bootstraps the first superadmin user from SEED_ADMIN_* env vars, hashing with the shared PasswordHashService so credentials match the login path.",
-      "community": 0,
+      "community": 13,
       "norm_label": "seedadmin script",
       "id": "seedadmin_seed"
     },
@@ -7114,7 +7355,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Cookie-based credentialed CORS plus global ValidationPipe with whitelist/forbidNonWhitelisted, and /api/v1 prefix.",
-      "community": 0,
+      "community": 13,
       "norm_label": "application bootstrap (main.ts)",
       "id": "main_bootstrap"
     },
@@ -7128,7 +7369,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Still asserts the default 'Hello World!' AppController route rather than the auth/users surface.",
-      "community": 0,
+      "community": 13,
       "norm_label": "app e2e spec",
       "id": "appe2e_e2espec"
     },
@@ -7180,7 +7421,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 47,
       "norm_label": "appconfig (application config)",
       "id": "app_config_application_config"
     },
@@ -7193,7 +7434,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 47,
       "norm_label": "application routes",
       "id": "app_routes_routes"
     },
@@ -7206,7 +7447,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 47,
       "norm_label": "app root component",
       "id": "app_root_component"
     },
@@ -7258,7 +7499,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 47,
       "norm_label": "main.ts bootstrap entry",
       "id": "main_bootstrap_entry"
     },
@@ -7284,7 +7525,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 47,
       "norm_label": "production environment (apibaseurl /api/v1)",
       "id": "environment_prod_config"
     },
@@ -7297,7 +7538,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 47,
       "norm_label": "angular workspace configuration",
       "id": "angular_workspace_config"
     },
@@ -7310,7 +7551,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 47,
       "norm_label": "frontend package manifest (angular 22 / vitest)",
       "id": "package_frontend_manifest"
     },
@@ -7323,7 +7564,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 47,
       "norm_label": "root typescript config (strict-ish compiler options)",
       "id": "tsconfig_root_config"
     },
@@ -7336,7 +7577,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 47,
       "norm_label": "app typescript config",
       "id": "tsconfig_app_config"
     },
@@ -7349,7 +7590,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 47,
       "norm_label": "spec typescript config (vitest globals)",
       "id": "tsconfig_spec_config"
     },
@@ -7362,7 +7603,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 47,
       "norm_label": "app component tests",
       "id": "app_spec_tests"
     },
@@ -7773,6 +8014,247 @@
   ],
   "links": [
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_deployment",
+      "target": "docs_deployment_deployment_backend_vps_187_77_127_151"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L304",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_deployment_deployment_backend_vps_187_77_127_151",
+      "target": "docs_deployment_10_operasi_dan_verifikasi"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L330",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_deployment_deployment_backend_vps_187_77_127_151",
+      "target": "docs_deployment_11_rollback"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L353",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_deployment_deployment_backend_vps_187_77_127_151",
+      "target": "docs_deployment_12_backup_database_disarankan"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L369",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_deployment_deployment_backend_vps_187_77_127_151",
+      "target": "docs_deployment_13_troubleshooting"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L384",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_deployment_deployment_backend_vps_187_77_127_151",
+      "target": "docs_deployment_14_catatan_frontend"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L17",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_deployment_deployment_backend_vps_187_77_127_151",
+      "target": "docs_deployment_1_prasyarat_di_vps"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L48",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_deployment_deployment_backend_vps_187_77_127_151",
+      "target": "docs_deployment_2_dns"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L70",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_deployment_deployment_backend_vps_187_77_127_151",
+      "target": "docs_deployment_3_database_mysql"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L110",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_deployment_deployment_backend_vps_187_77_127_151",
+      "target": "docs_deployment_4_checkout_kode_di_vps"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L124",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_deployment_deployment_backend_vps_187_77_127_151",
+      "target": "docs_deployment_5_konfigurasi_env"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L162",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_deployment_deployment_backend_vps_187_77_127_151",
+      "target": "docs_deployment_6_bootstrap_pertama_manual_sekali_per_environment"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L208",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_deployment_deployment_backend_vps_187_77_127_151",
+      "target": "docs_deployment_7_nginx_https"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L235",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_deployment_deployment_backend_vps_187_77_127_151",
+      "target": "docs_deployment_8_github_actions"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L273",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_deployment_deployment_backend_vps_187_77_127_151",
+      "target": "docs_deployment_9_alur_deploy_harian"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L145",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_deployment_5_konfigurasi_env",
+      "target": "docs_deployment_development"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L129",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_deployment_5_konfigurasi_env",
+      "target": "docs_deployment_production"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L237",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_deployment_8_github_actions",
+      "target": "docs_deployment_8_1_buat_environment"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L244",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_deployment_8_github_actions",
+      "target": "docs_deployment_8_2_isi_secrets_di_masing_masing_environment"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/DEPLOYMENT.md",
+      "source_location": "L261",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_deployment_8_github_actions",
+      "target": "docs_deployment_8_3_workflow"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/deploy.sh",
+      "source_location": "L42",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_deploy",
+      "target": "backend_deploy_nvm_dir"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/deploy.sh",
+      "source_location": "L12",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_deploy",
+      "target": "backend_deploy_usage"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/deploy.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_deploy",
+      "target": "e_nest_2026_12_desember_2026_familykep_backend_deploy_sh__entry"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/deploy.sh",
+      "source_location": "L32",
+      "weight": 1.0,
+      "context": "call",
+      "confidence_score": 1.0,
+      "source": "e_nest_2026_12_desember_2026_familykep_backend_deploy_sh__entry",
+      "target": "backend_deploy_usage"
+    },
+    {
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -7922,9 +8404,9 @@
       "source_file": "backend/src/app.module.ts",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_module",
-      "target": "roles_roles_module",
-      "confidence_score": 1.0
+      "target": "roles_roles_module"
     },
     {
       "relation": "imports",
@@ -7933,9 +8415,9 @@
       "source_file": "backend/src/app.module.ts",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_module",
-      "target": "roles_roles_module_rolesmodule",
-      "confidence_score": 1.0
+      "target": "roles_roles_module_rolesmodule"
     },
     {
       "relation": "imports_from",
@@ -8062,9 +8544,9 @@
       "source_file": "backend/src/roles/dto/create-role.dto.ts",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dto_create_role_dto",
-      "target": "dto_create_role_dto_createroledto",
-      "confidence_score": 1.0
+      "target": "dto_create_role_dto_createroledto"
     },
     {
       "relation": "imports_from",
@@ -8073,9 +8555,9 @@
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_controller",
-      "target": "dto_create_role_dto",
-      "confidence_score": 1.0
+      "target": "dto_create_role_dto"
     },
     {
       "relation": "imports_from",
@@ -8084,9 +8566,9 @@
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service",
-      "target": "dto_create_role_dto",
-      "confidence_score": 1.0
+      "target": "dto_create_role_dto"
     },
     {
       "relation": "imports",
@@ -8095,9 +8577,9 @@
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_controller",
-      "target": "dto_create_role_dto_createroledto",
-      "confidence_score": 1.0
+      "target": "dto_create_role_dto_createroledto"
     },
     {
       "relation": "references",
@@ -8106,9 +8588,9 @@
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L38",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_controller_rolescontroller_create",
-      "target": "dto_create_role_dto_createroledto",
-      "confidence_score": 1.0
+      "target": "dto_create_role_dto_createroledto"
     },
     {
       "relation": "imports",
@@ -8117,9 +8599,9 @@
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service",
-      "target": "dto_create_role_dto_createroledto",
-      "confidence_score": 1.0
+      "target": "dto_create_role_dto_createroledto"
     },
     {
       "relation": "references",
@@ -8128,9 +8610,9 @@
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L78",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service_rolesservice_createrole",
-      "target": "dto_create_role_dto_createroledto",
-      "confidence_score": 1.0
+      "target": "dto_create_role_dto_createroledto"
     },
     {
       "relation": "contains",
@@ -8138,9 +8620,9 @@
       "source_file": "backend/src/roles/dto/update-role.dto.ts",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dto_update_role_dto",
-      "target": "dto_update_role_dto_updateroledto",
-      "confidence_score": 1.0
+      "target": "dto_update_role_dto_updateroledto"
     },
     {
       "relation": "imports_from",
@@ -8149,9 +8631,9 @@
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L13",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_controller",
-      "target": "dto_update_role_dto",
-      "confidence_score": 1.0
+      "target": "dto_update_role_dto"
     },
     {
       "relation": "imports_from",
@@ -8160,9 +8642,9 @@
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service",
-      "target": "dto_update_role_dto",
-      "confidence_score": 1.0
+      "target": "dto_update_role_dto"
     },
     {
       "relation": "imports",
@@ -8171,9 +8653,9 @@
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L13",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_controller",
-      "target": "dto_update_role_dto_updateroledto",
-      "confidence_score": 1.0
+      "target": "dto_update_role_dto_updateroledto"
     },
     {
       "relation": "references",
@@ -8182,9 +8664,9 @@
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L44",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_controller_rolescontroller_update",
-      "target": "dto_update_role_dto_updateroledto",
-      "confidence_score": 1.0
+      "target": "dto_update_role_dto_updateroledto"
     },
     {
       "relation": "imports",
@@ -8193,9 +8675,9 @@
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service",
-      "target": "dto_update_role_dto_updateroledto",
-      "confidence_score": 1.0
+      "target": "dto_update_role_dto_updateroledto"
     },
     {
       "relation": "references",
@@ -8204,9 +8686,9 @@
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L103",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service_rolesservice_updaterole",
-      "target": "dto_update_role_dto_updateroledto",
-      "confidence_score": 1.0
+      "target": "dto_update_role_dto_updateroledto"
     },
     {
       "relation": "imports",
@@ -8215,9 +8697,9 @@
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_controller",
-      "target": "decorators_permissions_decorator_requirepermissions",
-      "confidence_score": 1.0
+      "target": "decorators_permissions_decorator_requirepermissions"
     },
     {
       "relation": "contains",
@@ -8225,9 +8707,9 @@
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L21",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_controller",
-      "target": "roles_roles_controller_rolescontroller",
-      "confidence_score": 1.0
+      "target": "roles_roles_controller_rolescontroller"
     },
     {
       "relation": "imports_from",
@@ -8236,9 +8718,9 @@
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_controller",
-      "target": "roles_roles_service",
-      "confidence_score": 1.0
+      "target": "roles_roles_service"
     },
     {
       "relation": "imports",
@@ -8247,9 +8729,9 @@
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_controller",
-      "target": "roles_roles_service_rolepermissionsummary",
-      "confidence_score": 1.0
+      "target": "roles_roles_service_rolepermissionsummary"
     },
     {
       "relation": "imports",
@@ -8258,9 +8740,9 @@
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_controller",
-      "target": "roles_roles_service_rolesservice",
-      "confidence_score": 1.0
+      "target": "roles_roles_service_rolesservice"
     },
     {
       "relation": "imports",
@@ -8269,9 +8751,9 @@
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_controller",
-      "target": "roles_roles_service_rolesummary",
-      "confidence_score": 1.0
+      "target": "roles_roles_service_rolesummary"
     },
     {
       "relation": "imports_from",
@@ -8280,9 +8762,9 @@
       "source_file": "backend/src/roles/roles.module.ts",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_module",
-      "target": "roles_roles_controller",
-      "confidence_score": 1.0
+      "target": "roles_roles_controller"
     },
     {
       "relation": "method",
@@ -8290,9 +8772,9 @@
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_controller_rolescontroller",
-      "target": "roles_roles_controller_rolescontroller_constructor",
-      "confidence_score": 1.0
+      "target": "roles_roles_controller_rolescontroller_constructor"
     },
     {
       "relation": "method",
@@ -8300,9 +8782,9 @@
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L38",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_controller_rolescontroller",
-      "target": "roles_roles_controller_rolescontroller_create",
-      "confidence_score": 1.0
+      "target": "roles_roles_controller_rolescontroller_create"
     },
     {
       "relation": "method",
@@ -8310,9 +8792,9 @@
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L26",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_controller_rolescontroller",
-      "target": "roles_roles_controller_rolescontroller_findall",
-      "confidence_score": 1.0
+      "target": "roles_roles_controller_rolescontroller_findall"
     },
     {
       "relation": "method",
@@ -8320,9 +8802,9 @@
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L32",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_controller_rolescontroller",
-      "target": "roles_roles_controller_rolescontroller_findallpermissions",
-      "confidence_score": 1.0
+      "target": "roles_roles_controller_rolescontroller_findallpermissions"
     },
     {
       "relation": "method",
@@ -8330,9 +8812,9 @@
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L53",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_controller_rolescontroller",
-      "target": "roles_roles_controller_rolescontroller_remove",
-      "confidence_score": 1.0
+      "target": "roles_roles_controller_rolescontroller_remove"
     },
     {
       "relation": "method",
@@ -8340,9 +8822,9 @@
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L44",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_controller_rolescontroller",
-      "target": "roles_roles_controller_rolescontroller_update",
-      "confidence_score": 1.0
+      "target": "roles_roles_controller_rolescontroller_update"
     },
     {
       "relation": "imports",
@@ -8351,9 +8833,9 @@
       "source_file": "backend/src/roles/roles.module.ts",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_module",
-      "target": "roles_roles_controller_rolescontroller",
-      "confidence_score": 1.0
+      "target": "roles_roles_controller_rolescontroller"
     },
     {
       "relation": "references",
@@ -8362,9 +8844,9 @@
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_controller_rolescontroller_constructor",
-      "target": "roles_roles_service_rolesservice",
-      "confidence_score": 1.0
+      "target": "roles_roles_service_rolesservice"
     },
     {
       "relation": "references",
@@ -8373,9 +8855,9 @@
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L26",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_controller_rolescontroller_findall",
-      "target": "roles_roles_service_rolesummary",
-      "confidence_score": 1.0
+      "target": "roles_roles_service_rolesummary"
     },
     {
       "relation": "references",
@@ -8384,9 +8866,9 @@
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L32",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_controller_rolescontroller_findallpermissions",
-      "target": "roles_roles_service_rolepermissionsummary",
-      "confidence_score": 1.0
+      "target": "roles_roles_service_rolepermissionsummary"
     },
     {
       "relation": "references",
@@ -8395,9 +8877,9 @@
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L38",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_controller_rolescontroller_create",
-      "target": "roles_roles_service_rolesummary",
-      "confidence_score": 1.0
+      "target": "roles_roles_service_rolesummary"
     },
     {
       "relation": "references",
@@ -8406,9 +8888,9 @@
       "source_file": "backend/src/roles/roles.controller.ts",
       "source_location": "L44",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_controller_rolescontroller_update",
-      "target": "roles_roles_service_rolesummary",
-      "confidence_score": 1.0
+      "target": "roles_roles_service_rolesummary"
     },
     {
       "relation": "imports",
@@ -8417,9 +8899,9 @@
       "source_file": "backend/src/roles/roles.module.ts",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_module",
-      "target": "entities_permission_entity_permissionentity",
-      "confidence_score": 1.0
+      "target": "entities_permission_entity_permissionentity"
     },
     {
       "relation": "imports",
@@ -8428,9 +8910,9 @@
       "source_file": "backend/src/roles/roles.module.ts",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_module",
-      "target": "entities_role_entity_roleentity",
-      "confidence_score": 1.0
+      "target": "entities_role_entity_roleentity"
     },
     {
       "relation": "imports",
@@ -8439,9 +8921,9 @@
       "source_file": "backend/src/roles/roles.module.ts",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_module",
-      "target": "entities_user_entity_userentity",
-      "confidence_score": 1.0
+      "target": "entities_user_entity_userentity"
     },
     {
       "relation": "contains",
@@ -8449,9 +8931,9 @@
       "source_file": "backend/src/roles/roles.module.ts",
       "source_location": "L17",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_module",
-      "target": "roles_roles_module_rolesmodule",
-      "confidence_score": 1.0
+      "target": "roles_roles_module_rolesmodule"
     },
     {
       "relation": "imports_from",
@@ -8460,9 +8942,9 @@
       "source_file": "backend/src/roles/roles.module.ts",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_module",
-      "target": "roles_roles_service",
-      "confidence_score": 1.0
+      "target": "roles_roles_service"
     },
     {
       "relation": "imports",
@@ -8471,9 +8953,9 @@
       "source_file": "backend/src/roles/roles.module.ts",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_module",
-      "target": "roles_roles_service_rolesservice",
-      "confidence_score": 1.0
+      "target": "roles_roles_service_rolesservice"
     },
     {
       "relation": "imports",
@@ -8482,9 +8964,9 @@
       "source_file": "backend/src/roles/roles.service.spec.ts",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service_spec",
-      "target": "entities_permission_entity_permissionentity",
-      "confidence_score": 1.0
+      "target": "entities_permission_entity_permissionentity"
     },
     {
       "relation": "imports",
@@ -8493,9 +8975,9 @@
       "source_file": "backend/src/roles/roles.service.spec.ts",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service_spec",
-      "target": "entities_role_entity_roleentity",
-      "confidence_score": 1.0
+      "target": "entities_role_entity_roleentity"
     },
     {
       "relation": "imports",
@@ -8504,9 +8986,9 @@
       "source_file": "backend/src/roles/roles.service.spec.ts",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service_spec",
-      "target": "entities_user_entity_userentity",
-      "confidence_score": 1.0
+      "target": "entities_user_entity_userentity"
     },
     {
       "relation": "imports_from",
@@ -8515,9 +8997,9 @@
       "source_file": "backend/src/roles/roles.service.spec.ts",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service_spec",
-      "target": "roles_roles_service",
-      "confidence_score": 1.0
+      "target": "roles_roles_service"
     },
     {
       "relation": "imports",
@@ -8526,9 +9008,9 @@
       "source_file": "backend/src/roles/roles.service.spec.ts",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service_spec",
-      "target": "roles_roles_service_rolesservice",
-      "confidence_score": 1.0
+      "target": "roles_roles_service_rolesservice"
     },
     {
       "relation": "contains",
@@ -8536,9 +9018,9 @@
       "source_file": "backend/src/roles/roles.service.spec.ts",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service_spec",
-      "target": "roles_roles_service_spec_createmocks",
-      "confidence_score": 1.0
+      "target": "roles_roles_service_spec_createmocks"
     },
     {
       "relation": "imports",
@@ -8547,9 +9029,9 @@
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L13",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service",
-      "target": "entities_permission_entity_permissionentity",
-      "confidence_score": 1.0
+      "target": "entities_permission_entity_permissionentity"
     },
     {
       "relation": "imports",
@@ -8558,9 +9040,9 @@
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service",
-      "target": "entities_role_entity_roleentity",
-      "confidence_score": 1.0
+      "target": "entities_role_entity_roleentity"
     },
     {
       "relation": "imports",
@@ -8569,9 +9051,9 @@
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service",
-      "target": "entities_user_entity_userentity",
-      "confidence_score": 1.0
+      "target": "entities_user_entity_userentity"
     },
     {
       "relation": "contains",
@@ -8579,9 +9061,9 @@
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service",
-      "target": "roles_roles_service_rolepermissionsummary",
-      "confidence_score": 1.0
+      "target": "roles_roles_service_rolepermissionsummary"
     },
     {
       "relation": "contains",
@@ -8589,9 +9071,9 @@
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L34",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service",
-      "target": "roles_roles_service_rolesservice",
-      "confidence_score": 1.0
+      "target": "roles_roles_service_rolesservice"
     },
     {
       "relation": "contains",
@@ -8599,9 +9081,9 @@
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service",
-      "target": "roles_roles_service_rolesummary",
-      "confidence_score": 1.0
+      "target": "roles_roles_service_rolesummary"
     },
     {
       "relation": "contains",
@@ -8609,9 +9091,9 @@
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L31",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service",
-      "target": "roles_roles_service_system_roles",
-      "confidence_score": 1.0
+      "target": "roles_roles_service_system_roles"
     },
     {
       "relation": "method",
@@ -8619,9 +9101,9 @@
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L35",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service_rolesservice",
-      "target": "roles_roles_service_rolesservice_constructor",
-      "confidence_score": 1.0
+      "target": "roles_roles_service_rolesservice_constructor"
     },
     {
       "relation": "method",
@@ -8629,9 +9111,9 @@
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L78",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service_rolesservice",
-      "target": "roles_roles_service_rolesservice_createrole",
-      "confidence_score": 1.0
+      "target": "roles_roles_service_rolesservice_createrole"
     },
     {
       "relation": "method",
@@ -8639,9 +9121,9 @@
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L134",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service_rolesservice",
-      "target": "roles_roles_service_rolesservice_deleterole",
-      "confidence_score": 1.0
+      "target": "roles_roles_service_rolesservice_deleterole"
     },
     {
       "relation": "method",
@@ -8649,9 +9131,9 @@
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L67",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service_rolesservice",
-      "target": "roles_roles_service_rolesservice_findallpermissions",
-      "confidence_score": 1.0
+      "target": "roles_roles_service_rolesservice_findallpermissions"
     },
     {
       "relation": "method",
@@ -8659,9 +9141,9 @@
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L44",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service_rolesservice",
-      "target": "roles_roles_service_rolesservice_findallroles",
-      "confidence_score": 1.0
+      "target": "roles_roles_service_rolesservice_findallroles"
     },
     {
       "relation": "method",
@@ -8669,9 +9151,9 @@
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L159",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service_rolesservice",
-      "target": "roles_roles_service_rolesservice_resolvepermissions",
-      "confidence_score": 1.0
+      "target": "roles_roles_service_rolesservice_resolvepermissions"
     },
     {
       "relation": "method",
@@ -8679,9 +9161,9 @@
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L175",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service_rolesservice",
-      "target": "roles_roles_service_rolesservice_tosummary",
-      "confidence_score": 1.0
+      "target": "roles_roles_service_rolesservice_tosummary"
     },
     {
       "relation": "method",
@@ -8689,9 +9171,9 @@
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L103",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service_rolesservice",
-      "target": "roles_roles_service_rolesservice_updaterole",
-      "confidence_score": 1.0
+      "target": "roles_roles_service_rolesservice_updaterole"
     },
     {
       "relation": "calls",
@@ -8700,9 +9182,9 @@
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L92",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service_rolesservice_createrole",
-      "target": "roles_roles_service_rolesservice_resolvepermissions",
-      "confidence_score": 1.0
+      "target": "roles_roles_service_rolesservice_resolvepermissions"
     },
     {
       "relation": "calls",
@@ -8711,9 +9193,9 @@
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L100",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service_rolesservice_createrole",
-      "target": "roles_roles_service_rolesservice_tosummary",
-      "confidence_score": 1.0
+      "target": "roles_roles_service_rolesservice_tosummary"
     },
     {
       "relation": "calls",
@@ -8722,9 +9204,9 @@
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L123",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service_rolesservice_updaterole",
-      "target": "roles_roles_service_rolesservice_resolvepermissions",
-      "confidence_score": 1.0
+      "target": "roles_roles_service_rolesservice_resolvepermissions"
     },
     {
       "relation": "calls",
@@ -8733,9 +9215,9 @@
       "source_file": "backend/src/roles/roles.service.ts",
       "source_location": "L131",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "roles_roles_service_rolesservice_updaterole",
-      "target": "roles_roles_service_rolesservice_tosummary",
-      "confidence_score": 1.0
+      "target": "roles_roles_service_rolesservice_tosummary"
     },
     {
       "relation": "imports_from",
@@ -8849,9 +9331,9 @@
       "source_file": "frontend/src/app/core/models/role.models.ts",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "models_role_models",
-      "target": "models_role_models_createrolerequest",
-      "confidence_score": 1.0
+      "target": "models_role_models_createrolerequest"
     },
     {
       "relation": "contains",
@@ -8859,9 +9341,9 @@
       "source_file": "frontend/src/app/core/models/role.models.ts",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "models_role_models",
-      "target": "models_role_models_rolepermissionitem",
-      "confidence_score": 1.0
+      "target": "models_role_models_rolepermissionitem"
     },
     {
       "relation": "contains",
@@ -8869,9 +9351,9 @@
       "source_file": "frontend/src/app/core/models/role.models.ts",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "models_role_models",
-      "target": "models_role_models_rolesummary",
-      "confidence_score": 1.0
+      "target": "models_role_models_rolesummary"
     },
     {
       "relation": "contains",
@@ -8879,9 +9361,9 @@
       "source_file": "frontend/src/app/core/models/role.models.ts",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "models_role_models",
-      "target": "models_role_models_updaterolerequest",
-      "confidence_score": 1.0
+      "target": "models_role_models_updaterolerequest"
     },
     {
       "relation": "imports_from",
@@ -8890,9 +9372,9 @@
       "source_file": "frontend/src/app/home/shared/role-form/role-form.component.ts",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "role_form_role_form_component",
-      "target": "models_role_models",
-      "confidence_score": 1.0
+      "target": "models_role_models"
     },
     {
       "relation": "imports_from",
@@ -8901,9 +9383,9 @@
       "source_file": "frontend/src/app/core/services/roles.service.ts",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "services_roles_service",
-      "target": "models_role_models",
-      "confidence_score": 1.0
+      "target": "models_role_models"
     },
     {
       "relation": "imports_from",
@@ -8912,9 +9394,9 @@
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "state_home_dashboard_state_service",
-      "target": "models_role_models",
-      "confidence_score": 1.0
+      "target": "models_role_models"
     },
     {
       "relation": "imports",
@@ -8923,9 +9405,9 @@
       "source_file": "frontend/src/app/home/shared/role-form/role-form.component.ts",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "role_form_role_form_component",
-      "target": "models_role_models_rolepermissionitem",
-      "confidence_score": 1.0
+      "target": "models_role_models_rolepermissionitem"
     },
     {
       "relation": "imports",
@@ -8934,9 +9416,9 @@
       "source_file": "frontend/src/app/core/services/roles.service.ts",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "services_roles_service",
-      "target": "models_role_models_rolepermissionitem",
-      "confidence_score": 1.0
+      "target": "models_role_models_rolepermissionitem"
     },
     {
       "relation": "references",
@@ -8945,9 +9427,9 @@
       "source_file": "frontend/src/app/core/services/roles.service.ts",
       "source_location": "L34",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "services_roles_service_rolesservice_loadpermissions",
-      "target": "models_role_models_rolepermissionitem",
-      "confidence_score": 1.0
+      "target": "models_role_models_rolepermissionitem"
     },
     {
       "relation": "imports",
@@ -8956,9 +9438,9 @@
       "source_file": "frontend/src/app/home/shared/role-form/role-form.component.ts",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "role_form_role_form_component",
-      "target": "models_role_models_rolesummary",
-      "confidence_score": 1.0
+      "target": "models_role_models_rolesummary"
     },
     {
       "relation": "imports",
@@ -8967,9 +9449,9 @@
       "source_file": "frontend/src/app/core/services/roles.service.ts",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "services_roles_service",
-      "target": "models_role_models_rolesummary",
-      "confidence_score": 1.0
+      "target": "models_role_models_rolesummary"
     },
     {
       "relation": "references",
@@ -8978,9 +9460,9 @@
       "source_file": "frontend/src/app/core/services/roles.service.ts",
       "source_location": "L42",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "services_roles_service_rolesservice_create",
-      "target": "models_role_models_rolesummary",
-      "confidence_score": 1.0
+      "target": "models_role_models_rolesummary"
     },
     {
       "relation": "references",
@@ -8989,9 +9471,9 @@
       "source_file": "frontend/src/app/core/services/roles.service.ts",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "services_roles_service_rolesservice_loadall",
-      "target": "models_role_models_rolesummary",
-      "confidence_score": 1.0
+      "target": "models_role_models_rolesummary"
     },
     {
       "relation": "references",
@@ -9000,9 +9482,9 @@
       "source_file": "frontend/src/app/core/services/roles.service.ts",
       "source_location": "L56",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "services_roles_service_rolesservice_update",
-      "target": "models_role_models_rolesummary",
-      "confidence_score": 1.0
+      "target": "models_role_models_rolesummary"
     },
     {
       "relation": "imports",
@@ -9011,9 +9493,9 @@
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "state_home_dashboard_state_service",
-      "target": "models_role_models_rolesummary",
-      "confidence_score": 1.0
+      "target": "models_role_models_rolesummary"
     },
     {
       "relation": "references",
@@ -9022,9 +9504,9 @@
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L644",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "state_home_dashboard_state_service_homedashboardstateservice_deleterole",
-      "target": "models_role_models_rolesummary",
-      "confidence_score": 1.0
+      "target": "models_role_models_rolesummary"
     },
     {
       "relation": "references",
@@ -9033,9 +9515,9 @@
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L588",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "state_home_dashboard_state_service_homedashboardstateservice_openeditrole",
-      "target": "models_role_models_rolesummary",
-      "confidence_score": 1.0
+      "target": "models_role_models_rolesummary"
     },
     {
       "relation": "imports",
@@ -9044,9 +9526,9 @@
       "source_file": "frontend/src/app/home/shared/role-form/role-form.component.ts",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "role_form_role_form_component",
-      "target": "models_role_models_createrolerequest",
-      "confidence_score": 1.0
+      "target": "models_role_models_createrolerequest"
     },
     {
       "relation": "imports",
@@ -9055,9 +9537,9 @@
       "source_file": "frontend/src/app/core/services/roles.service.ts",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "services_roles_service",
-      "target": "models_role_models_createrolerequest",
-      "confidence_score": 1.0
+      "target": "models_role_models_createrolerequest"
     },
     {
       "relation": "references",
@@ -9066,9 +9548,9 @@
       "source_file": "frontend/src/app/core/services/roles.service.ts",
       "source_location": "L42",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "services_roles_service_rolesservice_create",
-      "target": "models_role_models_createrolerequest",
-      "confidence_score": 1.0
+      "target": "models_role_models_createrolerequest"
     },
     {
       "relation": "imports",
@@ -9077,9 +9559,9 @@
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "state_home_dashboard_state_service",
-      "target": "models_role_models_createrolerequest",
-      "confidence_score": 1.0
+      "target": "models_role_models_createrolerequest"
     },
     {
       "relation": "references",
@@ -9088,9 +9570,9 @@
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L605",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "state_home_dashboard_state_service_homedashboardstateservice_createrole",
-      "target": "models_role_models_createrolerequest",
-      "confidence_score": 1.0
+      "target": "models_role_models_createrolerequest"
     },
     {
       "relation": "imports",
@@ -9099,9 +9581,9 @@
       "source_file": "frontend/src/app/home/shared/role-form/role-form.component.ts",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "role_form_role_form_component",
-      "target": "models_role_models_updaterolerequest",
-      "confidence_score": 1.0
+      "target": "models_role_models_updaterolerequest"
     },
     {
       "relation": "imports",
@@ -9110,9 +9592,9 @@
       "source_file": "frontend/src/app/core/services/roles.service.ts",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "services_roles_service",
-      "target": "models_role_models_updaterolerequest",
-      "confidence_score": 1.0
+      "target": "models_role_models_updaterolerequest"
     },
     {
       "relation": "references",
@@ -9121,9 +9603,9 @@
       "source_file": "frontend/src/app/core/services/roles.service.ts",
       "source_location": "L56",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "services_roles_service_rolesservice_update",
-      "target": "models_role_models_updaterolerequest",
-      "confidence_score": 1.0
+      "target": "models_role_models_updaterolerequest"
     },
     {
       "relation": "imports",
@@ -9132,9 +9614,9 @@
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "state_home_dashboard_state_service",
-      "target": "models_role_models_updaterolerequest",
-      "confidence_score": 1.0
+      "target": "models_role_models_updaterolerequest"
     },
     {
       "relation": "references",
@@ -9143,9 +9625,9 @@
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L622",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "state_home_dashboard_state_service_homedashboardstateservice_updaterole",
-      "target": "models_role_models_updaterolerequest",
-      "confidence_score": 1.0
+      "target": "models_role_models_updaterolerequest"
     },
     {
       "relation": "imports_from",
@@ -9386,9 +9868,9 @@
       "source_file": "frontend/src/app/core/services/auth.service.ts",
       "source_location": "L139",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "services_auth_service_authservice",
-      "target": "services_auth_service_authservice_readskippedflag",
-      "confidence_score": 1.0
+      "target": "services_auth_service_authservice_readskippedflag"
     },
     {
       "relation": "method",
@@ -9416,9 +9898,9 @@
       "source_file": "frontend/src/app/core/services/auth.service.ts",
       "source_location": "L132",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "services_auth_service_authservice",
-      "target": "services_auth_service_authservice_resetpasswordpromptskip",
-      "confidence_score": 1.0
+      "target": "services_auth_service_authservice_resetpasswordpromptskip"
     },
     {
       "relation": "method",
@@ -9426,9 +9908,9 @@
       "source_file": "frontend/src/app/core/services/auth.service.ts",
       "source_location": "L117",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "services_auth_service_authservice",
-      "target": "services_auth_service_authservice_skippasswordchange",
-      "confidence_score": 1.0
+      "target": "services_auth_service_authservice_skippasswordchange"
     },
     {
       "relation": "imports",
@@ -9503,9 +9985,9 @@
       "source_file": "frontend/src/app/core/services/auth.service.ts",
       "source_location": "L126",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "services_auth_service_authservice_clearsession",
-      "target": "services_auth_service_authservice_resetpasswordpromptskip",
-      "confidence_score": 1.0
+      "target": "services_auth_service_authservice_resetpasswordpromptskip"
     },
     {
       "relation": "calls",
@@ -9547,9 +10029,9 @@
       "source_file": "frontend/src/app/core/services/roles.service.ts",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "services_roles_service",
-      "target": "environments_environment_environment",
-      "confidence_score": 1.0
+      "target": "environments_environment_environment"
     },
     {
       "relation": "contains",
@@ -9557,9 +10039,9 @@
       "source_file": "frontend/src/app/core/services/roles.service.ts",
       "source_location": "L13",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "services_roles_service",
-      "target": "services_roles_service_rolesservice",
-      "confidence_score": 1.0
+      "target": "services_roles_service_rolesservice"
     },
     {
       "relation": "imports_from",
@@ -9568,9 +10050,9 @@
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "state_home_dashboard_state_service",
-      "target": "services_roles_service",
-      "confidence_score": 1.0
+      "target": "services_roles_service"
     },
     {
       "relation": "method",
@@ -9578,9 +10060,9 @@
       "source_file": "frontend/src/app/core/services/roles.service.ts",
       "source_location": "L42",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "services_roles_service_rolesservice",
-      "target": "services_roles_service_rolesservice_create",
-      "confidence_score": 1.0
+      "target": "services_roles_service_rolesservice_create"
     },
     {
       "relation": "method",
@@ -9588,9 +10070,9 @@
       "source_file": "frontend/src/app/core/services/roles.service.ts",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "services_roles_service_rolesservice",
-      "target": "services_roles_service_rolesservice_loadall",
-      "confidence_score": 1.0
+      "target": "services_roles_service_rolesservice_loadall"
     },
     {
       "relation": "method",
@@ -9598,9 +10080,9 @@
       "source_file": "frontend/src/app/core/services/roles.service.ts",
       "source_location": "L34",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "services_roles_service_rolesservice",
-      "target": "services_roles_service_rolesservice_loadpermissions",
-      "confidence_score": 1.0
+      "target": "services_roles_service_rolesservice_loadpermissions"
     },
     {
       "relation": "method",
@@ -9608,9 +10090,9 @@
       "source_file": "frontend/src/app/core/services/roles.service.ts",
       "source_location": "L72",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "services_roles_service_rolesservice",
-      "target": "services_roles_service_rolesservice_remove",
-      "confidence_score": 1.0
+      "target": "services_roles_service_rolesservice_remove"
     },
     {
       "relation": "method",
@@ -9618,9 +10100,9 @@
       "source_file": "frontend/src/app/core/services/roles.service.ts",
       "source_location": "L56",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "services_roles_service_rolesservice",
-      "target": "services_roles_service_rolesservice_update",
-      "confidence_score": 1.0
+      "target": "services_roles_service_rolesservice_update"
     },
     {
       "relation": "imports",
@@ -9629,9 +10111,9 @@
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "state_home_dashboard_state_service",
-      "target": "services_roles_service_rolesservice",
-      "confidence_score": 1.0
+      "target": "services_roles_service_rolesservice"
     },
     {
       "relation": "imports_from",
@@ -9782,9 +10264,9 @@
       "source_file": "frontend/src/app/home/desktop/home-desktop.component.ts",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "desktop_home_desktop_component",
-      "target": "role_form_role_form_component",
-      "confidence_score": 1.0
+      "target": "role_form_role_form_component"
     },
     {
       "relation": "imports",
@@ -9793,9 +10275,9 @@
       "source_file": "frontend/src/app/home/desktop/home-desktop.component.ts",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "desktop_home_desktop_component",
-      "target": "role_form_role_form_component_roleformcomponent",
-      "confidence_score": 1.0
+      "target": "role_form_role_form_component_roleformcomponent"
     },
     {
       "relation": "imports_from",
@@ -10256,9 +10738,9 @@
       "source_file": "frontend/src/app/home/mobile/home-mobile.component.ts",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_home_mobile_component",
-      "target": "role_form_role_form_component",
-      "confidence_score": 1.0
+      "target": "role_form_role_form_component"
     },
     {
       "relation": "imports",
@@ -10267,9 +10749,9 @@
       "source_file": "frontend/src/app/home/mobile/home-mobile.component.ts",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_home_mobile_component",
-      "target": "role_form_role_form_component_roleformcomponent",
-      "confidence_score": 1.0
+      "target": "role_form_role_form_component_roleformcomponent"
     },
     {
       "relation": "imports_from",
@@ -10384,9 +10866,9 @@
       "source_file": "frontend/src/app/home/mobile/home-mobile.component.ts",
       "source_location": "L184",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_home_mobile_component_homemobilecomponent",
-      "target": "mobile_home_mobile_component_homemobilecomponent_onrolecardaction",
-      "confidence_score": 1.0
+      "target": "mobile_home_mobile_component_homemobilecomponent_onrolecardaction"
     },
     {
       "relation": "method",
@@ -10499,9 +10981,9 @@
       "source_file": "frontend/src/app/home/shared/role-form/role-form.component.ts",
       "source_location": "L157",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "role_form_role_form_component",
-      "target": "role_form_role_form_component_roleformcomponent",
-      "confidence_score": 1.0
+      "target": "role_form_role_form_component_roleformcomponent"
     },
     {
       "relation": "method",
@@ -10509,9 +10991,9 @@
       "source_file": "frontend/src/app/home/shared/role-form/role-form.component.ts",
       "source_location": "L184",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "role_form_role_form_component_roleformcomponent",
-      "target": "role_form_role_form_component_roleformcomponent_constructor",
-      "confidence_score": 1.0
+      "target": "role_form_role_form_component_roleformcomponent_constructor"
     },
     {
       "relation": "method",
@@ -10519,9 +11001,9 @@
       "source_file": "frontend/src/app/home/shared/role-form/role-form.component.ts",
       "source_location": "L211",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "role_form_role_form_component_roleformcomponent",
-      "target": "role_form_role_form_component_roleformcomponent_ispermissionselected",
-      "confidence_score": 1.0
+      "target": "role_form_role_form_component_roleformcomponent_ispermissionselected"
     },
     {
       "relation": "method",
@@ -10529,9 +11011,9 @@
       "source_file": "frontend/src/app/home/shared/role-form/role-form.component.ts",
       "source_location": "L221",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "role_form_role_form_component_roleformcomponent",
-      "target": "role_form_role_form_component_roleformcomponent_submit",
-      "confidence_score": 1.0
+      "target": "role_form_role_form_component_roleformcomponent_submit"
     },
     {
       "relation": "method",
@@ -10539,9 +11021,9 @@
       "source_file": "frontend/src/app/home/shared/role-form/role-form.component.ts",
       "source_location": "L215",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "role_form_role_form_component_roleformcomponent",
-      "target": "role_form_role_form_component_roleformcomponent_togglepermission",
-      "confidence_score": 1.0
+      "target": "role_form_role_form_component_roleformcomponent_togglepermission"
     },
     {
       "relation": "imports_from",
@@ -10977,9 +11459,9 @@
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L599",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "state_home_dashboard_state_service_homedashboardstateservice",
-      "target": "state_home_dashboard_state_service_homedashboardstateservice_closeroledrawer",
-      "confidence_score": 1.0
+      "target": "state_home_dashboard_state_service_homedashboardstateservice_closeroledrawer"
     },
     {
       "relation": "method",
@@ -11037,9 +11519,9 @@
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L605",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "state_home_dashboard_state_service_homedashboardstateservice",
-      "target": "state_home_dashboard_state_service_homedashboardstateservice_createrole",
-      "confidence_score": 1.0
+      "target": "state_home_dashboard_state_service_homedashboardstateservice_createrole"
     },
     {
       "relation": "method",
@@ -11067,9 +11549,9 @@
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L644",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "state_home_dashboard_state_service_homedashboardstateservice",
-      "target": "state_home_dashboard_state_service_homedashboardstateservice_deleterole",
-      "confidence_score": 1.0
+      "target": "state_home_dashboard_state_service_homedashboardstateservice_deleterole"
     },
     {
       "relation": "method",
@@ -11107,9 +11589,9 @@
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L563",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "state_home_dashboard_state_service_homedashboardstateservice",
-      "target": "state_home_dashboard_state_service_homedashboardstateservice_loadroles",
-      "confidence_score": 1.0
+      "target": "state_home_dashboard_state_service_homedashboardstateservice_loadroles"
     },
     {
       "relation": "method",
@@ -11147,9 +11629,9 @@
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L577",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "state_home_dashboard_state_service_homedashboardstateservice",
-      "target": "state_home_dashboard_state_service_homedashboardstateservice_opencreaterole",
-      "confidence_score": 1.0
+      "target": "state_home_dashboard_state_service_homedashboardstateservice_opencreaterole"
     },
     {
       "relation": "method",
@@ -11177,9 +11659,9 @@
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L588",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "state_home_dashboard_state_service_homedashboardstateservice",
-      "target": "state_home_dashboard_state_service_homedashboardstateservice_openeditrole",
-      "confidence_score": 1.0
+      "target": "state_home_dashboard_state_service_homedashboardstateservice_openeditrole"
     },
     {
       "relation": "method",
@@ -11277,9 +11759,9 @@
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L622",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "state_home_dashboard_state_service_homedashboardstateservice",
-      "target": "state_home_dashboard_state_service_homedashboardstateservice_updaterole",
-      "confidence_score": 1.0
+      "target": "state_home_dashboard_state_service_homedashboardstateservice_updaterole"
     },
     {
       "relation": "method",
@@ -11330,9 +11812,9 @@
       "source_file": "frontend/src/app/home/state/home-dashboard-state.service.ts",
       "source_location": "L559",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "state_home_dashboard_state_service_homedashboardstateservice_setsection",
-      "target": "state_home_dashboard_state_service_homedashboardstateservice_loadroles",
-      "confidence_score": 1.0
+      "target": "state_home_dashboard_state_service_homedashboardstateservice_loadroles"
     },
     {
       "relation": "calls",
@@ -23234,5 +23716,5 @@
       "source_file": "frontend/src/app/home/home.component.html"
     }
   ],
-  "built_at_commit": "efbc4c442c8ffbc353e1b57e1cfe390b2121c128"
+  "built_at_commit": "ca72350f35c75093c22486d2c54d59a38986e17a"
 }
