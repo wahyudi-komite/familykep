@@ -17,6 +17,7 @@ import {
 } from '../models/auth.models';
 
 const USER_STORAGE_KEY = 'fv_auth_user';
+const SKIP_PASSWORD_PROMPT_KEY = 'fv_pw_prompt_skipped';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -26,6 +27,9 @@ export class AuthService {
   private readonly apiBaseUrl = environment.apiBaseUrl;
 
   private readonly userSignal = signal<AuthUser | null>(this.readStoredUser());
+  private readonly passwordPromptSkippedSignal = signal<boolean>(
+    this.readSkippedFlag(),
+  );
 
   readonly user = this.userSignal.asReadonly();
   readonly isAuthenticated = computed(() => Boolean(this.userSignal()));
@@ -35,13 +39,22 @@ export class AuthService {
   readonly mustChangePassword = computed(
     () => this.userSignal()?.cpasswd === 0,
   );
+  readonly passwordPromptSkipped = this.passwordPromptSkippedSignal.asReadonly();
+  readonly shouldPromptPasswordChange = computed(
+    () => this.mustChangePassword() && !this.passwordPromptSkippedSignal(),
+  );
 
   login(payload: LoginRequest): Observable<AuthUser> {
     return this.http
       .post<AuthUser>(`${this.apiBaseUrl}/auth/login`, payload, {
         withCredentials: true,
       })
-      .pipe(tap((user) => this.persistUser(user)));
+      .pipe(
+        tap((user) => {
+          this.resetPasswordPromptSkip();
+          this.persistUser(user);
+        }),
+      );
   }
 
   fetchMe(): Observable<AuthUser> {
@@ -101,11 +114,33 @@ export class AuthService {
       });
   }
 
+  skipPasswordChange(): void {
+    this.passwordPromptSkippedSignal.set(true);
+    if (isPlatformBrowser(this.platformId)) {
+      sessionStorage.setItem(SKIP_PASSWORD_PROMPT_KEY, '1');
+    }
+  }
+
   clearSession(): void {
     this.userSignal.set(null);
+    this.resetPasswordPromptSkip();
     if (isPlatformBrowser(this.platformId)) {
       localStorage.removeItem(USER_STORAGE_KEY);
     }
+  }
+
+  private resetPasswordPromptSkip(): void {
+    this.passwordPromptSkippedSignal.set(false);
+    if (isPlatformBrowser(this.platformId)) {
+      sessionStorage.removeItem(SKIP_PASSWORD_PROMPT_KEY);
+    }
+  }
+
+  private readSkippedFlag(): boolean {
+    if (!isPlatformBrowser(this.platformId)) {
+      return false;
+    }
+    return sessionStorage.getItem(SKIP_PASSWORD_PROMPT_KEY) === '1';
   }
 
   private finishLogout(redirectTo: string): void {

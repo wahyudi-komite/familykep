@@ -54,8 +54,9 @@ export class ChangePasswordComponent {
     });
   }
 
-  logout(): void {
-    this.authService.logout();
+  skip(): void {
+    this.authService.skipPasswordChange();
+    void this.router.navigateByUrl('/');
   }
 
   submit(): void {

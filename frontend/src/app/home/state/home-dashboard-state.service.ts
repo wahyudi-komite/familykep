@@ -3,6 +3,11 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BatchItem, BatchStatus, CreateBatchRequest } from '../../core/models/batch.models';
 import {
+  CreateRoleRequest,
+  RoleSummary,
+  UpdateRoleRequest,
+} from '../../core/models/role.models';
+import {
   CreateRundownRequest,
   CreateUserRequest,
   PlatformUserSummary,
@@ -14,6 +19,7 @@ import { AuthService } from '../../core/services/auth.service';
 import { BatchParticipantsService } from '../../core/services/batch-participants.service';
 import { BatchesService } from '../../core/services/batches.service';
 import { MeRundownService } from '../../core/services/me-rundown.service';
+import { RolesService } from '../../core/services/roles.service';
 import { RundownService } from '../../core/services/rundown.service';
 import { UsersService } from '../../core/services/users.service';
 import { AppIconName } from '../../shared/ui/icon/app-icon.component';
@@ -23,6 +29,7 @@ export type NavSectionId =
   | 'batch'
   | 'rundown'
   | 'users'
+  | 'roles'
   | 'akses'
   | 'keamanan'
   | 'akun';
@@ -69,6 +76,7 @@ export class HomeDashboardStateService {
   private readonly batchesService = inject(BatchesService);
   private readonly rundownService = inject(RundownService);
   private readonly batchParticipantsService = inject(BatchParticipantsService);
+  private readonly rolesService = inject(RolesService);
   private readonly usersService = inject(UsersService);
   private readonly meRundownService = inject(MeRundownService);
   private readonly router = inject(Router);
@@ -77,6 +85,9 @@ export class HomeDashboardStateService {
   readonly user = this.authService.user;
   readonly canManageBatches = computed(() =>
     this.authService.hasPermission('users.write'),
+  );
+  readonly canManageRoles = computed(() =>
+    this.authService.hasPermission('roles.write'),
   );
 
   readonly navItems = computed<NavItem[]>(() => {
@@ -105,8 +116,13 @@ export class HomeDashboardStateService {
           shortLabel: 'User',
           icon: 'users',
         },
+        {
+          id: 'roles',
+          label: 'Kelola Roles',
+          shortLabel: 'Roles',
+          icon: 'shield',
+        },
         { id: 'akses', label: 'Matriks Akses', shortLabel: 'Akses', icon: 'key' },
-        { id: 'keamanan', label: 'Keamanan', shortLabel: 'Aman', icon: 'shield' },
       );
     } else {
       items.push({
@@ -127,6 +143,45 @@ export class HomeDashboardStateService {
   });
 
   readonly activeSection = signal<NavSectionId>('beranda');
+  readonly adminMenuOpen = signal<boolean>(true);
+  readonly adminSheetOpen = signal<boolean>(false);
+  readonly isAdminSubSection = computed(() =>
+    ['batch', 'rundown', 'users', 'roles', 'akses'].includes(
+      this.activeSection(),
+    ),
+  );
+  readonly adminSubItems: NavItem[] = [
+    {
+      id: 'batch',
+      label: 'Batch',
+      shortLabel: 'Batch',
+      icon: 'layers',
+    },
+    {
+      id: 'rundown',
+      label: 'Rundown',
+      shortLabel: 'Rundown',
+      icon: 'calendar',
+    },
+    {
+      id: 'users',
+      label: 'User',
+      shortLabel: 'User',
+      icon: 'users',
+    },
+    {
+      id: 'roles',
+      label: 'Roles',
+      shortLabel: 'Roles',
+      icon: 'shield',
+    },
+    {
+      id: 'akses',
+      label: 'Matriks Akses',
+      shortLabel: 'Akses',
+      icon: 'key',
+    },
+  ];
   readonly selectedCategory = signal<string>('all');
   readonly searchQuery = signal<string>('');
   readonly selectedEntry = signal<AccessEntry | null>(null);
@@ -146,6 +201,29 @@ export class HomeDashboardStateService {
   readonly editingUser = signal<PlatformUserSummary | null>(null);
   readonly userError = signal<string | null>(null);
   readonly userFeedback = signal<string | null>(null);
+
+  // Role management state (admin)
+  readonly roles = this.rolesService.roles;
+  readonly rolePermissions = this.rolesService.permissions;
+  readonly rolesLoading = this.rolesService.loading;
+  readonly rolesSaving = this.rolesService.saving;
+  readonly roleSearchQuery = signal<string>('');
+  readonly roleDrawerOpen = signal<boolean>(false);
+  readonly editingRole = signal<RoleSummary | null>(null);
+  readonly roleError = signal<string | null>(null);
+  readonly roleFeedback = signal<string | null>(null);
+
+  readonly filteredRoles = computed<RoleSummary[]>(() => {
+    const query = this.roleSearchQuery().trim().toLowerCase();
+    return this.roles().filter((role) => {
+      if (!query) return true;
+      return (
+        role.name.toLowerCase().includes(query) ||
+        (role.description ?? '').toLowerCase().includes(query) ||
+        role.permissions.some((p) => p.name.toLowerCase().includes(query))
+      );
+    });
+  });
 
   readonly userRoleChips = computed<ChipItem[]>(() => {
     const all = this.users();
@@ -252,6 +330,7 @@ export class HomeDashboardStateService {
 
   // Participant personal rundown (/me/rundown)
   readonly meRundown = this.meRundownService.data;
+  readonly meBatch = computed(() => this.meRundown()?.batch ?? null);
   readonly meRundownLoading = this.meRundownService.loading;
   readonly meRundownError = signal<string | null>(null);
 
@@ -420,7 +499,11 @@ export class HomeDashboardStateService {
         const allowed = this.navItems().some((item) => item.id === tab);
         const resolved: NavSectionId = tab && allowed ? tab : 'beranda';
         this.activeSection.set(resolved);
-        if (resolved === 'batch') {
+        if (resolved === 'beranda') {
+          if (!this.meRundown()) {
+            this.loadMeRundown();
+          }
+        } else if (resolved === 'batch') {
           this.loadBatches();
         } else if (resolved === 'rundown') {
           if (this.canManageBatches()) {
@@ -433,6 +516,8 @@ export class HomeDashboardStateService {
           if (this.batches().length === 0) {
             this.loadBatches();
           }
+        } else if (resolved === 'roles' && this.canManageBatches()) {
+          this.loadRoles();
         }
       });
   }
@@ -442,6 +527,10 @@ export class HomeDashboardStateService {
     const target: NavSectionId = allowed ? section : 'beranda';
     this.activeSection.set(target);
     this.confirmDeleteBatchId.set(null);
+    this.adminSheetOpen.set(false);
+    if (['batch', 'rundown', 'users', 'roles', 'akses'].includes(target)) {
+      this.adminMenuOpen.set(true);
+    }
 
     void this.router.navigate([], {
       relativeTo: this.route,
@@ -449,7 +538,11 @@ export class HomeDashboardStateService {
       queryParamsHandling: 'merge',
     });
 
-    if (target === 'batch') {
+    if (target === 'beranda') {
+      if (!this.meRundown()) {
+        this.loadMeRundown();
+      }
+    } else if (target === 'batch') {
       this.loadBatches();
     } else if (target === 'rundown') {
       if (this.canManageBatches()) {
@@ -462,7 +555,107 @@ export class HomeDashboardStateService {
       if (this.batches().length === 0) {
         this.loadBatches();
       }
+    } else if (target === 'roles' && this.canManageBatches()) {
+      this.loadRoles();
     }
+  }
+
+  loadRoles(): void {
+    this.roleError.set(null);
+    this.rolesService.loadAll().subscribe({
+      error: (err: { error?: { message?: string } }) => {
+        this.roleError.set(
+          err?.error?.message ?? 'Gagal memuat daftar role.',
+        );
+      },
+    });
+    if (this.rolePermissions().length === 0) {
+      this.rolesService.loadPermissions().subscribe();
+    }
+  }
+
+  openCreateRole(): void {
+    if (!this.canManageRoles()) return;
+    this.roleError.set(null);
+    this.roleFeedback.set(null);
+    this.editingRole.set(null);
+    this.roleDrawerOpen.set(true);
+    if (this.rolePermissions().length === 0) {
+      this.rolesService.loadPermissions().subscribe();
+    }
+  }
+
+  openEditRole(role: RoleSummary): void {
+    if (!this.canManageBatches()) return;
+    this.roleError.set(null);
+    this.roleFeedback.set(null);
+    this.editingRole.set(role);
+    this.roleDrawerOpen.set(true);
+    if (this.rolePermissions().length === 0) {
+      this.rolesService.loadPermissions().subscribe();
+    }
+  }
+
+  closeRoleDrawer(): void {
+    this.roleDrawerOpen.set(false);
+    this.editingRole.set(null);
+    this.roleError.set(null);
+  }
+
+  createRole(payload: CreateRoleRequest): void {
+    this.roleError.set(null);
+    this.roleFeedback.set(null);
+    this.rolesService.create(payload).subscribe({
+      next: (created) => {
+        this.roleDrawerOpen.set(false);
+        this.roleFeedback.set(`Role "${created.name}" berhasil dibuat.`);
+      },
+      error: (err: { error?: { message?: string | string[] } }) => {
+        const msg = err?.error?.message;
+        this.roleError.set(
+          Array.isArray(msg) ? msg.join(', ') : (msg ?? 'Gagal membuat role.'),
+        );
+      },
+    });
+  }
+
+  updateRole(id: number, payload: UpdateRoleRequest): void {
+    this.roleError.set(null);
+    this.roleFeedback.set(null);
+    this.rolesService.update(id, payload).subscribe({
+      next: (updated) => {
+        this.roleDrawerOpen.set(false);
+        this.editingRole.set(null);
+        this.roleFeedback.set(
+          `Role "${updated.name}" dan permission berhasil diperbarui.`,
+        );
+      },
+      error: (err: { error?: { message?: string | string[] } }) => {
+        const msg = err?.error?.message;
+        this.roleError.set(
+          Array.isArray(msg)
+            ? msg.join(', ')
+            : (msg ?? 'Gagal memperbarui role.'),
+        );
+      },
+    });
+  }
+
+  deleteRole(role: RoleSummary): void {
+    this.roleError.set(null);
+    this.roleFeedback.set(null);
+    this.rolesService.remove(role.id).subscribe({
+      next: (res) => {
+        this.roleDrawerOpen.set(false);
+        this.editingRole.set(null);
+        this.roleFeedback.set(res.message);
+      },
+      error: (err: { error?: { message?: string } }) => {
+        this.roleError.set(
+          err?.error?.message ?? 'Gagal menghapus role.',
+        );
+      },
+    });
   }
 
   loadUsers(): void {

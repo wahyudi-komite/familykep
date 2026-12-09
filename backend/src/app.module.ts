@@ -11,6 +11,7 @@ import { JwtAuthGuard } from './auth/guards/jwt-auth.guard.js';
 import { PermissionsGuard } from './auth/guards/permissions.guard.js';
 import { validateEnvironment } from './config/env.validation.js';
 import { buildDatabaseOptions } from './database/database.config.js';
+import { RolesModule } from './roles/roles.module.js';
 import { UsersModule } from './users/users.module.js';
 import { createObserveModule } from '@nestjs/observe';
 
@@ -48,6 +49,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
         }),
     }),
     UsersModule,
+    RolesModule,
     AuthModule,
     BatchesModule,
   ],

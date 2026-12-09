@@ -13,6 +13,7 @@ import { AppIconComponent } from '../../shared/ui/icon/app-icon.component';
 import { BatchDetailTabsComponent } from '../shared/batch-detail-tabs/batch-detail-tabs.component';
 import { BatchFormComponent } from '../shared/batch-form/batch-form.component';
 import { RundownDisplayComponent } from '../shared/rundown-display/rundown-display.component';
+import { RoleFormComponent } from '../shared/role-form/role-form.component';
 import { UserFormComponent } from '../shared/user-form/user-form.component';
 import {
   HomeDashboardStateService,
@@ -32,6 +33,7 @@ import {
     MobileCardListComponent,
     MobileFabComponent,
     RundownDisplayComponent,
+    RoleFormComponent,
     UserFormComponent,
   ],
   templateUrl: './home-mobile.component.html',
@@ -60,6 +62,8 @@ export class HomeMobileComponent {
           : 'Rundown Saya';
       case 'users':
         return 'Kelola User';
+      case 'roles':
+        return 'Kelola Roles';
       case 'akses':
         return 'Matriks Akses';
       case 'keamanan':
@@ -103,6 +107,19 @@ export class HomeMobileComponent {
         .join(' · '),
       badge: item.isActive ? 'Aktif' : 'Nonaktif',
       meta: item.cpasswd === 0 ? 'Wajib ganti password saat login' : 'Password aktif',
+    })),
+  );
+
+  readonly roleCards = computed<MobileCardItem[]>(() =>
+    this.state.filteredRoles().map((role) => ({
+      id: String(role.id),
+      title: role.name.toUpperCase(),
+      subtitle: role.description || 'Tidak ada deskripsi.',
+      badge: `${role.userCount} user`,
+      meta:
+        role.permissions.length > 0
+          ? role.permissions.map((p) => p.name).join(', ')
+          : 'Belum ada permission',
     })),
   );
 
@@ -161,6 +178,13 @@ export class HomeMobileComponent {
     const found = this.state.users().find((u) => String(u.id) === item.id);
     if (found) {
       this.state.openEditUser(found);
+    }
+  }
+
+  onRoleCardAction(item: MobileCardItem): void {
+    const found = this.state.roles().find((r) => String(r.id) === item.id);
+    if (found) {
+      this.state.openEditRole(found);
     }
   }
 

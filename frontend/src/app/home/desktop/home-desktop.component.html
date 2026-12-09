@@ -6,56 +6,167 @@
   >
     <div>
       <!-- Brand + Collapse Toggle -->
-      <div class="flex h-12 items-center justify-between gap-2 px-1.5">
-        @if (!sidebarCollapsed()) {
-          <app-brand-mark />
-        }
+      <div
+        class="flex items-center border-b border-black/10 pb-3"
+        [class]="sidebarCollapsed() ? 'flex-col gap-2' : 'justify-between gap-2.5 px-1'"
+      >
+        <div class="flex min-w-0 items-center gap-2.5">
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-black/10 bg-[#F7F8F5] p-1">
+            <img
+              src="favicon.ico"
+              alt="Family Visit"
+              class="h-full w-full object-contain"
+            />
+          </div>
+          @if (!sidebarCollapsed()) {
+            <div class="min-w-0 leading-tight">
+              <span class="font-mono-tabular block text-[10px] font-bold uppercase tracking-[0.16em] text-[#D91E2A]">
+                DAIHATSU · ADM
+              </span>
+              <span class="block truncate text-[15px] font-extrabold tracking-tight text-[#14171A]">
+                Family Visit
+              </span>
+            </div>
+          }
+        </div>
+
         <button
           type="button"
-          class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-black/10 bg-[#F7F8F5] text-[#14171A] transition-colors hover:border-black/25 active:scale-[0.97]"
+          class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-black/10 bg-[#F7F8F5] text-[#5C636A] transition-colors hover:border-black/25 hover:text-[#14171A] active:scale-[0.97]"
           [attr.aria-label]="sidebarCollapsed() ? 'Perluas sidebar' : 'Ciutkan sidebar'"
+          [title]="sidebarCollapsed() ? 'Perluas sidebar' : 'Ciutkan sidebar'"
           (click)="toggleSidebar()"
         >
-          <app-icon name="panel-left" [size]="17" />
+          <app-icon name="panel-left" [size]="16" />
         </button>
       </div>
 
-      <!-- Navigation with Sliding Pill Indicator -->
-      <nav class="relative mt-6" aria-label="Navigasi utama">
-        <!-- Sliding Pill -->
-        <div
-          class="pointer-events-none absolute left-0 right-0 h-11 rounded-xl bg-[#14171A] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
-          [style.transform]="'translate3d(0, ' + activeNavIndex() * 48 + 'px, 0)'"
-          aria-hidden="true"
-        ></div>
-
+      <!-- Navigation -->
+      <nav class="relative mt-3.5" aria-label="Navigasi utama">
         <ul class="relative m-0 grid list-none gap-1 p-0">
-          @for (item of state.navItems(); track item.id) {
-            <li>
-              <button
-                type="button"
-                class="flex h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold transition-colors duration-200"
-                [class]="
-                  state.activeSection() === item.id
-                    ? 'text-white'
-                    : 'text-[#5C636A] hover:text-[#14171A]'
-                "
-                [title]="sidebarCollapsed() ? item.label : ''"
-                (click)="state.setSection(item.id)"
-              >
-                <span
-                  class="inline-flex shrink-0 items-center justify-center"
+          @if (state.canManageBatches()) {
+            @for (item of state.navItems(); track item.id) {
+              @if (item.id === 'batch') {
+                <li>
+                  <button
+                    type="button"
+                    class="flex h-11 w-full items-center justify-between gap-2 rounded-xl px-3 text-left text-sm font-semibold transition-colors duration-200"
+                    [class]="
+                      state.isAdminSubSection() && (!state.adminMenuOpen() || sidebarCollapsed())
+                        ? 'bg-[#14171A] text-white'
+                        : state.isAdminSubSection()
+                          ? 'bg-[#F7F8F5] text-[#14171A]'
+                          : 'text-[#5C636A] hover:text-[#14171A]'
+                    "
+                    [title]="sidebarCollapsed() ? 'Admin' : ''"
+                    (click)="state.adminMenuOpen.set(!state.adminMenuOpen())"
+                  >
+                    <span class="flex min-w-0 items-center gap-3">
+                      <span
+                        class="inline-flex shrink-0 items-center justify-center"
+                        [class]="state.isAdminSubSection() ? 'text-[#D91E2A]' : ''"
+                      >
+                        <app-icon name="sliders" [size]="18" />
+                      </span>
+                      @if (!sidebarCollapsed()) {
+                        <span class="truncate">Admin</span>
+                      }
+                    </span>
+                    @if (!sidebarCollapsed()) {
+                      <span
+                        class="inline-flex shrink-0 transition-transform duration-200"
+                        [class.rotate-90]="state.adminMenuOpen()"
+                      >
+                        <app-icon name="chevron-right" [size]="15" />
+                      </span>
+                    }
+                  </button>
+
+                  @if (state.adminMenuOpen() && !sidebarCollapsed()) {
+                    <ul class="ml-4 mt-1 grid list-none gap-1 border-l border-black/10 p-0 pl-2.5">
+                      @for (sub of state.adminSubItems; track sub.id) {
+                        <li>
+                          <button
+                            type="button"
+                            class="flex h-10 w-full items-center gap-2.5 rounded-xl px-3 text-left text-xs font-semibold transition-colors duration-200"
+                            [class]="
+                              state.activeSection() === sub.id
+                                ? 'bg-[#14171A] text-white'
+                                : 'text-[#5C636A] hover:bg-[#F7F8F5] hover:text-[#14171A]'
+                            "
+                            (click)="state.setSection(sub.id)"
+                          >
+                            <span
+                              class="inline-flex shrink-0 items-center justify-center"
+                              [class]="
+                                state.activeSection() === sub.id ? 'text-[#D91E2A]' : ''
+                              "
+                            >
+                              <app-icon [name]="sub.icon" [size]="16" />
+                            </span>
+                            <span class="truncate">{{ sub.label }}</span>
+                          </button>
+                        </li>
+                      }
+                    </ul>
+                  }
+                </li>
+              } @else if (item.id !== 'rundown' && item.id !== 'users' && item.id !== 'roles' && item.id !== 'akses') {
+                <li>
+                  <button
+                    type="button"
+                    class="flex h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold transition-colors duration-200"
+                    [class]="
+                      state.activeSection() === item.id
+                        ? 'bg-[#14171A] text-white'
+                        : 'text-[#5C636A] hover:text-[#14171A]'
+                    "
+                    [title]="sidebarCollapsed() ? item.label : ''"
+                    (click)="state.setSection(item.id)"
+                  >
+                    <span
+                      class="inline-flex shrink-0 items-center justify-center"
+                      [class]="
+                        state.activeSection() === item.id ? 'text-[#D91E2A]' : ''
+                      "
+                    >
+                      <app-icon [name]="item.icon" [size]="18" />
+                    </span>
+                    @if (!sidebarCollapsed()) {
+                      <span class="truncate">{{ item.label }}</span>
+                    }
+                  </button>
+                </li>
+              }
+            }
+          } @else {
+            @for (item of state.navItems(); track item.id) {
+              <li>
+                <button
+                  type="button"
+                  class="flex h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold transition-colors duration-200"
                   [class]="
-                    state.activeSection() === item.id ? 'text-[#D91E2A]' : ''
+                    state.activeSection() === item.id
+                      ? 'bg-[#14171A] text-white'
+                      : 'text-[#5C636A] hover:text-[#14171A]'
                   "
+                  [title]="sidebarCollapsed() ? item.label : ''"
+                  (click)="state.setSection(item.id)"
                 >
-                  <app-icon [name]="item.icon" [size]="18" />
-                </span>
-                @if (!sidebarCollapsed()) {
-                  <span class="truncate">{{ item.label }}</span>
-                }
-              </button>
-            </li>
+                  <span
+                    class="inline-flex shrink-0 items-center justify-center"
+                    [class]="
+                      state.activeSection() === item.id ? 'text-[#D91E2A]' : ''
+                    "
+                  >
+                    <app-icon [name]="item.icon" [size]="18" />
+                  </span>
+                  @if (!sidebarCollapsed()) {
+                    <span class="truncate">{{ item.label }}</span>
+                  }
+                </button>
+              </li>
+            }
           }
         </ul>
       </nav>
@@ -164,11 +275,11 @@
                 </span>
               </div>
 
-              <div class="mt-4 overflow-hidden rounded-xl border border-black/10 bg-[#F7F8F5]">
+              <div class="mt-4 aspect-video w-full overflow-hidden rounded-xl border border-black/10 bg-[#F7F8F5]">
                 <img
                   src="images/family-visit-banner.jpg"
                   alt="Family Visit ADM Engine Plant Daihatsu"
-                  class="h-44 w-full object-cover object-center"
+                  class="h-full w-full object-cover"
                 />
               </div>
 
@@ -263,18 +374,37 @@
               {{ user().role.description || 'Role aktif untuk sesi saat ini.' }}
             </p>
 
-            <div class="mt-5 flex items-center justify-between border-t border-black/10 pt-4">
-              <span class="text-xs font-semibold text-[#5C636A]">Kredensial</span>
-              <span
-                class="font-mono-tabular rounded-full px-2.5 py-1 text-[11px] font-bold"
-                [class]="
-                  user().cpasswd === 0
-                    ? 'bg-[#D91E2A]/15 text-[#D91E2A]'
-                    : 'bg-black/5 text-[#14171A]'
-                "
-              >
-                {{ user().cpasswd === 0 ? 'DEFAULT PASSWORD' : 'PASSWORD OK' }}
-              </span>
+            <div class="mt-5 grid gap-3 border-t border-black/10 pt-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-[#5C636A]">Batch Terdaftar</span>
+                @if (state.meBatch(); as batch) {
+                  <button
+                    type="button"
+                    class="font-mono-tabular rounded-full border border-[#3E9A2B]/30 bg-[#3E9A2B]/10 px-2.5 py-1 text-[11px] font-bold text-[#2E7A1F] transition-colors hover:bg-[#3E9A2B]/20"
+                    (click)="state.setSection('rundown')"
+                  >
+                    {{ batch.code }}
+                  </button>
+                } @else {
+                  <span class="font-mono-tabular rounded-full bg-black/5 px-2.5 py-1 text-[11px] font-semibold text-[#5C636A]">
+                    {{ state.meRundownLoading() ? 'MEMUAT...' : 'BELUM TERDAFTAR' }}
+                  </span>
+                }
+              </div>
+
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-[#5C636A]">Kredensial</span>
+                <span
+                  class="font-mono-tabular rounded-full px-2.5 py-1 text-[11px] font-bold"
+                  [class]="
+                    user().cpasswd === 0
+                      ? 'bg-[#D91E2A]/15 text-[#D91E2A]'
+                      : 'bg-black/5 text-[#14171A]'
+                  "
+                >
+                  {{ user().cpasswd === 0 ? 'DEFAULT PASSWORD' : 'PASSWORD OK' }}
+                </span>
+              </div>
             </div>
           </article>
 
@@ -329,11 +459,36 @@
                 <button
                   type="button"
                   class="font-mono-tabular text-xs font-semibold text-[#B3121D] hover:underline"
-                  (click)="state.setSection('batch')"
+                  (click)="state.setSection(state.meBatch() ? 'rundown' : 'batch')"
                 >
-                  Lihat Jadwal →
+                  {{ state.meBatch() ? 'Lihat Rundown →' : 'Lihat Jadwal →' }}
                 </button>
               </div>
+
+              @if (state.meBatch(); as batch) {
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#3E9A2B]/30 bg-[#3E9A2B]/10 px-4 py-3">
+                  <div>
+                    <p class="font-mono-tabular text-[10px] font-bold uppercase tracking-wider text-[#2E7A1F]">
+                      Batch Terdaftar · {{ batch.code }}
+                    </p>
+                    <p class="mt-0.5 text-sm font-bold text-[#14171A]">
+                      {{ batch.name }}
+                    </p>
+                  </div>
+                  <div class="text-right">
+                    <p class="font-mono-tabular text-xs font-bold text-[#14171A]">
+                      {{ batch.visitDate | date: 'dd MMM yyyy' }} · {{ batch.startTime }}–{{ batch.endTime }} WIB
+                    </p>
+                    <p class="text-[11px] text-[#5C636A]">
+                      {{ batch.location }}
+                    </p>
+                  </div>
+                </div>
+              } @else if (!state.meRundownLoading()) {
+                <div class="mt-4 rounded-xl border border-dashed border-black/15 bg-[#F7F8F5] px-4 py-3 text-xs text-[#5C636A]">
+                  Anda belum terdaftar pada batch kunjungan mana pun. Hubungi panitia/admin bila diperlukan.
+                </div>
+              }
               <div class="mt-4 grid gap-3 sm:grid-cols-3">
                 <div class="rounded-xl border border-black/10 bg-[#F7F8F5] p-3.5">
                   <span class="inline-block h-2 w-2 rounded-full bg-[#D91E2A]"></span>
@@ -799,6 +954,15 @@
                               Edit
                               <app-icon name="chevron-right" [size]="14" />
                             </button>
+                            <button
+                              type="button"
+                              title="Reset password ke FamilyKEP"
+                              [attr.aria-label]="'Reset password ' + item.username + ' ke FamilyKEP'"
+                              class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-black/15 bg-white text-[#5C636A] transition-colors hover:border-[#D91E2A] hover:text-[#B3121D] active:scale-[0.97]"
+                              (click)="state.resetUserPassword(item)"
+                            >
+                              <app-icon name="key" [size]="15" />
+                            </button>
                           </div>
                         </td>
                       </tr>
@@ -813,6 +977,122 @@
                 </tbody>
               </table>
             </div>
+          </section>
+        }
+      }
+
+      @case ('roles') {
+        @if (state.canManageBatches()) {
+          <section class="rounded-2xl border border-black/10 bg-white p-6">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h2 class="text-base font-bold tracking-tight">Kelola Roles</h2>
+                <p class="text-xs text-[#5C636A]">
+                  Lihat peran sistem, jumlah user per role, dan distribusi permission RBAC.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="relative w-60">
+                  <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#5C636A]">
+                    <app-icon name="search" [size]="15" />
+                  </span>
+                  <input
+                    type="search"
+                    aria-label="Cari role atau permission"
+                    [value]="state.roleSearchQuery()"
+                    (input)="state.roleSearchQuery.set($any($event.target).value)"
+                    placeholder="Cari role atau permission..."
+                    class="h-9 w-full rounded-xl border border-black/10 bg-[#F7F8F5] pl-9 pr-3 text-xs font-medium text-[#14171A] outline-none placeholder:text-[#5C636A] focus:border-[#D91E2A] focus:bg-white"
+                  />
+                </div>
+
+                @if (state.canManageRoles()) {
+                  <button
+                    type="button"
+                    class="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#D91E2A] px-3.5 text-xs font-bold text-white transition-all hover:brightness-95 active:scale-[0.97]"
+                    (click)="state.openCreateRole()"
+                  >
+                    <app-icon name="plus" [size]="15" />
+                    <span>Tambah Role</span>
+                  </button>
+                }
+              </div>
+            </div>
+
+            @if (state.roleFeedback()) {
+              <p
+                class="mt-4 rounded-xl border border-[#3E9A2B]/30 bg-[#3E9A2B]/10 px-4 py-2.5 text-xs font-semibold text-[#2E7A1F]"
+                role="status"
+              >
+                {{ state.roleFeedback() }}
+              </p>
+            }
+
+            @if (state.roleError()) {
+              <p
+                class="mt-4 rounded-xl border border-[#D91E2A]/30 bg-[#D91E2A]/10 px-4 py-2.5 text-xs font-semibold text-[#B3121D]"
+                role="alert"
+              >
+                {{ state.roleError() }}
+              </p>
+            }
+
+            @if (state.rolesLoading()) {
+              <p class="mt-5 rounded-xl border border-black/10 bg-[#F7F8F5] px-4 py-10 text-center text-xs text-[#5C636A]">
+                Memuat daftar role...
+              </p>
+            } @else {
+              <div class="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+                @for (role of state.filteredRoles(); track role.id) {
+                  <article class="flex flex-col gap-3 rounded-xl border border-black/10 bg-[#F7F8F5] p-4">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                          <h3 class="font-mono-tabular text-sm font-bold uppercase tracking-tight text-[#14171A]">
+                            {{ role.name }}
+                          </h3>
+                          @if (role.isSystem) {
+                            <span class="font-mono-tabular rounded-full border border-black/10 bg-white px-2 py-0.5 text-[10px] font-bold text-[#5C636A]">
+                              SISTEM
+                            </span>
+                          }
+                        </div>
+                        <p class="mt-1 text-xs text-[#5C636A]">
+                          {{ role.description || 'Tidak ada deskripsi.' }}
+                        </p>
+                      </div>
+                      <span class="font-mono-tabular shrink-0 rounded-full border border-black/10 bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#14171A]">
+                        {{ role.userCount }} user
+                      </span>
+                    </div>
+
+                    <div class="flex flex-wrap gap-1.5">
+                      @for (perm of role.permissions; track perm.id) {
+                        <span class="font-mono-tabular rounded-md border border-black/10 bg-white px-2 py-0.5 text-[10px] font-semibold text-[#14171A]">
+                          {{ perm.name }}
+                        </span>
+                      } @empty {
+                        <span class="text-[11px] text-[#5C636A]">Belum ada permission.</span>
+                      }
+                    </div>
+
+                    <button
+                      type="button"
+                      class="mt-auto inline-flex h-9 items-center justify-center gap-1 rounded-xl border border-black/15 bg-white px-3 text-xs font-semibold text-[#14171A] transition-colors hover:border-[#D91E2A] hover:text-[#B3121D] active:scale-[0.97]"
+                      (click)="state.openEditRole(role)"
+                    >
+                      <span>{{ state.canManageRoles() ? 'Kelola Permission' : 'Lihat Detail' }}</span>
+                      <app-icon name="chevron-right" [size]="14" />
+                    </button>
+                  </article>
+                } @empty {
+                  <p class="col-span-full rounded-xl border border-dashed border-black/15 bg-[#F7F8F5] px-4 py-10 text-center text-xs text-[#5C636A]">
+                    Tidak ada role yang cocok dengan pencarian.
+                  </p>
+                }
+              </div>
+            }
           </section>
         }
       }
@@ -1099,5 +1379,25 @@
     (updateSubmitted)="state.updateUser($event.id, $event.payload)"
     (resetPasswordRequested)="state.resetUserPassword($event)"
     (cancelled)="state.closeUserDrawer()"
+  />
+</app-slide-over-drawer>
+
+<!-- Desktop Slide-Over Side Drawer: Tambah / Edit Role -->
+<app-slide-over-drawer
+  [open]="state.roleDrawerOpen()"
+  [title]="state.editingRole() ? 'Role: ' + state.editingRole()!.name.toUpperCase() : 'Tambah Role Baru'"
+  eyebrow="ADMIN · KELOLA ROLES"
+  (closed)="state.closeRoleDrawer()"
+>
+  <app-role-form
+    [role]="state.editingRole()"
+    [permissions]="state.rolePermissions()"
+    [canEdit]="state.canManageRoles()"
+    [saving]="state.rolesSaving()"
+    [errorMessage]="state.roleError()"
+    (createSubmitted)="state.createRole($event)"
+    (updateSubmitted)="state.updateRole($event.id, $event.payload)"
+    (deleteRequested)="state.deleteRole($event)"
+    (cancelled)="state.closeRoleDrawer()"
   />
 </app-slide-over-drawer>

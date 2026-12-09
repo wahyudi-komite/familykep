@@ -54,18 +54,12 @@
       @case ('beranda') {
         <!-- Editorial Hero Card + Event Banner -->
         <section class="overflow-hidden rounded-2xl border border-black/10 bg-white">
-          <div class="relative h-36 w-full border-b border-black/10 bg-[#14171A]">
+          <div class="aspect-video w-full overflow-hidden border-b border-black/10 bg-[#F7F8F5]">
             <img
               src="images/family-visit-banner.jpg"
               alt="Family Visit ADM Engine Plant Daihatsu"
-              class="h-full w-full object-cover object-center"
+              class="h-full w-full object-cover"
             />
-            <span
-              class="font-mono-tabular absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#14171A]/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-md"
-            >
-              <span class="h-1.5 w-1.5 rounded-full bg-[#D91E2A]"></span>
-              DAIHATSU · ADM
-            </span>
           </div>
 
           <div class="p-5">
@@ -130,6 +124,38 @@
             >
               {{ user().cpasswd === 0 ? 'PERLU GANTI PASSWORD' : 'PASSWORD OK' }}
             </span>
+          </article>
+
+          <article class="flex items-center justify-between gap-3 rounded-2xl border border-black/10 bg-white p-4">
+            @if (state.meBatch(); as batch) {
+              <div class="min-w-0">
+                <span class="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-[#2E7A1F]">
+                  Batch Terdaftar · {{ batch.code }}
+                </span>
+                <p class="mt-0.5 truncate text-sm font-bold text-[#14171A]">
+                  {{ batch.name }}
+                </p>
+                <p class="font-mono-tabular mt-0.5 text-[11px] text-[#5C636A]">
+                  {{ batch.visitDate | date: 'dd MMM yyyy' }} · {{ batch.startTime }}–{{ batch.endTime }} WIB
+                </p>
+              </div>
+              <button
+                type="button"
+                class="font-mono-tabular shrink-0 rounded-xl border border-[#3E9A2B]/30 bg-[#3E9A2B]/10 px-3 py-1.5 text-[11px] font-bold text-[#2E7A1F] active:scale-[0.97]"
+                (click)="selectTab('rundown')"
+              >
+                Rundown →
+              </button>
+            } @else {
+              <div>
+                <span class="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-[#5C636A]">
+                  Batch Terdaftar
+                </span>
+                <p class="mt-0.5 text-sm font-bold text-[#14171A]">
+                  {{ state.meRundownLoading() ? 'Memuat info batch...' : 'Belum terdaftar di batch' }}
+                </p>
+              </div>
+            }
           </article>
 
           <button
@@ -322,6 +348,69 @@
         }
       }
 
+      @case ('roles') {
+        @if (state.canManageBatches()) {
+          <section class="grid gap-3">
+            <div class="flex items-center gap-2">
+              <div class="relative flex-1">
+                <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5C636A]">
+                  <app-icon name="search" [size]="16" />
+                </span>
+                <input
+                  type="search"
+                  aria-label="Cari role atau permission"
+                  [value]="state.roleSearchQuery()"
+                  (input)="state.roleSearchQuery.set($any($event.target).value)"
+                  placeholder="Cari role atau permission..."
+                  class="h-11 w-full rounded-xl border border-black/10 bg-white pl-10 pr-4 text-sm text-[#14171A] outline-none placeholder:text-[#5C636A] focus:border-[#D91E2A]"
+                />
+              </div>
+              @if (state.canManageRoles()) {
+                <button
+                  type="button"
+                  aria-label="Tambah role"
+                  class="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-xl bg-[#D91E2A] px-3.5 text-xs font-bold text-white active:scale-[0.97]"
+                  (click)="state.openCreateRole()"
+                >
+                  <app-icon name="plus" [size]="16" />
+                  <span>Baru</span>
+                </button>
+              }
+            </div>
+
+            @if (state.roleFeedback()) {
+              <p
+                class="rounded-xl border border-[#3E9A2B]/30 bg-[#3E9A2B]/10 px-3.5 py-2.5 text-xs font-semibold text-[#2E7A1F]"
+                role="status"
+              >
+                {{ state.roleFeedback() }}
+              </p>
+            }
+
+            @if (state.roleError()) {
+              <p
+                class="rounded-xl border border-[#D91E2A]/30 bg-[#D91E2A]/10 px-3.5 py-2.5 text-xs font-semibold text-[#B3121D]"
+                role="alert"
+              >
+                {{ state.roleError() }}
+              </p>
+            }
+
+            @if (state.rolesLoading()) {
+              <div class="rounded-2xl border border-black/10 bg-white p-6 text-center text-xs text-[#5C636A]">
+                Memuat daftar role...
+              </div>
+            } @else {
+              <app-mobile-card-list
+                [items]="roleCards()"
+                emptyMessage="Tidak ada role yang cocok dengan pencarian."
+                (actionClicked)="onRoleCardAction($event)"
+              />
+            }
+          </section>
+        }
+      }
+
       @case ('akses') {
         <section class="grid gap-3">
           <div class="relative">
@@ -434,32 +523,102 @@
 
   <!-- Floating Bottom Dock -->
   <nav
-    class="fixed inset-x-3 z-35 grid rounded-2xl border border-black/10 bg-white/90 p-1.5 backdrop-blur-md"
-    [class]="state.canManageBatches() ? 'grid-cols-7' : 'grid-cols-4'"
+    class="fixed inset-x-3 z-35 grid grid-cols-4 rounded-2xl border border-black/10 bg-white/90 p-1.5 backdrop-blur-md"
     style="bottom: calc(0.65rem + env(safe-area-inset-bottom));"
     aria-label="Navigasi utama"
   >
-    @for (item of state.navItems(); track item.id) {
-      <button
-        type="button"
-        class="flex min-h-[48px] min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold transition-all duration-200 active:scale-[0.97]"
-        [class]="
-          state.activeSection() === item.id
-            ? 'bg-[#14171A] text-white'
-            : 'text-[#5C636A]'
-        "
-        (click)="selectTab(item.id)"
-      >
-        <span
-          [class]="state.activeSection() === item.id ? 'text-[#D91E2A]' : ''"
+    @if (state.canManageBatches()) {
+      @for (item of state.navItems(); track item.id) {
+        @if (item.id === 'batch') {
+          <button
+            type="button"
+            class="flex min-h-[48px] min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold transition-all duration-200 active:scale-[0.97]"
+            [class]="
+              state.isAdminSubSection()
+                ? 'bg-[#14171A] text-white'
+                : 'text-[#5C636A]'
+            "
+            (click)="state.adminSheetOpen.set(true)"
+          >
+            <span [class]="state.isAdminSubSection() ? 'text-[#D91E2A]' : ''">
+              <app-icon name="sliders" [size]="19" />
+            </span>
+            <span class="max-w-full truncate px-0.5">Admin</span>
+          </button>
+        } @else if (item.id !== 'rundown' && item.id !== 'users' && item.id !== 'roles' && item.id !== 'akses') {
+          <button
+            type="button"
+            class="flex min-h-[48px] min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold transition-all duration-200 active:scale-[0.97]"
+            [class]="
+              state.activeSection() === item.id
+                ? 'bg-[#14171A] text-white'
+                : 'text-[#5C636A]'
+            "
+            (click)="selectTab(item.id)"
+          >
+            <span
+              [class]="state.activeSection() === item.id ? 'text-[#D91E2A]' : ''"
+            >
+              <app-icon [name]="item.icon" [size]="19" />
+            </span>
+            <span class="max-w-full truncate px-0.5">{{ item.shortLabel }}</span>
+          </button>
+        }
+      }
+    } @else {
+      @for (item of state.navItems(); track item.id) {
+        <button
+          type="button"
+          class="flex min-h-[48px] min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold transition-all duration-200 active:scale-[0.97]"
+          [class]="
+            state.activeSection() === item.id
+              ? 'bg-[#14171A] text-white'
+              : 'text-[#5C636A]'
+          "
+          (click)="selectTab(item.id)"
         >
-          <app-icon [name]="item.icon" [size]="19" />
-        </span>
-        <span class="max-w-full truncate px-0.5">{{ item.shortLabel }}</span>
-      </button>
+          <span
+            [class]="state.activeSection() === item.id ? 'text-[#D91E2A]' : ''"
+          >
+            <app-icon [name]="item.icon" [size]="19" />
+          </span>
+          <span class="max-w-full truncate px-0.5">{{ item.shortLabel }}</span>
+        </button>
+      }
     }
   </nav>
 </div>
+
+<!-- Spring Bottom Sheet: Sub-Menu Admin -->
+<app-bottom-sheet
+  [open]="state.adminSheetOpen()"
+  title="Menu Admin"
+  eyebrow="PENGELOLAAN PLATFORM"
+  (closed)="state.adminSheetOpen.set(false)"
+>
+  <div class="grid gap-2">
+    @for (sub of state.adminSubItems; track sub.id) {
+      <button
+        type="button"
+        class="flex min-h-[52px] w-full items-center justify-between rounded-2xl border px-4 text-left text-sm font-semibold transition-all active:scale-[0.98]"
+        [class]="
+          state.activeSection() === sub.id
+            ? 'border-[#14171A] bg-[#14171A] text-white'
+            : 'border-black/10 bg-[#F7F8F5] text-[#14171A]'
+        "
+        (click)="selectTab(sub.id)"
+      >
+        <span class="flex items-center gap-3">
+          <span [class]="state.activeSection() === sub.id ? 'text-[#D91E2A]' : 'text-[#5C636A]'">
+            <app-icon [name]="sub.icon" [size]="18" />
+          </span>
+          <span>{{ sub.label }}</span>
+        </span>
+        <app-icon name="chevron-right" [size]="17" />
+      </button>
+    }
+  </div>
+</app-bottom-sheet>
 
 <!-- Spring Bottom Sheet: Aksi Cepat (FAB) -->
 <app-bottom-sheet
@@ -613,5 +772,25 @@
     (updateSubmitted)="state.updateUser($event.id, $event.payload)"
     (resetPasswordRequested)="state.resetUserPassword($event)"
     (cancelled)="state.closeUserDrawer()"
+  />
+</app-bottom-sheet>
+
+<!-- Spring Bottom Sheet: Tambah / Edit Role -->
+<app-bottom-sheet
+  [open]="state.roleDrawerOpen()"
+  [title]="state.editingRole() ? 'Role: ' + state.editingRole()!.name.toUpperCase() : 'Tambah Role Baru'"
+  eyebrow="ADMIN · KELOLA ROLES"
+  (closed)="state.closeRoleDrawer()"
+>
+  <app-role-form
+    [role]="state.editingRole()"
+    [permissions]="state.rolePermissions()"
+    [canEdit]="state.canManageRoles()"
+    [saving]="state.rolesSaving()"
+    [errorMessage]="state.roleError()"
+    (createSubmitted)="state.createRole($event)"
+    (updateSubmitted)="state.updateRole($event.id, $event.payload)"
+    (deleteRequested)="state.deleteRole($event)"
+    (cancelled)="state.closeRoleDrawer()"
   />
 </app-bottom-sheet>

@@ -54,7 +54,7 @@ export const requirePasswordChangedGuard: CanActivateFn = () => {
   const authService = inject(AuthService);
   const router = inject(Router);
 
-  if (authService.mustChangePassword()) {
+  if (authService.shouldPromptPasswordChange()) {
     return router.createUrlTree(['/change-password']);
   }
 

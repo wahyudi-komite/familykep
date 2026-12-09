@@ -27,7 +27,7 @@ export class HomeComponent implements OnInit {
     // in an httpOnly cookie, so localStorage alone is never trusted for data.
     this.authService.fetchMe().subscribe({
       next: (user) => {
-        if (user.cpasswd === 0) {
+        if (user.cpasswd === 0 && !this.authService.passwordPromptSkipped()) {
           void this.router.navigateByUrl('/change-password');
         }
       },
