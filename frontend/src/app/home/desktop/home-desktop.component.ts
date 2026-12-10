@@ -6,6 +6,7 @@ import { SlideOverDrawerComponent } from '../../shared/desktop/slide-over-drawer
 import { AppIconComponent } from '../../shared/ui/icon/app-icon.component';
 import { BatchDetailTabsComponent } from '../shared/batch-detail-tabs/batch-detail-tabs.component';
 import { BatchFormComponent } from '../shared/batch-form/batch-form.component';
+import { DispensasiDisplayComponent } from '../shared/dispensasi-display/dispensasi-display.component';
 import { RundownDisplayComponent } from '../shared/rundown-display/rundown-display.component';
 import { RoleFormComponent } from '../shared/role-form/role-form.component';
 import { UserFormComponent } from '../shared/user-form/user-form.component';
@@ -19,6 +20,7 @@ import { HomeDashboardStateService } from '../state/home-dashboard-state.service
     AppIconComponent,
     BatchDetailTabsComponent,
     BatchFormComponent,
+    DispensasiDisplayComponent,
     RundownDisplayComponent,
     SlideOverDrawerComponent,
     RoleFormComponent,

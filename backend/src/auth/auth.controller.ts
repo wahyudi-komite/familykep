@@ -67,6 +67,17 @@ export class AuthController {
     return result.user;
   }
 
+  @Public()
+  @Get('forgot-password-config')
+  @Throttle({ default: { limit: 60, ttl: 60000 } })
+  getForgotPasswordConfig(): { adminWa: string } {
+    const raw =
+      this.configService.get<string>('FORGOT_PASSWORD_ADMIN_WA') ??
+      '6282298227670';
+    const normalized = raw.replace(/\D/g, '') || '6282298227670';
+    return { adminWa: normalized };
+  }
+
   @Get('me')
   @Throttle({ default: { limit: 60, ttl: 60000 } })
   getMe(@CurrentUser() user: AuthenticatedUser): AuthenticatedUser {

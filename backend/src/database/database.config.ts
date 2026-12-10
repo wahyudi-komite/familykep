@@ -9,6 +9,7 @@ import { AddUserTokenVersion1733000001000 } from './migrations/1733000001000-Add
 import { CreateBatchesTable1733000002000 } from './migrations/1733000002000-CreateBatchesTable.js';
 import { AddRundownAndBatchAssignment1733000003000 } from './migrations/1733000003000-AddRundownAndBatchAssignment.js';
 import { AddUserWaAndFamilyStatus1733000004000 } from './migrations/1733000004000-AddUserWaAndFamilyStatus.js';
+import { AddBatchDispensasiFiles1733000005000 } from './migrations/1733000005000-AddBatchDispensasiFiles.js';
 
 export const REGISTERED_ENTITIES = [
   RoleEntity,
@@ -24,6 +25,7 @@ export const REGISTERED_MIGRATIONS = [
   CreateBatchesTable1733000002000,
   AddRundownAndBatchAssignment1733000003000,
   AddUserWaAndFamilyStatus1733000004000,
+  AddBatchDispensasiFiles1733000005000,
 ];
 
 export function buildDatabaseOptions(

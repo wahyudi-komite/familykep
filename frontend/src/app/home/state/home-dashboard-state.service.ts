@@ -1,7 +1,12 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { BatchItem, BatchStatus, CreateBatchRequest } from '../../core/models/batch.models';
+import {
+  BatchDocumentType,
+  BatchItem,
+  BatchStatus,
+  CreateBatchRequest,
+} from '../../core/models/batch.models';
 import {
   CreateRoleRequest,
   RoleSummary,
@@ -16,6 +21,7 @@ import {
   UpdateUserRequest,
 } from '../../core/models/rundown.models';
 import { AuthService } from '../../core/services/auth.service';
+import { BatchDocumentsService } from '../../core/services/batch-documents.service';
 import { BatchParticipantsService } from '../../core/services/batch-participants.service';
 import { BatchesService } from '../../core/services/batches.service';
 import { MeRundownService } from '../../core/services/me-rundown.service';
@@ -28,6 +34,7 @@ export type NavSectionId =
   | 'beranda'
   | 'batch'
   | 'rundown'
+  | 'dispensasi'
   | 'users'
   | 'roles'
   | 'akses'
@@ -74,6 +81,7 @@ export interface ChipItem {
 export class HomeDashboardStateService {
   private readonly authService = inject(AuthService);
   private readonly batchesService = inject(BatchesService);
+  private readonly batchDocumentsService = inject(BatchDocumentsService);
   private readonly rundownService = inject(RundownService);
   private readonly batchParticipantsService = inject(BatchParticipantsService);
   private readonly rolesService = inject(RolesService);
@@ -114,6 +122,12 @@ export class HomeDashboardStateService {
           icon: 'calendar',
         },
         {
+          id: 'dispensasi',
+          label: 'Kelola Dispensasi',
+          shortLabel: 'Dispensasi',
+          icon: 'file-text',
+        },
+        {
           id: 'users',
           label: 'Kelola User',
           shortLabel: 'User',
@@ -130,12 +144,20 @@ export class HomeDashboardStateService {
         });
       }
     } else {
-      items.push({
-        id: 'rundown',
-        label: 'Rundown Saya',
-        shortLabel: 'Rundown',
-        icon: 'calendar',
-      });
+      items.push(
+        {
+          id: 'rundown',
+          label: 'Rundown Saya',
+          shortLabel: 'Rundown',
+          icon: 'calendar',
+        },
+        {
+          id: 'dispensasi',
+          label: 'Dispensasi',
+          shortLabel: 'Dispensasi',
+          icon: 'file-text',
+        },
+      );
     }
 
     items.push({
@@ -151,7 +173,7 @@ export class HomeDashboardStateService {
   readonly adminMenuOpen = signal<boolean>(true);
   readonly adminSheetOpen = signal<boolean>(false);
   readonly isAdminSubSection = computed(() =>
-    ['batch', 'rundown', 'users'].includes(this.activeSection()),
+    ['batch', 'rundown', 'dispensasi', 'users'].includes(this.activeSection()),
   );
   readonly adminSubItems: NavItem[] = [
     {
@@ -165,6 +187,12 @@ export class HomeDashboardStateService {
       label: 'Rundown',
       shortLabel: 'Rundown',
       icon: 'calendar',
+    },
+    {
+      id: 'dispensasi',
+      label: 'Dispensasi',
+      shortLabel: 'Dispensasi',
+      icon: 'file-text',
     },
     {
       id: 'users',
@@ -182,7 +210,7 @@ export class HomeDashboardStateService {
   readonly superAdminSubItems: NavItem[] = [
     {
       id: 'roles',
-      label: 'Kelola Roles',
+      label: 'Roles',
       shortLabel: 'Roles',
       icon: 'shield',
     },
@@ -344,6 +372,14 @@ export class HomeDashboardStateService {
   readonly meBatch = computed(() => this.meRundown()?.batch ?? null);
   readonly meRundownLoading = this.meRundownService.loading;
   readonly meRundownError = signal<string | null>(null);
+
+  // Batch documents (Dispensasi & Undangan)
+  readonly documentsSaving = this.batchDocumentsService.saving;
+  readonly documentsError = signal<string | null>(null);
+  readonly documentsFeedback = signal<string | null>(null);
+  readonly meDocuments = this.batchDocumentsService.meData;
+  readonly meDocumentsLoading = this.batchDocumentsService.meLoading;
+  readonly meDocumentsError = signal<string | null>(null);
 
   readonly userInitials = computed(() => {
     const name = this.user()?.name.trim() ?? '';
@@ -522,6 +558,12 @@ export class HomeDashboardStateService {
           } else {
             this.loadMeRundown();
           }
+        } else if (resolved === 'dispensasi') {
+          if (this.canManageBatches()) {
+            this.loadBatches();
+          } else {
+            this.loadMeDocuments();
+          }
         } else if (resolved === 'users' && this.canManageBatches()) {
           this.loadUsers();
           if (this.batches().length === 0) {
@@ -551,7 +593,7 @@ export class HomeDashboardStateService {
     this.confirmDeleteBatchId.set(null);
     this.adminSheetOpen.set(false);
     this.superAdminSheetOpen.set(false);
-    if (['batch', 'rundown', 'users'].includes(target)) {
+    if (['batch', 'rundown', 'dispensasi', 'users'].includes(target)) {
       this.adminMenuOpen.set(true);
     }
     if (['roles', 'akses'].includes(target)) {
@@ -575,6 +617,12 @@ export class HomeDashboardStateService {
         this.loadBatches();
       } else {
         this.loadMeRundown();
+      }
+    } else if (target === 'dispensasi') {
+      if (this.canManageBatches()) {
+        this.loadBatches();
+      } else {
+        this.loadMeDocuments();
       }
     } else if (target === 'users' && this.canManageBatches()) {
       this.loadUsers();
@@ -1034,6 +1082,99 @@ export class HomeDashboardStateService {
         );
       },
     });
+  }
+
+  loadMeDocuments(): void {
+    this.meDocumentsError.set(null);
+    this.batchDocumentsService.loadMeDocuments().subscribe({
+      error: (err: { error?: { message?: string } }) => {
+        this.meDocumentsError.set(
+          err?.error?.message ?? 'Gagal memuat dokumen dispensasi Anda.',
+        );
+      },
+    });
+  }
+
+  onDocumentFileSelected(
+    batchId: number,
+    docType: BatchDocumentType,
+    event: Event,
+  ): void {
+    const input = event.target as HTMLInputElement | null;
+    const file = input?.files?.[0];
+    if (input) {
+      input.value = '';
+    }
+    if (!file) return;
+    const isPdf =
+      file.type === 'application/pdf' ||
+      file.name.toLowerCase().endsWith('.pdf');
+    if (!isPdf) {
+      this.documentsError.set('Hanya file PDF (.pdf) yang diperbolehkan.');
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      this.documentsError.set('Ukuran file maksimal 5 MB.');
+      return;
+    }
+    this.uploadBatchDocument(batchId, docType, file);
+  }
+
+  uploadBatchDocument(
+    batchId: number,
+    docType: BatchDocumentType,
+    file: File,
+  ): void {
+    this.documentsError.set(null);
+    this.documentsFeedback.set(null);
+    this.batchDocumentsService.upload(batchId, docType, file).subscribe({
+      next: () => {
+        const label = docType === 'dispensasi' ? 'Surat Dispensasi' : 'Surat Undangan';
+        this.documentsFeedback.set(`${label} berhasil diunggah.`);
+        this.loadBatches();
+      },
+      error: (err: { error?: { message?: string | string[] } }) => {
+        const msg = err?.error?.message;
+        this.documentsError.set(
+          Array.isArray(msg)
+            ? msg.join(', ')
+            : (msg ?? 'Gagal mengunggah dokumen PDF.'),
+        );
+      },
+    });
+  }
+
+  deleteBatchDocument(batchId: number, docType: BatchDocumentType): void {
+    this.documentsError.set(null);
+    this.documentsFeedback.set(null);
+    this.batchDocumentsService.remove(batchId, docType).subscribe({
+      next: () => {
+        const label = docType === 'dispensasi' ? 'Surat Dispensasi' : 'Surat Undangan';
+        this.documentsFeedback.set(`${label} berhasil dihapus.`);
+        this.loadBatches();
+      },
+      error: (err: { error?: { message?: string } }) => {
+        this.documentsError.set(
+          err?.error?.message ?? 'Gagal menghapus dokumen PDF.',
+        );
+      },
+    });
+  }
+
+  getAdminDocumentUrl(
+    batchId: number,
+    docType: BatchDocumentType,
+    download = false,
+  ): string {
+    return this.batchDocumentsService.getAdminDocumentUrl(
+      batchId,
+      docType,
+      download,
+    );
+  }
+
+  getMeDocumentUrl(docType: BatchDocumentType, download = false): string {
+    return this.batchDocumentsService.getMeDocumentUrl(docType, download);
   }
 
   openDetail(entry: AccessEntry): void {

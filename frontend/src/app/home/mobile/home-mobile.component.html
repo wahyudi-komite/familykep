@@ -69,9 +69,6 @@
               >
                 {{ user().role.name }}
               </span>
-              <span class="font-mono-tabular text-[11px] text-[#5C636A]">
-                ID #{{ user().id }}
-              </span>
             </div>
 
             <h2 class="mt-3 text-2xl font-bold tracking-tight">
@@ -278,6 +275,169 @@
           </section>
         } @else {
           <app-rundown-display />
+        }
+      }
+
+      @case ('dispensasi') {
+        @if (state.canManageBatches()) {
+          <section class="grid gap-3">
+            <div class="relative">
+              <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5C636A]">
+                <app-icon name="search" [size]="16" />
+              </span>
+              <input
+                type="search"
+                aria-label="Cari batch untuk dispensasi"
+                [value]="state.batchSearchQuery()"
+                (input)="state.batchSearchQuery.set($any($event.target).value)"
+                placeholder="Cari kode atau nama batch..."
+                class="h-11 w-full rounded-xl border border-black/10 bg-white pl-10 pr-4 text-sm text-[#14171A] outline-none placeholder:text-[#5C636A] focus:border-[#D91E2A]"
+              />
+            </div>
+
+            @if (state.documentsError()) {
+              <p
+                class="rounded-xl border border-[#D91E2A]/30 bg-[#D91E2A]/10 px-3.5 py-2.5 text-xs font-semibold text-[#B3121D]"
+                role="alert"
+              >
+                {{ state.documentsError() }}
+              </p>
+            }
+
+            @if (state.documentsFeedback()) {
+              <p
+                class="rounded-xl border border-[#3E9A2B]/30 bg-[#3E9A2B]/10 px-3.5 py-2.5 text-xs font-semibold text-[#2E7A1F]"
+                role="status"
+              >
+                {{ state.documentsFeedback() }}
+              </p>
+            }
+
+            @if (state.batchesLoading()) {
+              <div class="rounded-2xl border border-black/10 bg-white p-6 text-center text-xs text-[#5C636A]">
+                Memuat daftar batch...
+              </div>
+            } @else {
+              @for (batch of state.rundownBatches(); track batch.id) {
+                <article class="grid gap-3 rounded-2xl border border-black/10 bg-white p-4">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <p class="font-mono-tabular text-xs font-bold text-[#14171A]">
+                        {{ batch.code }}
+                      </p>
+                      <h3 class="mt-0.5 truncate text-sm font-bold tracking-tight">
+                        {{ batch.name }}
+                      </h3>
+                    </div>
+                    <span
+                      class="font-mono-tabular inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase"
+                      [class]="
+                        batch.status === 'open'
+                          ? 'border-[#3E9A2B]/30 bg-[#3E9A2B]/10 text-[#2E7A1F]'
+                          : batch.status === 'draft'
+                            ? 'border-[#FACC15]/50 bg-[#FACC15]/20 text-[#14171A]'
+                            : 'border-black/10 bg-black/5 text-[#5C636A]'
+                      "
+                    >
+                      {{ batch.status === 'open' ? 'Dibuka' : batch.status === 'draft' ? 'Draf' : 'Ditutup' }}
+                    </span>
+                  </div>
+
+                  <!-- Surat Dispensasi -->
+                  <div class="grid gap-2 rounded-xl border border-black/10 bg-[#F7F8F5] p-3">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-bold text-[#14171A]">Surat Dispensasi</span>
+                      <span class="font-mono-tabular text-[10px] font-semibold uppercase text-[#5C636A]">PDF</span>
+                    </div>
+                    <p class="truncate text-[11px]" [class]="batch.dispensasiFileName ? 'font-medium text-[#2E7A1F]' : 'text-[#5C636A]'">
+                      {{ batch.dispensasiFileName ?? 'Belum diunggah' }}
+                    </p>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <label
+                        class="inline-flex h-8 cursor-pointer items-center rounded-lg bg-[#14171A] px-3 text-[11px] font-bold text-white"
+                      >
+                        <input
+                          type="file"
+                          accept="application/pdf,.pdf"
+                          class="sr-only"
+                          [disabled]="state.documentsSaving()"
+                          (change)="state.onDocumentFileSelected(batch.id, 'dispensasi', $event)"
+                        />
+                        <span>{{ batch.dispensasiFileName ? 'Ganti' : 'Unggah PDF' }}</span>
+                      </label>
+                      @if (batch.dispensasiFileName) {
+                        <a
+                          [href]="state.getAdminDocumentUrl(batch.id, 'dispensasi')"
+                          target="_blank"
+                          rel="noopener"
+                          class="inline-flex h-8 items-center rounded-lg border border-black/10 bg-white px-3 text-[11px] font-semibold text-[#14171A]"
+                        >
+                          Lihat
+                        </a>
+                        <button
+                          type="button"
+                          class="inline-flex h-8 items-center rounded-lg border border-[#D91E2A]/30 bg-[#D91E2A]/10 px-3 text-[11px] font-semibold text-[#B3121D]"
+                          [disabled]="state.documentsSaving()"
+                          (click)="state.deleteBatchDocument(batch.id, 'dispensasi')"
+                        >
+                          Hapus
+                        </button>
+                      }
+                    </div>
+                  </div>
+
+                  <!-- Surat Undangan -->
+                  <div class="grid gap-2 rounded-xl border border-black/10 bg-[#F7F8F5] p-3">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-bold text-[#14171A]">Surat Undangan</span>
+                      <span class="font-mono-tabular text-[10px] font-semibold uppercase text-[#5C636A]">PDF</span>
+                    </div>
+                    <p class="truncate text-[11px]" [class]="batch.undanganFileName ? 'font-medium text-[#2E7A1F]' : 'text-[#5C636A]'">
+                      {{ batch.undanganFileName ?? 'Belum diunggah' }}
+                    </p>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <label
+                        class="inline-flex h-8 cursor-pointer items-center rounded-lg bg-[#14171A] px-3 text-[11px] font-bold text-white"
+                      >
+                        <input
+                          type="file"
+                          accept="application/pdf,.pdf"
+                          class="sr-only"
+                          [disabled]="state.documentsSaving()"
+                          (change)="state.onDocumentFileSelected(batch.id, 'undangan', $event)"
+                        />
+                        <span>{{ batch.undanganFileName ? 'Ganti' : 'Unggah PDF' }}</span>
+                      </label>
+                      @if (batch.undanganFileName) {
+                        <a
+                          [href]="state.getAdminDocumentUrl(batch.id, 'undangan')"
+                          target="_blank"
+                          rel="noopener"
+                          class="inline-flex h-8 items-center rounded-lg border border-black/10 bg-white px-3 text-[11px] font-semibold text-[#14171A]"
+                        >
+                          Lihat
+                        </a>
+                        <button
+                          type="button"
+                          class="inline-flex h-8 items-center rounded-lg border border-[#D91E2A]/30 bg-[#D91E2A]/10 px-3 text-[11px] font-semibold text-[#B3121D]"
+                          [disabled]="state.documentsSaving()"
+                          (click)="state.deleteBatchDocument(batch.id, 'undangan')"
+                        >
+                          Hapus
+                        </button>
+                      }
+                    </div>
+                  </div>
+                </article>
+              } @empty {
+                <div class="rounded-2xl border border-dashed border-black/15 bg-white p-6 text-center text-xs text-[#5C636A]">
+                  Belum ada batch. Buat batch terlebih dahulu di menu Batch.
+                </div>
+              }
+            }
+          </section>
+        } @else {
+          <app-dispensasi-display />
         }
       }
 
@@ -529,7 +689,7 @@
         ? state.isSuperAdmin()
           ? 'grid-cols-4'
           : 'grid-cols-3'
-        : 'grid-cols-4'
+        : 'grid-cols-5'
     "
     style="bottom: calc(0.65rem + env(safe-area-inset-bottom));"
     aria-label="Navigasi utama"
@@ -568,7 +728,7 @@
             </span>
             <span class="max-w-full truncate px-0.5">Super</span>
           </button>
-        } @else if (item.id !== 'rundown' && item.id !== 'users' && item.id !== 'roles') {
+        } @else if (item.id !== 'rundown' && item.id !== 'dispensasi' && item.id !== 'users' && item.id !== 'roles') {
           <button
             type="button"
             class="flex min-h-[48px] min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold transition-all duration-200 active:scale-[0.97]"

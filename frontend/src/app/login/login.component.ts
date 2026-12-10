@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { AuthService } from '../core/services/auth.service';
 
@@ -8,7 +8,7 @@ import { AppIconComponent } from '../shared/ui/icon/app-icon.component';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, AppIconComponent],
+  imports: [ReactiveFormsModule, RouterLink, AppIconComponent],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
 })

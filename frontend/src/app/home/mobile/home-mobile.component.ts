@@ -12,6 +12,7 @@ import { MobileFabComponent } from '../../shared/mobile/mobile-fab/mobile-fab.co
 import { AppIconComponent } from '../../shared/ui/icon/app-icon.component';
 import { BatchDetailTabsComponent } from '../shared/batch-detail-tabs/batch-detail-tabs.component';
 import { BatchFormComponent } from '../shared/batch-form/batch-form.component';
+import { DispensasiDisplayComponent } from '../shared/dispensasi-display/dispensasi-display.component';
 import { RundownDisplayComponent } from '../shared/rundown-display/rundown-display.component';
 import { RoleFormComponent } from '../shared/role-form/role-form.component';
 import { UserFormComponent } from '../shared/user-form/user-form.component';
@@ -32,6 +33,7 @@ import {
     HorizontalChipsComponent,
     MobileCardListComponent,
     MobileFabComponent,
+    DispensasiDisplayComponent,
     RundownDisplayComponent,
     RoleFormComponent,
     UserFormComponent,
@@ -60,6 +62,8 @@ export class HomeMobileComponent {
         return this.state.canManageBatches()
           ? 'Kelola Rundown'
           : 'Rundown Saya';
+      case 'dispensasi':
+        return 'Dispensasi';
       case 'users':
         return 'Kelola User';
       case 'roles':
