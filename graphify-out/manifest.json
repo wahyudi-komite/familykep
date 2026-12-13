@@ -330,8 +330,8 @@
     "semantic_hash": ""
   },
   "frontend/src/app/home/mobile/home-mobile.component.ts": {
-    "mtime": 1797143588.6651812,
-    "ast_hash": "2c88952866fd20e5790ec45b4d016082",
+    "mtime": 1797144539.363264,
+    "ast_hash": "950a3ef008fccc564771faaf35823641",
     "semantic_hash": ""
   },
   "frontend/src/app/home/state/home-dashboard-state.service.ts": {
@@ -380,8 +380,8 @@
     "semantic_hash": ""
   },
   "frontend/src/app/home/mobile/home-mobile.component.html": {
-    "mtime": 1797143588.6609776,
-    "ast_hash": "7ab0247815277175074807953a6ebe7b",
+    "mtime": 1797144539.3583765,
+    "ast_hash": "bdd528bfc3b3ba2ad4ecfe998edcc6dc",
     "semantic_hash": ""
   },
   "frontend/src/app/shared/mobile/bottom-sheet/bottom-sheet.component.html": {
@@ -822,6 +822,11 @@
   "frontend/src/app/home/shared/qr-scanner-panel/qr-scanner-panel.component.ts": {
     "mtime": 1797143588.6671927,
     "ast_hash": "1ba56290d0540d6f8097489df7b59b11",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/home/shared/mobile-app-menu-grid/mobile-app-menu-grid.component.ts": {
+    "mtime": 1797144539.3672087,
+    "ast_hash": "978274799dbd7abc9f7ebd32f384ce43",
     "semantic_hash": ""
   }
 }
