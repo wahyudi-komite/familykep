@@ -173,16 +173,16 @@ export class HomeDashboardStateService {
           icon: 'file-text',
         },
         {
-          id: 'qr',
-          label: 'QR Saya',
-          shortLabel: 'QR',
-          icon: 'qr-code',
-        },
-        {
           id: 'sos',
           label: 'SOS Panitia',
           shortLabel: 'SOS',
           icon: 'phone-call',
+        },
+        {
+          id: 'qr',
+          label: 'QR Saya',
+          shortLabel: 'QR',
+          icon: 'qr-code',
         },
       );
     }
@@ -598,6 +598,9 @@ export class HomeDashboardStateService {
           if (!this.meRundown()) {
             this.loadMeRundown();
           }
+          if (!this.canManageBatches() && !this.meFamily()) {
+            this.loadMeFamily();
+          }
         } else if (resolved === 'batch') {
           if (this.canManageBatches()) {
             this.loadBatches();
@@ -627,6 +630,8 @@ export class HomeDashboardStateService {
           }
         } else if (resolved === 'roles' && this.isSuperAdmin()) {
           this.loadRoles();
+        } else if (resolved === 'akun' && !this.meFamily()) {
+          this.loadMeFamily();
         }
       });
   }
@@ -666,6 +671,9 @@ export class HomeDashboardStateService {
       if (!this.meRundown()) {
         this.loadMeRundown();
       }
+      if (!this.canManageBatches() && !this.meFamily()) {
+        this.loadMeFamily();
+      }
     } else if (target === 'batch') {
       if (this.canManageBatches()) {
         this.loadBatches();
@@ -695,6 +703,8 @@ export class HomeDashboardStateService {
       }
     } else if (target === 'roles' && this.canManageBatches()) {
       this.loadRoles();
+    } else if (target === 'akun' && !this.meFamily()) {
+      this.loadMeFamily();
     }
   }
 
