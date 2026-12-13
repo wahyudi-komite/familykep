@@ -383,6 +383,13 @@
 
             <div class="mt-5 grid gap-2.5 border-t border-black/10 pt-4">
               <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-[#5C636A]">NPK</span>
+                <span class="font-mono-tabular rounded-full bg-black/5 px-2.5 py-1 text-[11px] font-bold text-[#14171A]">
+                  {{ user().username }}
+                </span>
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-semibold text-[#5C636A]">Status Keluarga</span>
                 <span class="font-mono-tabular rounded-full bg-black/5 px-2.5 py-1 text-[11px] font-bold text-[#14171A]">
                   {{ user().familyStatus || '-' }}
