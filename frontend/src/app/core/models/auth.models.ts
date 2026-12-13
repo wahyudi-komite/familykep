@@ -14,6 +14,7 @@ export interface AuthUser {
   cpasswd: number;
   lastLoginAt: string | null;
   loginCount: number;
+  familyStatus?: string | null;
   subjectType: 'USER';
 }
 

@@ -348,6 +348,7 @@ export class UsersService {
       cpasswd: user.cpasswd,
       lastLoginAt: user.lastLoginAt,
       loginCount: user.loginCount,
+      familyStatus: user.familyStatus ?? null,
       subjectType: 'USER',
     };
   }

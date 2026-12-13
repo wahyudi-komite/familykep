@@ -12,5 +12,6 @@ export interface AuthenticatedUser {
   cpasswd: number;
   lastLoginAt: Date | null;
   loginCount: number;
+  familyStatus?: string | null;
   subjectType: 'USER';
 }
