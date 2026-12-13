@@ -8,23 +8,16 @@ import { AppService } from './app.service.js';
 import { AttendanceModule } from './attendance/attendance.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { BatchesModule } from './batches/batches.module.js';
+import { FamilyInfoModule } from './family-info/family-info.module.js';
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard.js';
 import { PermissionsGuard } from './auth/guards/permissions.guard.js';
 import { validateEnvironment } from './config/env.validation.js';
 import { buildDatabaseOptions } from './database/database.config.js';
 import { RolesModule } from './roles/roles.module.js';
 import { UsersModule } from './users/users.module.js';
-import { createObserveModule } from '@nestjs/observe';
-
-export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
   imports: [
-    ObserveModule.forRoot({
-      appKey: process.env.OBSERVE_APP_KEY,
-      appSecret: process.env.OBSERVE_APP_SECRET,
-      serviceId: 'backend',
-    }),
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: ['.env', '.env.local'],
@@ -54,6 +47,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     AuthModule,
     BatchesModule,
     AttendanceModule,
+    FamilyInfoModule,
   ],
   controllers: [AppController],
   providers: [

@@ -141,7 +141,7 @@
             </ul>
             }
           </li>
-          } @else if (item.id !== 'rundown' && item.id !== 'dispensasi' && item.id !== 'scan' && item.id !== 'users' &&
+          } @else if (item.id !== 'rundown' && item.id !== 'dispensasi' && item.id !== 'scan' && item.id !== 'informasi' && item.id !== 'users' &&
           item.id !== 'roles') {
           <li>
             <button type="button"
@@ -290,12 +290,6 @@
         </div>
 
         <div class="mt-6 flex flex-wrap items-center gap-3">
-          <button type="button"
-            class="inline-flex h-10 items-center gap-2 rounded-xl bg-[#D91E2A] px-4 text-xs font-bold text-white transition-transform hover:brightness-95 active:scale-[0.97]"
-            (click)="state.setSection('batch')">
-            <span>{{ state.canManageBatches() ? 'Kelola Jadwal Batch' : 'Lihat Jadwal Kunjungan' }}</span>
-            <app-icon name="arrow-up-right" [size]="15" />
-          </button>
           <span class="font-mono-tabular text-xs text-[#5C636A]">
             {{ state.canManageBatches() ? state.accessEntries().length + ' izin aktif' : 'ADM Engine Plant' }}
           </span>
@@ -831,6 +825,14 @@
     <app-sos-panel />
     }
 
+    @case ('informasi') {
+      @if (state.canManageBatches()) {
+        <app-family-info-admin />
+      } @else {
+        <app-family-info-booklet />
+      }
+    }
+
     @case ('scan') {
     @if (state.canManageBatches()) {
     <app-qr-scanner-panel />
@@ -1352,7 +1354,7 @@
     </section>
 
     <div class="mt-4 max-w-2xl">
-      <app-participant-children-card />
+      <app-participant-children-card [showContactCta]="true" />
     </div>
     }
     }

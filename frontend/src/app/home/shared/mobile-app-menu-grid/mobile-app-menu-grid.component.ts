@@ -228,6 +228,15 @@ export class MobileAppMenuGridComponent {
 
     return [
       {
+        id: 'informasi',
+        label: 'Family Informasi',
+        icon: 'book-open',
+        circleClass:
+          'bg-gradient-to-br from-[#F59E0B] to-[#D97706] shadow-[0_8px_18px_-4px_rgba(245,158,11,0.65)]',
+        action: 'section',
+        sectionId: 'informasi',
+      },
+      {
         id: 'batch',
         label: 'Jadwal',
         icon: 'layers',

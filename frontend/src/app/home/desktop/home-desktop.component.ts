@@ -7,6 +7,8 @@ import { AppIconComponent } from '../../shared/ui/icon/app-icon.component';
 import { BatchDetailTabsComponent } from '../shared/batch-detail-tabs/batch-detail-tabs.component';
 import { BatchFormComponent } from '../shared/batch-form/batch-form.component';
 import { DispensasiDisplayComponent } from '../shared/dispensasi-display/dispensasi-display.component';
+import { FamilyInfoAdminComponent } from '../shared/family-info-admin/family-info-admin.component';
+import { FamilyInfoBookletComponent } from '../shared/family-info-booklet/family-info-booklet.component';
 import { MobileAppMenuGridComponent } from '../shared/mobile-app-menu-grid/mobile-app-menu-grid.component';
 import { ParticipantBatchStatusComponent } from '../shared/participant-batch-status/participant-batch-status.component';
 import { ParticipantChildrenCardComponent } from '../shared/participant-children-card/participant-children-card.component';
@@ -27,6 +29,8 @@ import { HomeDashboardStateService } from '../state/home-dashboard-state.service
     BatchDetailTabsComponent,
     BatchFormComponent,
     DispensasiDisplayComponent,
+    FamilyInfoAdminComponent,
+    FamilyInfoBookletComponent,
     MobileAppMenuGridComponent,
     ParticipantBatchStatusComponent,
     ParticipantChildrenCardComponent,

@@ -27,6 +27,7 @@ import {
 import { AuthService } from '../../core/services/auth.service';
 import { AttendanceService } from '../../core/services/attendance.service';
 import { BatchDocumentsService } from '../../core/services/batch-documents.service';
+import { FamilyInfoService } from '../../core/services/family-info.service';
 import { BatchParticipantsService } from '../../core/services/batch-participants.service';
 import { BatchesService } from '../../core/services/batches.service';
 import { MeRundownService } from '../../core/services/me-rundown.service';
@@ -43,6 +44,7 @@ export type NavSectionId =
   | 'qr'
   | 'scan'
   | 'sos'
+  | 'informasi'
   | 'users'
   | 'roles'
   | 'akses'
@@ -91,6 +93,7 @@ export class HomeDashboardStateService {
   private readonly attendanceService = inject(AttendanceService);
   private readonly batchesService = inject(BatchesService);
   private readonly batchDocumentsService = inject(BatchDocumentsService);
+  private readonly familyInfoService = inject(FamilyInfoService);
   private readonly rundownService = inject(RundownService);
   private readonly batchParticipantsService = inject(BatchParticipantsService);
   private readonly rolesService = inject(RolesService);
@@ -143,6 +146,12 @@ export class HomeDashboardStateService {
           icon: 'qr-code',
         },
         {
+          id: 'informasi',
+          label: 'Family Informasi',
+          shortLabel: 'Informasi',
+          icon: 'book-open',
+        },
+        {
           id: 'users',
           label: 'Kelola User',
           shortLabel: 'User',
@@ -160,6 +169,12 @@ export class HomeDashboardStateService {
       }
     } else {
       items.push(
+        {
+          id: 'informasi',
+          label: 'Family Informasi',
+          shortLabel: 'Informasi',
+          icon: 'book-open',
+        },
         {
           id: 'rundown',
           label: 'Rundown Saya',
@@ -200,7 +215,7 @@ export class HomeDashboardStateService {
   readonly adminMenuOpen = signal<boolean>(true);
   readonly adminSheetOpen = signal<boolean>(false);
   readonly isAdminSubSection = computed(() =>
-    ['batch', 'rundown', 'dispensasi', 'scan', 'users'].includes(
+    ['batch', 'rundown', 'dispensasi', 'scan', 'informasi', 'users'].includes(
       this.activeSection(),
     ),
   );
@@ -228,6 +243,12 @@ export class HomeDashboardStateService {
       label: 'Scan QR',
       shortLabel: 'Scan',
       icon: 'qr-code',
+    },
+    {
+      id: 'informasi',
+      label: 'Informasi',
+      shortLabel: 'Informasi',
+      icon: 'book-open',
     },
     {
       id: 'users',
@@ -429,6 +450,13 @@ export class HomeDashboardStateService {
   readonly excelImportFeedback = signal<string | null>(null);
   readonly excelImportError = signal<string | null>(null);
 
+  // Family Informasi Booklet state
+  readonly familyInfoPages = this.familyInfoService.pages;
+  readonly familyInfoLoading = this.familyInfoService.loading;
+  readonly familyInfoSaving = this.familyInfoService.saving;
+  readonly familyInfoError = signal<string | null>(null);
+  readonly familyInfoFeedback = signal<string | null>(null);
+
   readonly userInitials = computed(() => {
     const name = this.user()?.name.trim() ?? '';
     if (!name) return 'U';
@@ -623,6 +651,8 @@ export class HomeDashboardStateService {
           this.loadMeFamily();
         } else if (resolved === 'scan' && this.canManageBatches()) {
           this.loadAttendanceSummary();
+        } else if (resolved === 'informasi') {
+          this.loadFamilyInfo();
         } else if (resolved === 'users' && this.canManageBatches()) {
           this.loadUsers();
           if (this.batches().length === 0) {
@@ -654,7 +684,11 @@ export class HomeDashboardStateService {
     this.confirmDeleteBatchId.set(null);
     this.adminSheetOpen.set(false);
     this.superAdminSheetOpen.set(false);
-    if (['batch', 'rundown', 'dispensasi', 'scan', 'users'].includes(target)) {
+    if (
+      ['batch', 'rundown', 'dispensasi', 'scan', 'informasi', 'users'].includes(
+        target,
+      )
+    ) {
       this.adminMenuOpen.set(true);
     }
     if (['roles', 'akses'].includes(target)) {
@@ -696,6 +730,8 @@ export class HomeDashboardStateService {
       this.loadMeFamily();
     } else if (target === 'scan' && this.canManageBatches()) {
       this.loadAttendanceSummary();
+    } else if (target === 'informasi') {
+      this.loadFamilyInfo();
     } else if (target === 'users' && this.canManageBatches()) {
       this.loadUsers();
       if (this.batches().length === 0) {
@@ -1324,6 +1360,86 @@ export class HomeDashboardStateService {
           Array.isArray(msg)
             ? msg.join(', ')
             : (msg ?? 'Gagal mengimpor file Excel.'),
+        );
+      },
+    });
+  }
+
+  loadFamilyInfo(): void {
+    this.familyInfoError.set(null);
+    this.familyInfoService.loadPages().subscribe({
+      error: (err: { error?: { message?: string } }) => {
+        this.familyInfoError.set(
+          err?.error?.message ?? 'Gagal memuat halaman booklet informasi.',
+        );
+      },
+    });
+  }
+
+  uploadFamilyInfoFiles(files: File[]): void {
+    this.familyInfoError.set(null);
+    this.familyInfoFeedback.set(null);
+    const uploadNext = (index: number, uploaded: number) => {
+      if (index >= files.length) {
+        if (uploaded > 0) {
+          this.familyInfoFeedback.set(
+            `${uploaded} gambar booklet berhasil diunggah.`,
+          );
+        }
+        return;
+      }
+      this.familyInfoService.uploadPage(files[index]).subscribe({
+        next: () => uploadNext(index + 1, uploaded + 1),
+        error: (err: { error?: { message?: string | string[] } }) => {
+          const msg = err?.error?.message;
+          this.familyInfoError.set(
+            Array.isArray(msg)
+              ? msg.join(', ')
+              : (msg ?? 'Gagal mengunggah gambar booklet.'),
+          );
+        },
+      });
+    };
+    uploadNext(0, 0);
+  }
+
+  moveFamilyInfoPage(id: number, direction: 'up' | 'down'): void {
+    this.familyInfoError.set(null);
+    this.familyInfoFeedback.set(null);
+    this.familyInfoService.updatePage(id, { direction }).subscribe({
+      error: (err: { error?: { message?: string } }) => {
+        this.familyInfoError.set(
+          err?.error?.message ?? 'Gagal mengubah urutan halaman.',
+        );
+      },
+    });
+  }
+
+  updateFamilyInfoTitle(id: number, title: string): void {
+    this.familyInfoError.set(null);
+    this.familyInfoFeedback.set(null);
+    this.familyInfoService.updatePage(id, { title }).subscribe({
+      next: () => {
+        this.familyInfoFeedback.set('Judul halaman berhasil disimpan.');
+      },
+      error: (err: { error?: { message?: string } }) => {
+        this.familyInfoError.set(
+          err?.error?.message ?? 'Gagal menyimpan judul halaman.',
+        );
+      },
+    });
+  }
+
+  deleteFamilyInfoPage(id: number): void {
+    this.familyInfoError.set(null);
+    this.familyInfoFeedback.set(null);
+    this.familyInfoService.deletePage(id).subscribe({
+      next: () => {
+        this.familyInfoFeedback.set('Halaman booklet berhasil dihapus.');
+      },
+      error: (err: { error?: { message?: string } }) => {
+        this.familyInfoError.set(
+          err?.error?.message ?? 'Gagal menghapus halaman booklet.',
         );
       },
     });

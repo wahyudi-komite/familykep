@@ -123,6 +123,7 @@ export class AttendanceService {
       adultCount: snapshot.portions.totalAdults,
       childCount: snapshot.portions.totalChildren,
       scannedByUserId,
+      scannedAt: new Date(),
     });
     const saved = await this.scansRepository.save(scan);
     const updatedSnapshot = await this.buildSnapshot(user);

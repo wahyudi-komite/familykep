@@ -2,6 +2,7 @@ import type { DataSourceOptions } from 'typeorm';
 import { AttendanceScanEntity } from '../attendance/entities/attendance-scan.entity.js';
 import { BatchRundownEntity } from '../batches/entities/batch-rundown.entity.js';
 import { BatchEntity } from '../batches/entities/batch.entity.js';
+import { FamilyInfoPageEntity } from '../family-info/entities/family-info-page.entity.js';
 import { PermissionEntity } from '../roles/entities/permission.entity.js';
 import { RoleEntity } from '../roles/entities/role.entity.js';
 import { UserChildEntity } from '../users/entities/user-child.entity.js';
@@ -13,6 +14,7 @@ import { AddRundownAndBatchAssignment1733000003000 } from './migrations/17330000
 import { AddUserWaAndFamilyStatus1733000004000 } from './migrations/1733000004000-AddUserWaAndFamilyStatus.js';
 import { AddBatchDispensasiFiles1733000005000 } from './migrations/1733000005000-AddBatchDispensasiFiles.js';
 import { AddUserChildrenAndAttendance1733000006000 } from './migrations/1733000006000-AddUserChildrenAndAttendance.js';
+import { CreateFamilyInfoPages1733000007000 } from './migrations/1733000007000-CreateFamilyInfoPages.js';
 
 export const REGISTERED_ENTITIES = [
   RoleEntity,
@@ -22,6 +24,7 @@ export const REGISTERED_ENTITIES = [
   BatchEntity,
   BatchRundownEntity,
   AttendanceScanEntity,
+  FamilyInfoPageEntity,
 ];
 
 export const REGISTERED_MIGRATIONS = [
@@ -32,6 +35,7 @@ export const REGISTERED_MIGRATIONS = [
   AddUserWaAndFamilyStatus1733000004000,
   AddBatchDispensasiFiles1733000005000,
   AddUserChildrenAndAttendance1733000006000,
+  CreateFamilyInfoPages1733000007000,
 ];
 
 export function buildDatabaseOptions(

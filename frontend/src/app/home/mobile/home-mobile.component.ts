@@ -13,6 +13,8 @@ import { AppIconComponent } from '../../shared/ui/icon/app-icon.component';
 import { BatchDetailTabsComponent } from '../shared/batch-detail-tabs/batch-detail-tabs.component';
 import { BatchFormComponent } from '../shared/batch-form/batch-form.component';
 import { DispensasiDisplayComponent } from '../shared/dispensasi-display/dispensasi-display.component';
+import { FamilyInfoAdminComponent } from '../shared/family-info-admin/family-info-admin.component';
+import { FamilyInfoBookletComponent } from '../shared/family-info-booklet/family-info-booklet.component';
 import { MobileAppMenuGridComponent } from '../shared/mobile-app-menu-grid/mobile-app-menu-grid.component';
 import { ParticipantBatchStatusComponent } from '../shared/participant-batch-status/participant-batch-status.component';
 import { ParticipantChildrenCardComponent } from '../shared/participant-children-card/participant-children-card.component';
@@ -40,6 +42,8 @@ import {
     MobileCardListComponent,
     MobileFabComponent,
     DispensasiDisplayComponent,
+    FamilyInfoAdminComponent,
+    FamilyInfoBookletComponent,
     MobileAppMenuGridComponent,
     ParticipantBatchStatusComponent,
     ParticipantChildrenCardComponent,
@@ -80,6 +84,8 @@ export class HomeMobileComponent {
         return 'QR & Keluarga';
       case 'sos':
         return 'SOS Panitia';
+      case 'informasi':
+        return 'Family Informasi';
       case 'scan':
         return 'Scan QR';
       case 'users':

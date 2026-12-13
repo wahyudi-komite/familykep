@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, input, OnInit, signal } from '@angular/core';
 import { environment } from '../../../../environments/environment';
 import { AppIconComponent } from '../../../shared/ui/icon/app-icon.component';
 import { HomeDashboardStateService } from '../../state/home-dashboard-state.service';
@@ -11,26 +11,17 @@ const FALLBACK_PANITIA_WA = '6282298227670';
   imports: [AppIconComponent],
   template: `
     <article class="rounded-2xl border border-black/10 bg-white p-4 sm:p-5">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <span class="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.14em] text-[#5C636A]">
-            DATA ANAK &amp; PORSI KELUARGA
-          </span>
-          @if (family(); as data) {
-            <p class="mt-0.5 text-xs text-[#5C636A]">
-              Total Keluarga: <strong class="text-[#14171A]">{{ data.portions.totalAdults + data.portions.totalChildren }} orang</strong>
-              · Dewasa: <strong class="text-[#14171A]">{{ data.portions.totalAdults }}</strong>
-              · Anak-anak (≤10 thn): <strong class="text-[#14171A]">{{ data.portions.totalChildren }}</strong>
-            </p>
-          }
-        </div>
-        <button
-          type="button"
-          class="font-mono-tabular text-xs font-semibold text-[#B3121D] hover:underline"
-          (click)="state.setSection('qr')"
-        >
-          Buka QR Saya →
-        </button>
+      <div>
+        <span class="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.14em] text-[#5C636A]">
+          DATA ANAK &amp; PORSI KELUARGA
+        </span>
+        @if (family(); as data) {
+          <p class="mt-0.5 text-xs text-[#5C636A]">
+            Total Keluarga: <strong class="text-[#14171A]">{{ data.portions.totalAdults + data.portions.totalChildren }} orang</strong>
+            · Dewasa: <strong class="text-[#14171A]">{{ data.portions.totalAdults }}</strong>
+            · Anak-anak (≤10 thn): <strong class="text-[#14171A]">{{ data.portions.totalChildren }}</strong>
+          </p>
+        }
       </div>
 
       @if (state.meFamilyLoading() && !family()) {
@@ -67,20 +58,22 @@ const FALLBACK_PANITIA_WA = '6282298227670';
           </ul>
         }
 
-        <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-amber-200 bg-amber-50/70 px-3.5 py-2.5">
-          <p class="text-[11px] leading-snug text-[#5C636A]">
-            Jika ada data yang tidak sesuai, silakan menghubungi panitia.
-          </p>
-          <a
-            [href]="whatsappUrl()"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[#16A34A] px-3 text-[11px] font-bold text-white transition-all hover:brightness-95 active:scale-[0.98]"
-          >
-            <app-icon name="phone-call" [size]="13" />
-            <span>Hubungi Panitia</span>
-          </a>
-        </div>
+        @if (showContactCta()) {
+          <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-amber-200 bg-amber-50/70 px-3.5 py-2.5">
+            <p class="text-[11px] leading-snug text-[#5C636A]">
+              Jika ada data yang tidak sesuai, silakan menghubungi panitia.
+            </p>
+            <a
+              [href]="whatsappUrl()"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[#16A34A] px-3 text-[11px] font-bold text-white transition-all hover:brightness-95 active:scale-[0.98]"
+            >
+              <app-icon name="phone-call" [size]="13" />
+              <span>Hubungi Panitia (WA)</span>
+            </a>
+          </div>
+        }
       }
     </article>
   `,
@@ -88,6 +81,7 @@ const FALLBACK_PANITIA_WA = '6282298227670';
 export class ParticipantChildrenCardComponent implements OnInit {
   private readonly http = inject(HttpClient);
   readonly state = inject(HomeDashboardStateService);
+  readonly showContactCta = input<boolean>(false);
   readonly family = computed(() => this.state.meFamily());
   readonly panitiaWa = signal<string>(FALLBACK_PANITIA_WA);
 
