@@ -371,24 +371,208 @@
             </div>
           </article>
 
-          <!-- Role & Status Bento (5 cols) -->
+          <!-- Mobile-App Style Navigation Menu Bento (5 cols) -->
           <article
             class="spotlight-card col-span-12 flex flex-col justify-between rounded-2xl border border-black/10 bg-white p-6 transition-colors hover:border-black/25 lg:col-span-5"
             (mousemove)="onCardMouseMove($event)"
           >
-            <span
-              class="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5C636A]"
-            >
-              ROLE &amp; STATUS AKUN
-            </span>
-            <p class="mt-3 text-2xl font-bold capitalize tracking-tight">
-              {{ user().role.name }}
-            </p>
-            <p class="mt-1.5 text-sm text-[#5C636A]">
-              {{ user().role.description || 'Role aktif untuk sesi saat ini.' }}
-            </p>
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span
+                  class="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5C636A]"
+                >
+                  MENU NAVIGASI
+                </span>
+                <span
+                  class="font-mono-tabular rounded-full border border-black/10 bg-[#F7F8F5] px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#14171A]"
+                >
+                  {{ user().role.name }}
+                </span>
+              </div>
 
-            <div class="mt-5 grid gap-3 border-t border-black/10 pt-4">
+              <div class="mt-4 grid grid-cols-2 gap-2.5">
+                @if (state.canManageBatches()) {
+                  @for (sub of state.adminSubItems; track sub.id) {
+                    <button
+                      type="button"
+                      class="group flex flex-col items-start gap-2.5 rounded-2xl border border-black/10 bg-[#F7F8F5] p-3.5 text-left transition-all hover:border-[#D91E2A]/40 hover:bg-white active:scale-[0.97]"
+                      (click)="state.setSection(sub.id)"
+                    >
+                      <span
+                        class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 bg-white text-[#14171A] transition-colors group-hover:border-[#D91E2A] group-hover:bg-[#D91E2A] group-hover:text-white"
+                      >
+                        <app-icon [name]="sub.icon" [size]="18" />
+                      </span>
+                      <div class="min-w-0">
+                        <p class="truncate text-xs font-bold text-[#14171A]">
+                          {{ sub.label }}
+                        </p>
+                        <p class="mt-0.5 truncate text-[11px] text-[#5C636A]">
+                          @switch (sub.id) {
+                            @case ('batch') { Jadwal &amp; kuota }
+                            @case ('rundown') { Susunan acara }
+                            @case ('dispensasi') { PDF surat }
+                            @case ('users') { Akun peserta }
+                          }
+                        </p>
+                      </div>
+                    </button>
+                  }
+
+                  @if (state.isSuperAdmin()) {
+                    @for (sub of state.superAdminSubItems; track sub.id) {
+                      <button
+                        type="button"
+                        class="group flex flex-col items-start gap-2.5 rounded-2xl border border-black/10 bg-[#F7F8F5] p-3.5 text-left transition-all hover:border-[#D91E2A]/40 hover:bg-white active:scale-[0.97]"
+                        (click)="state.setSection(sub.id)"
+                      >
+                        <span
+                          class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 bg-white text-[#14171A] transition-colors group-hover:border-[#D91E2A] group-hover:bg-[#D91E2A] group-hover:text-white"
+                        >
+                          <app-icon [name]="sub.icon" [size]="18" />
+                        </span>
+                        <div class="min-w-0">
+                          <p class="truncate text-xs font-bold text-[#14171A]">
+                            {{ sub.label }}
+                          </p>
+                          <p class="mt-0.5 truncate text-[11px] text-[#5C636A]">
+                            {{ sub.id === 'roles' ? 'Hak role' : 'Izin akses' }}
+                          </p>
+                        </div>
+                      </button>
+                    }
+                  }
+
+                  <button
+                    type="button"
+                    class="group flex flex-col items-start gap-2.5 rounded-2xl border border-black/10 bg-[#F7F8F5] p-3.5 text-left transition-all hover:border-[#D91E2A]/40 hover:bg-white active:scale-[0.97]"
+                    (click)="state.setSection('akun')"
+                  >
+                    <span
+                      class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 bg-white text-[#14171A] transition-colors group-hover:border-[#D91E2A] group-hover:bg-[#D91E2A] group-hover:text-white"
+                    >
+                      <app-icon name="user" [size]="18" />
+                    </span>
+                    <div class="min-w-0">
+                      <p class="truncate text-xs font-bold text-[#14171A]">Profil &amp; Sesi</p>
+                      <p class="mt-0.5 truncate text-[11px] text-[#5C636A]">Info akun Anda</p>
+                    </div>
+                  </button>
+
+                  <a
+                    routerLink="/change-password"
+                    class="group flex flex-col items-start gap-2.5 rounded-2xl border border-black/10 bg-[#F7F8F5] p-3.5 text-left transition-all hover:border-[#D91E2A]/40 hover:bg-white active:scale-[0.97]"
+                  >
+                    <span
+                      class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 bg-white text-[#14171A] transition-colors group-hover:border-[#D91E2A] group-hover:bg-[#D91E2A] group-hover:text-white"
+                    >
+                      <app-icon name="lock" [size]="18" />
+                    </span>
+                    <div class="min-w-0">
+                      <p class="truncate text-xs font-bold text-[#14171A]">Ganti Password</p>
+                      <p class="mt-0.5 truncate text-[11px] text-[#5C636A]">Keamanan akun</p>
+                    </div>
+                  </a>
+                } @else {
+                  <button
+                    type="button"
+                    class="group flex flex-col items-start gap-2.5 rounded-2xl border border-black/10 bg-[#F7F8F5] p-3.5 text-left transition-all hover:border-[#D91E2A]/40 hover:bg-white active:scale-[0.97]"
+                    (click)="state.setSection('batch')"
+                  >
+                    <span
+                      class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 bg-white text-[#14171A] transition-colors group-hover:border-[#D91E2A] group-hover:bg-[#D91E2A] group-hover:text-white"
+                    >
+                      <app-icon name="layers" [size]="18" />
+                    </span>
+                    <div class="min-w-0">
+                      <p class="truncate text-xs font-bold text-[#14171A]">Jadwal Kunjungan</p>
+                      <p class="mt-0.5 truncate text-[11px] text-[#5C636A]">Daftar sesi buka</p>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="group flex flex-col items-start gap-2.5 rounded-2xl border border-black/10 bg-[#F7F8F5] p-3.5 text-left transition-all hover:border-[#D91E2A]/40 hover:bg-white active:scale-[0.97]"
+                    (click)="state.setSection('rundown')"
+                  >
+                    <span
+                      class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 bg-white text-[#14171A] transition-colors group-hover:border-[#D91E2A] group-hover:bg-[#D91E2A] group-hover:text-white"
+                    >
+                      <app-icon name="calendar" [size]="18" />
+                    </span>
+                    <div class="min-w-0">
+                      <p class="truncate text-xs font-bold text-[#14171A]">Rundown Saya</p>
+                      <p class="mt-0.5 truncate text-[11px] text-[#5C636A]">Susunan acara</p>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="group flex flex-col items-start gap-2.5 rounded-2xl border border-black/10 bg-[#F7F8F5] p-3.5 text-left transition-all hover:border-[#D91E2A]/40 hover:bg-white active:scale-[0.97]"
+                    (click)="state.setSection('dispensasi')"
+                  >
+                    <span
+                      class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 bg-white text-[#14171A] transition-colors group-hover:border-[#D91E2A] group-hover:bg-[#D91E2A] group-hover:text-white"
+                    >
+                      <app-icon name="file-text" [size]="18" />
+                    </span>
+                    <div class="min-w-0">
+                      <p class="truncate text-xs font-bold text-[#14171A]">Dispensasi</p>
+                      <p class="mt-0.5 truncate text-[11px] text-[#5C636A]">Surat &amp; undangan</p>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="group flex flex-col items-start gap-2.5 rounded-2xl border border-black/10 bg-[#F7F8F5] p-3.5 text-left transition-all hover:border-[#D91E2A]/40 hover:bg-white active:scale-[0.97]"
+                    (click)="state.setSection('akun')"
+                  >
+                    <span
+                      class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 bg-white text-[#14171A] transition-colors group-hover:border-[#D91E2A] group-hover:bg-[#D91E2A] group-hover:text-white"
+                    >
+                      <app-icon name="user" [size]="18" />
+                    </span>
+                    <div class="min-w-0">
+                      <p class="truncate text-xs font-bold text-[#14171A]">Profil &amp; Sesi</p>
+                      <p class="mt-0.5 truncate text-[11px] text-[#5C636A]">Info akun Anda</p>
+                    </div>
+                  </button>
+
+                  <a
+                    routerLink="/change-password"
+                    class="group flex flex-col items-start gap-2.5 rounded-2xl border border-black/10 bg-[#F7F8F5] p-3.5 text-left transition-all hover:border-[#D91E2A]/40 hover:bg-white active:scale-[0.97]"
+                  >
+                    <span
+                      class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 bg-white text-[#14171A] transition-colors group-hover:border-[#D91E2A] group-hover:bg-[#D91E2A] group-hover:text-white"
+                    >
+                      <app-icon name="lock" [size]="18" />
+                    </span>
+                    <div class="min-w-0">
+                      <p class="truncate text-xs font-bold text-[#14171A]">Ganti Password</p>
+                      <p class="mt-0.5 truncate text-[11px] text-[#5C636A]">Keamanan akun</p>
+                    </div>
+                  </a>
+
+                  <button
+                    type="button"
+                    class="group flex flex-col items-start gap-2.5 rounded-2xl border border-black/10 bg-[#F7F8F5] p-3.5 text-left transition-all hover:border-[#D91E2A]/40 hover:bg-white active:scale-[0.97]"
+                    (click)="logoutRequested.emit()"
+                  >
+                    <span
+                      class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 bg-white text-[#D91E2A] transition-colors group-hover:border-[#D91E2A] group-hover:bg-[#D91E2A] group-hover:text-white"
+                    >
+                      <app-icon name="log-out" [size]="18" />
+                    </span>
+                    <div class="min-w-0">
+                      <p class="truncate text-xs font-bold text-[#14171A]">Keluar</p>
+                      <p class="mt-0.5 truncate text-[11px] text-[#5C636A]">Akhiri sesi</p>
+                    </div>
+                  </button>
+                }
+              </div>
+            </div>
+
+            <div class="mt-5 grid gap-2.5 border-t border-black/10 pt-4">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-semibold text-[#5C636A]">Batch Terdaftar</span>
                 @if (state.meBatch(); as batch) {

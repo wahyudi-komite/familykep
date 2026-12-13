@@ -59,6 +59,22 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
           }),
         );
       }
+      if (error instanceof HttpErrorResponse && error.status === 0) {
+        return throwError(
+          () =>
+            new HttpErrorResponse({
+              error: {
+                message:
+                  'Server belum siap atau sedang tidak dapat dihubungi. Silakan coba beberapa saat lagi.',
+              },
+              headers: error.headers,
+              status: 0,
+              statusText: error.statusText,
+              url: error.url ?? undefined,
+            }),
+        );
+      }
+
       return throwError(() => error);
     }),
   );
