@@ -1,4 +1,4 @@
-import { Component, computed, inject, output } from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
 import { Router } from '@angular/router';
 import {
   AppIconComponent,
@@ -23,7 +23,11 @@ interface MobileMenuTile {
   imports: [AppIconComponent],
   template: `
     <section
-      class="rounded-2xl border border-black/10 bg-white p-4"
+      [class]="
+        embedded()
+          ? ''
+          : 'rounded-2xl border border-black/10 bg-white p-4'
+      "
       aria-label="Menu Utama"
     >
       <div class="mb-3 flex items-center justify-between gap-2">
@@ -66,6 +70,7 @@ interface MobileMenuTile {
 export class MobileAppMenuGridComponent {
   readonly state = inject(HomeDashboardStateService);
   private readonly router = inject(Router);
+  readonly embedded = input<boolean>(false);
   readonly logoutRequested = output<void>();
 
   readonly menuItems = computed<MobileMenuTile[]>(() => {
