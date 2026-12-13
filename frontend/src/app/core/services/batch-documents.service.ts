@@ -85,4 +85,11 @@ export class BatchDocumentsService {
     const suffix = download ? '?download=1' : '';
     return `${this.apiBaseUrl}/me/documents/${docType}${suffix}`;
   }
+
+  fetchMeDocumentBlob(docType: BatchDocumentType): Observable<Blob> {
+    return this.http.get(`${this.apiBaseUrl}/me/documents/${docType}`, {
+      withCredentials: true,
+      responseType: 'blob',
+    });
+  }
 }
