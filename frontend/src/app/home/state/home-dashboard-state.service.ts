@@ -42,6 +42,7 @@ export type NavSectionId =
   | 'dispensasi'
   | 'qr'
   | 'scan'
+  | 'sos'
   | 'users'
   | 'roles'
   | 'akses'
@@ -176,6 +177,12 @@ export class HomeDashboardStateService {
           label: 'QR Saya',
           shortLabel: 'QR',
           icon: 'qr-code',
+        },
+        {
+          id: 'sos',
+          label: 'SOS Panitia',
+          shortLabel: 'SOS',
+          icon: 'phone-call',
         },
       );
     }

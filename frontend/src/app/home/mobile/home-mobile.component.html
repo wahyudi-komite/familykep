@@ -108,27 +108,6 @@
         <!-- Quick Status Cards -->
         <section class="mt-3 grid gap-2.5">
           <article class="flex items-center justify-between gap-3 rounded-2xl border border-black/10 bg-white p-4">
-            <div>
-              <span class="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-[#5C636A]">
-                Status Akun
-              </span>
-              <p class="mt-0.5 text-sm font-bold">
-                {{ user().isActive ? 'Akun Aktif' : 'Akun Nonaktif' }}
-              </p>
-            </div>
-            <span
-              class="font-mono-tabular rounded-full px-2.5 py-1 text-[10px] font-bold"
-              [class]="
-                user().cpasswd === 0
-                  ? 'bg-[#D91E2A]/10 text-[#B3121D]'
-                  : 'bg-[#3E9A2B]/10 text-[#2E7A1F]'
-              "
-            >
-              {{ user().cpasswd === 0 ? 'PERLU GANTI PASSWORD' : 'PASSWORD OK' }}
-            </span>
-          </article>
-
-          <article class="flex items-center justify-between gap-3 rounded-2xl border border-black/10 bg-white p-4">
             @if (state.meBatch(); as batch) {
               <div class="min-w-0">
                 <span class="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-[#2E7A1F]">
@@ -189,6 +168,27 @@
                   : 'Baru saja'
               }}
             </p>
+          </article>
+
+          <article class="flex items-center justify-between gap-3 rounded-2xl border border-black/10 bg-white p-4">
+            <div>
+              <span class="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-[#5C636A]">
+                Status Akun
+              </span>
+              <p class="mt-0.5 text-sm font-bold">
+                {{ user().isActive ? 'Akun Aktif' : 'Akun Nonaktif' }}
+              </p>
+            </div>
+            <span
+              class="font-mono-tabular rounded-full px-2.5 py-1 text-[10px] font-bold"
+              [class]="
+                user().cpasswd === 0
+                  ? 'bg-[#D91E2A]/10 text-[#B3121D]'
+                  : 'bg-[#3E9A2B]/10 text-[#2E7A1F]'
+              "
+            >
+              {{ user().cpasswd === 0 ? 'PERLU GANTI PASSWORD' : 'PASSWORD OK' }}
+            </span>
           </article>
         </section>
       }
@@ -614,6 +614,10 @@
         <app-qr-family-display />
       }
 
+      @case ('sos') {
+        <app-sos-panel />
+      }
+
       @case ('scan') {
         @if (state.canManageBatches()) {
           <app-qr-scanner-panel />
@@ -769,7 +773,7 @@
       }
     } @else {
       @for (item of state.navItems(); track item.id) {
-        @if (item.id !== 'batch') {
+        @if (item.id !== 'batch' && item.id !== 'sos') {
           <button
             type="button"
             class="flex min-h-[48px] min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold transition-all duration-200 active:scale-[0.97]"

@@ -823,6 +823,10 @@
     <app-qr-family-display />
     }
 
+    @case ('sos') {
+    <app-sos-panel />
+    }
+
     @case ('scan') {
     @if (state.canManageBatches()) {
     <app-qr-scanner-panel />

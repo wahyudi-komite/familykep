@@ -18,6 +18,7 @@ import { ParticipantBatchStatusComponent } from '../shared/participant-batch-sta
 import { QrFamilyDisplayComponent } from '../shared/qr-family-display/qr-family-display.component';
 import { QrScannerPanelComponent } from '../shared/qr-scanner-panel/qr-scanner-panel.component';
 import { RundownDisplayComponent } from '../shared/rundown-display/rundown-display.component';
+import { SosPanelComponent } from '../shared/sos-panel/sos-panel.component';
 import { RoleFormComponent } from '../shared/role-form/role-form.component';
 import { UserFormComponent } from '../shared/user-form/user-form.component';
 import {
@@ -43,6 +44,7 @@ import {
     QrFamilyDisplayComponent,
     QrScannerPanelComponent,
     RundownDisplayComponent,
+    SosPanelComponent,
     RoleFormComponent,
     UserFormComponent,
   ],
@@ -74,6 +76,8 @@ export class HomeMobileComponent {
         return 'Dispensasi';
       case 'qr':
         return 'QR & Keluarga';
+      case 'sos':
+        return 'SOS Panitia';
       case 'scan':
         return 'Scan QR';
       case 'users':

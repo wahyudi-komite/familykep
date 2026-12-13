@@ -280,6 +280,15 @@ export class MobileAppMenuGridComponent {
           'bg-gradient-to-br from-[#6366F1] to-[#4F46E5] shadow-[0_8px_18px_-4px_rgba(99,102,241,0.65)]',
         action: 'password',
       },
+      {
+        id: 'sos',
+        label: 'SOS Panitia',
+        icon: 'phone-call',
+        circleClass:
+          'bg-gradient-to-br from-[#EF4444] to-[#B91C1C] shadow-[0_8px_18px_-4px_rgba(239,68,68,0.7)]',
+        action: 'section',
+        sectionId: 'sos',
+      },
     ];
   });
 
