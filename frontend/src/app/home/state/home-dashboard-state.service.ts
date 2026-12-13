@@ -20,7 +20,12 @@ import {
   UpdateRundownRequest,
   UpdateUserRequest,
 } from '../../core/models/rundown.models';
+import {
+  AttendanceCheckpoint,
+  FamilyAttendanceSnapshot,
+} from '../../core/models/attendance.models';
 import { AuthService } from '../../core/services/auth.service';
+import { AttendanceService } from '../../core/services/attendance.service';
 import { BatchDocumentsService } from '../../core/services/batch-documents.service';
 import { BatchParticipantsService } from '../../core/services/batch-participants.service';
 import { BatchesService } from '../../core/services/batches.service';
@@ -35,6 +40,8 @@ export type NavSectionId =
   | 'batch'
   | 'rundown'
   | 'dispensasi'
+  | 'qr'
+  | 'scan'
   | 'users'
   | 'roles'
   | 'akses'
@@ -80,6 +87,7 @@ export interface ChipItem {
 @Injectable()
 export class HomeDashboardStateService {
   private readonly authService = inject(AuthService);
+  private readonly attendanceService = inject(AttendanceService);
   private readonly batchesService = inject(BatchesService);
   private readonly batchDocumentsService = inject(BatchDocumentsService);
   private readonly rundownService = inject(RundownService);
@@ -128,6 +136,12 @@ export class HomeDashboardStateService {
           icon: 'file-text',
         },
         {
+          id: 'scan',
+          label: 'Scan QR',
+          shortLabel: 'Scan',
+          icon: 'qr-code',
+        },
+        {
           id: 'users',
           label: 'Kelola User',
           shortLabel: 'User',
@@ -157,6 +171,12 @@ export class HomeDashboardStateService {
           shortLabel: 'Dispensasi',
           icon: 'file-text',
         },
+        {
+          id: 'qr',
+          label: 'QR Saya',
+          shortLabel: 'QR',
+          icon: 'qr-code',
+        },
       );
     }
 
@@ -173,7 +193,9 @@ export class HomeDashboardStateService {
   readonly adminMenuOpen = signal<boolean>(true);
   readonly adminSheetOpen = signal<boolean>(false);
   readonly isAdminSubSection = computed(() =>
-    ['batch', 'rundown', 'dispensasi', 'users'].includes(this.activeSection()),
+    ['batch', 'rundown', 'dispensasi', 'scan', 'users'].includes(
+      this.activeSection(),
+    ),
   );
   readonly adminSubItems: NavItem[] = [
     {
@@ -193,6 +215,12 @@ export class HomeDashboardStateService {
       label: 'Dispensasi',
       shortLabel: 'Dispensasi',
       icon: 'file-text',
+    },
+    {
+      id: 'scan',
+      label: 'Scan QR',
+      shortLabel: 'Scan',
+      icon: 'qr-code',
     },
     {
       id: 'users',
@@ -381,6 +409,19 @@ export class HomeDashboardStateService {
   readonly meDocumentsLoading = this.batchDocumentsService.meLoading;
   readonly meDocumentsError = signal<string | null>(null);
 
+  // Family QR & Attendance Scanner state
+  readonly meFamily = this.attendanceService.meFamily;
+  readonly meFamilyLoading = this.attendanceService.meLoading;
+  readonly meFamilyError = signal<string | null>(null);
+  readonly scannedPreview = signal<FamilyAttendanceSnapshot | null>(null);
+  readonly attendanceScanning = this.attendanceService.scanning;
+  readonly scanError = signal<string | null>(null);
+  readonly scanFeedback = signal<string | null>(null);
+  readonly attendanceSummary = this.attendanceService.summary;
+  readonly excelImporting = this.attendanceService.importing;
+  readonly excelImportFeedback = signal<string | null>(null);
+  readonly excelImportError = signal<string | null>(null);
+
   readonly userInitials = computed(() => {
     const name = this.user()?.name.trim() ?? '';
     if (!name) return 'U';
@@ -564,6 +605,10 @@ export class HomeDashboardStateService {
           } else {
             this.loadMeDocuments();
           }
+        } else if (resolved === 'qr') {
+          this.loadMeFamily();
+        } else if (resolved === 'scan' && this.canManageBatches()) {
+          this.loadAttendanceSummary();
         } else if (resolved === 'users' && this.canManageBatches()) {
           this.loadUsers();
           if (this.batches().length === 0) {
@@ -593,7 +638,7 @@ export class HomeDashboardStateService {
     this.confirmDeleteBatchId.set(null);
     this.adminSheetOpen.set(false);
     this.superAdminSheetOpen.set(false);
-    if (['batch', 'rundown', 'dispensasi', 'users'].includes(target)) {
+    if (['batch', 'rundown', 'dispensasi', 'scan', 'users'].includes(target)) {
       this.adminMenuOpen.set(true);
     }
     if (['roles', 'akses'].includes(target)) {
@@ -624,6 +669,10 @@ export class HomeDashboardStateService {
       } else {
         this.loadMeDocuments();
       }
+    } else if (target === 'qr') {
+      this.loadMeFamily();
+    } else if (target === 'scan' && this.canManageBatches()) {
+      this.loadAttendanceSummary();
     } else if (target === 'users' && this.canManageBatches()) {
       this.loadUsers();
       if (this.batches().length === 0) {
@@ -1175,6 +1224,84 @@ export class HomeDashboardStateService {
 
   getMeDocumentUrl(docType: BatchDocumentType, download = false): string {
     return this.batchDocumentsService.getMeDocumentUrl(docType, download);
+  }
+
+  loadMeFamily(): void {
+    this.meFamilyError.set(null);
+    this.attendanceService.loadMeFamily().subscribe({
+      error: (err: { error?: { message?: string } }) => {
+        this.meFamilyError.set(
+          err?.error?.message ?? 'Gagal memuat QR Code & data keluarga.',
+        );
+      },
+    });
+  }
+
+  previewAttendanceCode(code: string): void {
+    this.scanError.set(null);
+    this.scanFeedback.set(null);
+    this.attendanceService.previewByCode(code).subscribe({
+      next: (res) => {
+        this.scannedPreview.set(res);
+      },
+      error: (err: { error?: { message?: string } }) => {
+        this.scannedPreview.set(null);
+        this.scanError.set(
+          err?.error?.message ?? 'Peserta tidak ditemukan dari kode QR/NPK.',
+        );
+      },
+    });
+  }
+
+  recordAttendanceScan(code: string, checkpoint: AttendanceCheckpoint): void {
+    this.scanError.set(null);
+    this.scanFeedback.set(null);
+    this.attendanceService.recordScan(code, checkpoint).subscribe({
+      next: (res) => {
+        this.scannedPreview.set(res.snapshot);
+        const label =
+          checkpoint === 'registrasi' ? 'Registrasi & Snack' : 'Makan Siang';
+        this.scanFeedback.set(
+          `${label} untuk ${res.snapshot.user.name} (${res.scan.adultCount} Dewasa, ${res.scan.childCount} Anak) berhasil dicatat.`,
+        );
+        this.loadAttendanceSummary();
+      },
+      error: (err: { error?: { message?: string } }) => {
+        this.scanError.set(
+          err?.error?.message ?? 'Gagal mencatat scan peserta.',
+        );
+      },
+    });
+  }
+
+  loadAttendanceSummary(batchId?: number): void {
+    this.attendanceService.loadSummary(batchId).subscribe();
+  }
+
+  onExcelFileSelected(batchId: number | null, event: Event): void {
+    const input = event.target as HTMLInputElement | null;
+    const file = input?.files?.[0];
+    if (input) input.value = '';
+    if (!file) return;
+
+    this.excelImportError.set(null);
+    this.excelImportFeedback.set(null);
+    this.attendanceService.importExcel(file, batchId).subscribe({
+      next: (res) => {
+        this.excelImportFeedback.set(
+          `Import Excel selesai: ${res.importedCount} peserta (${res.createdCount} baru, ${res.updatedCount} diperbarui, ${res.childrenCount} anak).`,
+        );
+        this.loadUsers();
+      },
+      error: (err: { error?: { message?: string | string[] } }) => {
+        const msg = err?.error?.message;
+        this.excelImportError.set(
+          Array.isArray(msg)
+            ? msg.join(', ')
+            : (msg ?? 'Gagal mengimpor file Excel.'),
+        );
+      },
+    });
   }
 
   openDetail(entry: AccessEntry): void {

@@ -1,0 +1,86 @@
+export type AttendanceCheckpoint = 'registrasi' | 'lunch';
+
+export interface ChildInfo {
+  id: number;
+  childOrder: number;
+  name: string;
+  ageRange: string;
+  isAdultPortion: boolean;
+}
+
+export interface FamilyPortionBreakdown {
+  employeeCount: number;
+  spouseCount: number;
+  adultChildrenCount: number;
+  kidChildrenCount: number;
+  totalAdults: number;
+  totalChildren: number;
+}
+
+export interface ScanRecord {
+  id: number;
+  checkpoint: AttendanceCheckpoint;
+  adultCount: number;
+  childCount: number;
+  scannedAt: string;
+}
+
+export interface FamilyAttendanceSnapshot {
+  user: {
+    id: number;
+    username: string;
+    name: string;
+    wa: string | null;
+    familyStatus: string | null;
+    transportMode: string | null;
+    qrToken: string;
+  };
+  batch: {
+    id: number;
+    code: string;
+    name: string;
+    visitDate: string;
+    startTime: string;
+    endTime: string;
+    location: string;
+  } | null;
+  children: ChildInfo[];
+  portions: FamilyPortionBreakdown;
+  registrasiScan: ScanRecord | null;
+  lunchScan: ScanRecord | null;
+  canScanRegistrasi: boolean;
+  canScanLunch: boolean;
+  lunchBlockedReason: string | null;
+}
+
+export interface AttendanceScanResponse {
+  scan: ScanRecord;
+  snapshot: FamilyAttendanceSnapshot;
+}
+
+export interface AttendanceSummaryResponse {
+  registrasiCount: number;
+  registrasiAdults: number;
+  registrasiChildren: number;
+  lunchCount: number;
+  lunchAdults: number;
+  lunchChildren: number;
+  recentScans: Array<{
+    id: number;
+    checkpoint: AttendanceCheckpoint;
+    adultCount: number;
+    childCount: number;
+    scannedAt: string;
+    username: string;
+    name: string;
+    batchCode: string | null;
+  }>;
+}
+
+export interface ExcelImportResult {
+  importedCount: number;
+  createdCount: number;
+  updatedCount: number;
+  childrenCount: number;
+  batchId: number | null;
+}

@@ -699,7 +699,7 @@
         ? state.isSuperAdmin()
           ? 'grid-cols-4'
           : 'grid-cols-3'
-        : 'grid-cols-6'
+        : 'grid-cols-5'
     "
     style="bottom: calc(0.65rem + env(safe-area-inset-bottom));"
     aria-label="Navigasi utama"
@@ -760,23 +760,25 @@
       }
     } @else {
       @for (item of state.navItems(); track item.id) {
-        <button
-          type="button"
-          class="flex min-h-[48px] min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold transition-all duration-200 active:scale-[0.97]"
-          [class]="
-            state.activeSection() === item.id
-              ? 'bg-[#14171A] text-white'
-              : 'text-[#5C636A]'
-          "
-          (click)="selectTab(item.id)"
-        >
-          <span
-            [class]="state.activeSection() === item.id ? 'text-[#D91E2A]' : ''"
+        @if (item.id !== 'batch') {
+          <button
+            type="button"
+            class="flex min-h-[48px] min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold transition-all duration-200 active:scale-[0.97]"
+            [class]="
+              state.activeSection() === item.id
+                ? 'bg-[#14171A] text-white'
+                : 'text-[#5C636A]'
+            "
+            (click)="selectTab(item.id)"
           >
-            <app-icon [name]="item.icon" [size]="19" />
-          </span>
-          <span class="max-w-full truncate px-0.5">{{ item.shortLabel }}</span>
-        </button>
+            <span
+              [class]="state.activeSection() === item.id ? 'text-[#D91E2A]' : ''"
+            >
+              <app-icon [name]="item.icon" [size]="19" />
+            </span>
+            <span class="max-w-full truncate px-0.5">{{ item.shortLabel }}</span>
+          </button>
+        }
       }
     }
   </nav>

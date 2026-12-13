@@ -25,8 +25,17 @@ export class UserEntity {
   @Column({ type: 'varchar', length: 30, nullable: true })
   wa: string | null;
 
-  @Column({ name: 'family_status', type: 'varchar', length: 10, nullable: true })
+  @Column({ name: 'family_status', type: 'varchar', length: 40, nullable: true })
   familyStatus: string | null;
+
+  @Column({ name: 'qr_token', type: 'varchar', length: 64, nullable: true, unique: true })
+  qrToken: string | null;
+
+  @Column({ name: 'transport_mode', type: 'varchar', length: 60, nullable: true })
+  transportMode: string | null;
+
+  @Column({ name: 'declared_children_count', type: 'int', nullable: true })
+  declaredChildrenCount: number | null;
 
   @Column({ type: 'varchar', length: 191, select: false })
   @Exclude()

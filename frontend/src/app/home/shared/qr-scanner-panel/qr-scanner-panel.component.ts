@@ -1,0 +1,507 @@
+import { DatePipe } from '@angular/common';
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  inject,
+  OnInit,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AttendanceCheckpoint } from '../../../core/models/attendance.models';
+import { AppIconComponent } from '../../../shared/ui/icon/app-icon.component';
+import { HomeDashboardStateService } from '../../state/home-dashboard-state.service';
+
+@Component({
+  selector: 'app-qr-scanner-panel',
+  imports: [DatePipe, FormsModule, AppIconComponent],
+  template: `
+    <section class="grid gap-4">
+      <!-- Checkpoint Selector + Camera Controls -->
+      <article class="rounded-2xl border border-black/10 bg-white p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold tracking-tight text-[#14171A]">
+              Scan QR Panitia
+            </h2>
+            <p class="text-xs text-[#5C636A]">
+              Pilih checkpoint acara lalu scan QR peserta untuk melihat jumlah Dewasa &amp; Anak-anak.
+            </p>
+          </div>
+
+          <div class="inline-flex rounded-xl border border-black/10 bg-[#F7F8F5] p-1">
+            <button
+              type="button"
+              class="rounded-lg px-3.5 py-2 text-xs font-bold transition-all"
+              [class]="
+                checkpoint() === 'registrasi'
+                  ? 'bg-[#D91E2A] text-white shadow-xs'
+                  : 'text-[#5C636A] hover:text-[#14171A]'
+              "
+              (click)="checkpoint.set('registrasi')"
+            >
+              1. Registrasi &amp; Snack
+            </button>
+            <button
+              type="button"
+              class="rounded-lg px-3.5 py-2 text-xs font-bold transition-all"
+              [class]="
+                checkpoint() === 'lunch'
+                  ? 'bg-[#D91E2A] text-white shadow-xs'
+                  : 'text-[#5C636A] hover:text-[#14171A]'
+              "
+              (click)="checkpoint.set('lunch')"
+            >
+              2. Makan Siang (Lunch)
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-4 grid gap-4 lg:grid-cols-12">
+          <!-- Camera / Manual Input (5 cols) -->
+          <div class="grid gap-3 lg:col-span-5">
+            <div class="overflow-hidden rounded-2xl border border-black/10 bg-[#14171A] p-3 text-white">
+              <div
+                #readerHost
+                id="qr-reader-host"
+                class="min-h-[220px] w-full overflow-hidden rounded-xl bg-black/40"
+              ></div>
+
+              <div class="mt-3 flex flex-wrap gap-2">
+                @if (!cameraActive()) {
+                  <button
+                    type="button"
+                    class="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#D91E2A] px-4 text-xs font-bold text-white transition-all hover:brightness-95"
+                    (click)="startCamera()"
+                  >
+                    <app-icon name="qr-code" [size]="15" />
+                    <span>Aktifkan Kamera QR</span>
+                  </button>
+                } @else {
+                  <button
+                    type="button"
+                    class="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-4 text-xs font-bold text-white"
+                    (click)="stopCamera()"
+                  >
+                    <span>Matikan Kamera</span>
+                  </button>
+                }
+              </div>
+            </div>
+
+            <!-- Manual NPK / Code Input + iOS Photo Scan Fallback -->
+            <div class="flex flex-wrap gap-2">
+              <label
+                class="inline-flex h-10 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-black/15 bg-[#F7F8F5] px-3 text-xs font-bold text-[#14171A] transition-colors hover:bg-white"
+              >
+                <input
+                  type="file"
+                  accept="image/*"
+                  capture="environment"
+                  class="sr-only"
+                  (change)="onQrImageSelected($event)"
+                />
+                <app-icon name="qr-code" [size]="14" />
+                <span>Ambil Foto / Galeri QR</span>
+              </label>
+            </div>
+
+            <form class="flex gap-2" (ngSubmit)="submitManualCode()">
+              <input
+                type="text"
+                name="manualCode"
+                [(ngModel)]="manualCode"
+                placeholder="Atau ketik NPK / kode QR..."
+                class="h-10 flex-1 rounded-xl border border-black/15 bg-[#F7F8F5] px-3 text-xs font-medium text-[#14171A] outline-none placeholder:text-[#5C636A] focus:border-[#D91E2A] focus:bg-white"
+              />
+              <button
+                type="submit"
+                class="inline-flex h-10 items-center rounded-xl bg-[#14171A] px-4 text-xs font-bold text-white disabled:opacity-50"
+                [disabled]="state.attendanceScanning() || !manualCode.trim()"
+              >
+                Cari
+              </button>
+            </form>
+
+            @if (cameraError()) {
+              <p class="rounded-xl border border-[#D91E2A]/30 bg-[#D91E2A]/10 px-3 py-2 text-xs font-medium text-[#B3121D]">
+                {{ cameraError() }}
+              </p>
+            }
+          </div>
+
+          <!-- Scan Result Card (7 cols) -->
+          <div class="lg:col-span-7">
+            @if (state.scanError()) {
+              <p
+                class="mb-3 rounded-xl border border-[#D91E2A]/30 bg-[#D91E2A]/10 px-4 py-3 text-xs font-semibold text-[#B3121D]"
+                role="alert"
+              >
+                {{ state.scanError() }}
+              </p>
+            }
+            @if (state.scanFeedback()) {
+              <p
+                class="mb-3 rounded-xl border border-[#3E9A2B]/30 bg-[#3E9A2B]/10 px-4 py-3 text-xs font-semibold text-[#2E7A1F]"
+                role="status"
+              >
+                {{ state.scanFeedback() }}
+              </p>
+            }
+
+            @if (state.scannedPreview(); as preview) {
+              <div class="rounded-2xl border border-black/10 bg-[#F7F8F5] p-5">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <span class="font-mono-tabular text-[10px] font-bold uppercase tracking-wider text-[#5C636A]">
+                      NPK {{ preview.user.username }}
+                      @if (preview.batch) {
+                        · {{ preview.batch.code }}
+                      }
+                    </span>
+                    <h3 class="mt-0.5 text-lg font-extrabold tracking-tight text-[#14171A]">
+                      {{ preview.user.name }}
+                    </h3>
+                    <p class="text-xs text-[#5C636A]">
+                      Status Keluarga: <strong class="text-[#14171A]">{{ preview.user.familyStatus || '-' }}</strong>
+                    </p>
+                  </div>
+
+                  <span
+                    class="font-mono-tabular rounded-full px-3 py-1 text-[10px] font-bold uppercase"
+                    [class]="
+                      checkpoint() === 'registrasi'
+                        ? preview.canScanRegistrasi
+                          ? 'bg-sky-100 text-sky-900'
+                          : 'bg-[#3E9A2B]/15 text-[#2E7A1F]'
+                        : preview.canScanLunch
+                          ? 'bg-sky-100 text-sky-900'
+                          : 'bg-[#D91E2A]/15 text-[#B3121D]'
+                    "
+                  >
+                    @if (checkpoint() === 'registrasi') {
+                      {{ preview.canScanRegistrasi ? 'Siap Registrasi' : 'Sudah Registrasi' }}
+                    } @else {
+                      {{ preview.canScanLunch ? 'Siap Makan Siang' : (preview.lunchBlockedReason || 'Tidak Bisa Scan') }}
+                    }
+                  </span>
+                </div>
+
+                <!-- BIG PORTION NUMBERS FOR COMMITTEE -->
+                <div class="mt-4 grid grid-cols-2 gap-3">
+                  <div class="rounded-2xl border-2 border-sky-300 bg-white p-4 text-center">
+                    <span class="font-mono-tabular text-xs font-bold uppercase text-sky-800">
+                      JUMLAH DEWASA
+                    </span>
+                    <p class="font-mono-tabular mt-1 text-4xl font-black text-sky-950">
+                      {{ preview.portions.totalAdults }}
+                    </p>
+                    <p class="mt-1 text-[11px] text-[#5C636A]">
+                      Karyawan + Istri ({{ preview.portions.spouseCount }}) + Anak &gt;10th ({{ preview.portions.adultChildrenCount }})
+                    </p>
+                  </div>
+
+                  <div class="rounded-2xl border-2 border-amber-300 bg-white p-4 text-center">
+                    <span class="font-mono-tabular text-xs font-bold uppercase text-amber-800">
+                      JUMLAH ANAK-ANAK
+                    </span>
+                    <p class="font-mono-tabular mt-1 text-4xl font-black text-amber-950">
+                      {{ preview.portions.totalChildren }}
+                    </p>
+                    <p class="mt-1 text-[11px] text-[#5C636A]">
+                      Anak usia ≤ 10 tahun
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Children Breakdown -->
+                @if (preview.children.length > 0) {
+                  <div class="mt-3 rounded-xl border border-black/10 bg-white p-3">
+                    <p class="font-mono-tabular text-[10px] font-bold uppercase tracking-wider text-[#5C636A]">
+                      Rincian Anak ({{ preview.children.length }})
+                    </p>
+                    <ul class="mt-2 grid list-none gap-1.5 p-0 text-xs">
+                      @for (c of preview.children; track c.id) {
+                        <li class="flex items-center justify-between gap-2">
+                          <span class="font-medium text-[#14171A]">
+                            {{ c.childOrder }}. {{ c.name }} ({{ c.ageRange }})
+                          </span>
+                          <span
+                            class="font-mono-tabular rounded-full px-2 py-0.5 text-[10px] font-bold"
+                            [class]="c.isAdultPortion ? 'bg-sky-100 text-sky-900' : 'bg-amber-100 text-amber-900'"
+                          >
+                            {{ c.isAdultPortion ? 'Dewasa' : 'Anak' }}
+                          </span>
+                        </li>
+                      }
+                    </ul>
+                  </div>
+                }
+
+                <!-- Confirm Action -->
+                <div class="mt-4 flex flex-wrap gap-2">
+                  @if (checkpoint() === 'registrasi') {
+                    <button
+                      type="button"
+                      class="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#D91E2A] px-5 text-xs font-bold text-white transition-all hover:brightness-95 disabled:opacity-50"
+                      [disabled]="!preview.canScanRegistrasi || state.attendanceScanning()"
+                      (click)="confirmScan(preview.user.qrToken)"
+                    >
+                      <span>
+                        {{ preview.canScanRegistrasi ? 'Konfirmasi Registrasi & Berikan Snack' : 'Sudah Registrasi' }}
+                      </span>
+                    </button>
+                  } @else {
+                    <button
+                      type="button"
+                      class="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#D91E2A] px-5 text-xs font-bold text-white transition-all hover:brightness-95 disabled:opacity-50"
+                      [disabled]="!preview.canScanLunch || state.attendanceScanning()"
+                      (click)="confirmScan(preview.user.qrToken)"
+                    >
+                      <span>
+                        {{ preview.canScanLunch ? 'Konfirmasi & Berikan Makan Siang' : (preview.lunchBlockedReason || 'Tidak Dapat Diklaim') }}
+                      </span>
+                    </button>
+                  }
+                </div>
+              </div>
+            } @else {
+              <div class="flex h-full min-h-[260px] flex-col items-center justify-center rounded-2xl border border-dashed border-black/15 bg-[#F7F8F5] p-6 text-center">
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#D91E2A] shadow-2xs">
+                  <app-icon name="qr-code" [size]="24" />
+                </div>
+                <p class="mt-3 text-sm font-bold text-[#14171A]">
+                  Menunggu Scan QR Peserta
+                </p>
+                <p class="mt-1 max-w-xs text-xs text-[#5C636A]">
+                  Arahkan kamera ke QR Code peserta atau masukkan NPK di kolom sebelah kiri.
+                </p>
+              </div>
+            }
+          </div>
+        </div>
+      </article>
+
+      <!-- Live Summary Totals -->
+      @if (state.attendanceSummary(); as summary) {
+        <article class="rounded-2xl border border-black/10 bg-white p-5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold tracking-tight text-[#14171A]">
+              Rekap Distribusi Panitia
+            </h3>
+            <button
+              type="button"
+              class="inline-flex h-8 items-center gap-1 rounded-lg border border-black/10 bg-[#F7F8F5] px-2.5 text-[11px] font-semibold text-[#14171A]"
+              (click)="state.loadAttendanceSummary()"
+            >
+              <app-icon name="refresh" [size]="13" />
+              <span>Refresh</span>
+            </button>
+          </div>
+
+          <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="rounded-xl border border-black/10 bg-[#F7F8F5] p-3.5">
+              <span class="font-mono-tabular text-[10px] font-bold uppercase text-[#5C636A]">Registrasi Hadir</span>
+              <p class="font-mono-tabular mt-1 text-2xl font-extrabold text-[#14171A]">{{ summary.registrasiCount }}</p>
+            </div>
+            <div class="rounded-xl border border-black/10 bg-[#F7F8F5] p-3.5">
+              <span class="font-mono-tabular text-[10px] font-bold uppercase text-[#5C636A]">Snack (Dewasa / Anak)</span>
+              <p class="font-mono-tabular mt-1 text-2xl font-extrabold text-[#14171A]">
+                {{ summary.registrasiAdults }} <span class="text-sm font-semibold text-[#5C636A]">/ {{ summary.registrasiChildren }}</span>
+              </p>
+            </div>
+            <div class="rounded-xl border border-black/10 bg-[#F7F8F5] p-3.5">
+              <span class="font-mono-tabular text-[10px] font-bold uppercase text-[#5C636A]">Klaim Makan Siang</span>
+              <p class="font-mono-tabular mt-1 text-2xl font-extrabold text-[#14171A]">{{ summary.lunchCount }}</p>
+            </div>
+            <div class="rounded-xl border border-black/10 bg-[#F7F8F5] p-3.5">
+              <span class="font-mono-tabular text-[10px] font-bold uppercase text-[#5C636A]">Lunch (Dewasa / Anak)</span>
+              <p class="font-mono-tabular mt-1 text-2xl font-extrabold text-[#14171A]">
+                {{ summary.lunchAdults }} <span class="text-sm font-semibold text-[#5C636A]">/ {{ summary.lunchChildren }}</span>
+              </p>
+            </div>
+          </div>
+
+          @if (summary.recentScans.length > 0) {
+            <div class="mt-4 overflow-x-auto rounded-xl border border-black/10">
+              <table class="w-full min-w-[560px] border-collapse text-left text-xs">
+                <thead class="border-b border-black/10 bg-[#F7F8F5]">
+                  <tr>
+                    <th class="px-3 py-2 font-semibold text-[#5C636A]">Waktu</th>
+                    <th class="px-3 py-2 font-semibold text-[#5C636A]">Peserta</th>
+                    <th class="px-3 py-2 font-semibold text-[#5C636A]">Checkpoint</th>
+                    <th class="px-3 py-2 font-semibold text-[#5C636A]">Dewasa</th>
+                    <th class="px-3 py-2 font-semibold text-[#5C636A]">Anak</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-black/10">
+                  @for (row of summary.recentScans; track row.id) {
+                    <tr>
+                      <td class="font-mono-tabular px-3 py-2 text-[#5C636A]">
+                        {{ row.scannedAt | date: 'HH:mm:ss' }}
+                      </td>
+                      <td class="px-3 py-2 font-semibold text-[#14171A]">
+                        {{ row.username }} · {{ row.name }}
+                      </td>
+                      <td class="px-3 py-2 uppercase font-mono-tabular">
+                        {{ row.checkpoint }}
+                      </td>
+                      <td class="font-mono-tabular px-3 py-2 font-bold">{{ row.adultCount }}</td>
+                      <td class="font-mono-tabular px-3 py-2 font-bold">{{ row.childCount }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </article>
+      }
+    </section>
+  `,
+})
+export class QrScannerPanelComponent implements OnInit {
+  readonly state = inject(HomeDashboardStateService);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly readerHost =
+    viewChild<ElementRef<HTMLDivElement>>('readerHost');
+
+  readonly checkpoint = signal<AttendanceCheckpoint>('registrasi');
+  readonly cameraActive = signal<boolean>(false);
+  readonly cameraError = signal<string | null>(null);
+  manualCode = '';
+
+  private scannerInstance: { stop: () => Promise<void>; clear: () => void } | null = null;
+  private lastDecoded = '';
+  private lastDecodedAt = 0;
+
+  ngOnInit(): void {
+    this.state.loadAttendanceSummary();
+    this.destroyRef.onDestroy(() => {
+      void this.stopCamera();
+    });
+  }
+
+  async startCamera(): Promise<void> {
+    this.cameraError.set(null);
+    const hostEl = this.readerHost()?.nativeElement;
+    if (!hostEl) return;
+
+    if (
+      typeof window !== 'undefined' &&
+      !window.isSecureContext &&
+      window.location.hostname !== 'localhost' &&
+      window.location.hostname !== '127.0.0.1'
+    ) {
+      this.cameraError.set(
+        'Kamera langsung di Safari/iOS memerlukan HTTPS. Gunakan tombol "Ambil Foto / Galeri QR" atau input NPK manual.',
+      );
+      return;
+    }
+
+    try {
+      const { Html5Qrcode } = await import('html5-qrcode');
+      const scanner = new Html5Qrcode(hostEl.id);
+      this.scannerInstance = scanner;
+
+      const config = {
+        fps: 10,
+        qrbox: { width: 220, height: 220 },
+        aspectRatio: 1,
+      };
+      const onSuccess = (decodedText: string) => {
+        const now = Date.now();
+        if (decodedText === this.lastDecoded && now - this.lastDecodedAt < 2500) {
+          return;
+        }
+        this.lastDecoded = decodedText;
+        this.lastDecodedAt = now;
+        this.state.previewAttendanceCode(decodedText);
+      };
+      const onMiss = () => {
+        // Ignore per-frame decode misses
+      };
+
+      try {
+        await scanner.start(
+          { facingMode: 'environment' },
+          config,
+          onSuccess,
+          onMiss,
+        );
+      } catch {
+        const cameras = await Html5Qrcode.getCameras();
+        if (!cameras.length) {
+          throw new Error('NO_CAMERA');
+        }
+        const preferred =
+          cameras.find((c) => /back|rear|environment/i.test(c.label)) ??
+          cameras[cameras.length - 1];
+        await scanner.start(preferred.id, config, onSuccess, onMiss);
+      }
+
+      const video = hostEl.querySelector('video');
+      if (video) {
+        video.setAttribute('playsinline', 'true');
+        video.setAttribute('webkit-playsinline', 'true');
+        video.muted = true;
+      }
+
+      this.cameraActive.set(true);
+    } catch {
+      this.cameraError.set(
+        'Kamera tidak dapat diakses. Pastikan izin kamera Safari/browser aktif, atau gunakan "Ambil Foto / Galeri QR" / input NPK.',
+      );
+      this.cameraActive.set(false);
+    }
+  }
+
+  async onQrImageSelected(event: Event): Promise<void> {
+    const input = event.target as HTMLInputElement | null;
+    const file = input?.files?.[0];
+    if (input) input.value = '';
+    if (!file) return;
+
+    this.cameraError.set(null);
+    const hostEl = this.readerHost()?.nativeElement;
+    if (!hostEl) return;
+
+    try {
+      if (this.cameraActive()) {
+        await this.stopCamera();
+      }
+      const { Html5Qrcode } = await import('html5-qrcode');
+      const fileScanner = new Html5Qrcode(hostEl.id);
+      const decodedText = await fileScanner.scanFile(file, false);
+      fileScanner.clear();
+      this.state.previewAttendanceCode(decodedText);
+    } catch {
+      this.cameraError.set(
+        'QR Code pada foto tidak terbaca. Pastikan foto jelas atau ketik NPK manual.',
+      );
+    }
+  }
+
+  async stopCamera(): Promise<void> {
+    const scanner = this.scannerInstance;
+    this.scannerInstance = null;
+    this.cameraActive.set(false);
+    if (!scanner) return;
+    try {
+      await scanner.stop();
+      scanner.clear();
+    } catch {
+      // Ignore stop errors if already stopped
+    }
+  }
+
+  submitManualCode(): void {
+    const code = this.manualCode.trim();
+    if (!code) return;
+    this.state.previewAttendanceCode(code);
+  }
+
+  confirmScan(code: string): void {
+    this.state.recordAttendanceScan(code, this.checkpoint());
+  }
+}

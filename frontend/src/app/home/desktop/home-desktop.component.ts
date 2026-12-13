@@ -7,6 +7,8 @@ import { AppIconComponent } from '../../shared/ui/icon/app-icon.component';
 import { BatchDetailTabsComponent } from '../shared/batch-detail-tabs/batch-detail-tabs.component';
 import { BatchFormComponent } from '../shared/batch-form/batch-form.component';
 import { DispensasiDisplayComponent } from '../shared/dispensasi-display/dispensasi-display.component';
+import { QrFamilyDisplayComponent } from '../shared/qr-family-display/qr-family-display.component';
+import { QrScannerPanelComponent } from '../shared/qr-scanner-panel/qr-scanner-panel.component';
 import { RundownDisplayComponent } from '../shared/rundown-display/rundown-display.component';
 import { RoleFormComponent } from '../shared/role-form/role-form.component';
 import { UserFormComponent } from '../shared/user-form/user-form.component';
@@ -21,6 +23,8 @@ import { HomeDashboardStateService } from '../state/home-dashboard-state.service
     BatchDetailTabsComponent,
     BatchFormComponent,
     DispensasiDisplayComponent,
+    QrFamilyDisplayComponent,
+    QrScannerPanelComponent,
     RundownDisplayComponent,
     SlideOverDrawerComponent,
     RoleFormComponent,
@@ -38,6 +42,7 @@ export class HomeDesktopComponent {
   readonly sidebarCollapsed = signal<boolean>(
     typeof window !== 'undefined' ? window.innerWidth < 1024 : false,
   );
+  readonly selectedImportBatchId = signal<number | null>(null);
 
   readonly activeNavIndex = computed(() => {
     const id = this.state.activeSection();
