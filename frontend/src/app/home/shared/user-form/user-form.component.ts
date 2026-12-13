@@ -14,7 +14,15 @@ import {
   CreateUserRequest,
   PlatformUserSummary,
   UpdateUserRequest,
+  UserChildSummary,
 } from '../../../core/models/rundown.models';
+
+const AGE_RANGE_OPTIONS = [
+  '1 - 5 Tahun',
+  '6 - 10 Tahun',
+  '11 - 15 Tahun',
+  'Lebih Dari 15 Tahun',
+] as const;
 
 @Component({
   selector: 'app-user-form',
@@ -149,6 +157,61 @@ import {
         </select>
       </div>
 
+      @if (isEditMode()) {
+        <div class="rounded-xl border border-black/10 bg-[#F7F8F5] p-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono-tabular text-[11px] font-bold uppercase tracking-wider text-[#5C636A]">
+              Data Anak ({{ childrenList().length }})
+            </span>
+            <button
+              type="button"
+              class="inline-flex h-7 items-center rounded-lg bg-[#14171A] px-2.5 text-[11px] font-bold text-white hover:brightness-95"
+              (click)="addChild()"
+            >
+              + Tambah Anak
+            </button>
+          </div>
+
+          @if (childrenList().length === 0) {
+            <p class="mt-2.5 text-[11px] text-[#5C636A]">
+              Belum ada data anak. Klik "+ Tambah Anak" jika perlu menambahkan.
+            </p>
+          } @else {
+            <div class="mt-2.5 grid gap-2">
+              @for (child of childrenList(); track $index; let idx = $index) {
+                <div class="grid gap-2 rounded-xl border border-black/10 bg-white p-2.5 sm:grid-cols-[1fr_160px_auto]">
+                  <input
+                    type="text"
+                    [value]="child.name"
+                    (input)="updateChildField(idx, 'name', $any($event.target).value)"
+                    [placeholder]="'Nama Anak ' + (idx + 1)"
+                    maxlength="150"
+                    class="h-9 rounded-lg border border-black/15 bg-[#F7F8F5] px-2.5 text-xs font-medium text-[#14171A] outline-none focus:border-[#D91E2A] focus:bg-white"
+                  />
+                  <select
+                    [value]="child.ageRange"
+                    (change)="updateChildField(idx, 'ageRange', $any($event.target).value)"
+                    aria-label="Range umur anak"
+                    class="h-9 rounded-lg border border-black/15 bg-[#F7F8F5] px-2 text-xs font-medium text-[#14171A] outline-none focus:border-[#D91E2A] focus:bg-white"
+                  >
+                    @for (opt of ageRangeOptions; track opt) {
+                      <option [value]="opt">{{ opt }}</option>
+                    }
+                  </select>
+                  <button
+                    type="button"
+                    class="inline-flex h-9 items-center justify-center rounded-lg border border-[#D91E2A]/30 bg-[#D91E2A]/10 px-2.5 text-[11px] font-bold text-[#B3121D] hover:bg-[#D91E2A]/15"
+                    (click)="removeChild(idx)"
+                  >
+                    Hapus
+                  </button>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+
       @if (!isEditMode()) {
         <div>
           <label
@@ -265,12 +328,14 @@ export class UserFormComponent {
 
   readonly isEditMode = computed(() => this.user() !== null);
   readonly confirmResetPassword = signal<boolean>(false);
+  readonly ageRangeOptions = AGE_RANGE_OPTIONS;
+  readonly childrenList = signal<UserChildSummary[]>([]);
 
   readonly form = this.formBuilder.group({
     username: ['', [Validators.required, Validators.maxLength(50)]],
     name: ['', [Validators.required, Validators.maxLength(150)]],
     wa: ['', [Validators.maxLength(30)]],
-    familyStatus: ['', [Validators.maxLength(10)]],
+    familyStatus: ['', [Validators.maxLength(40)]],
     roleName: ['participant' as AllowedUserRole, [Validators.required]],
     batchId: [null as number | null],
     password: ['', [Validators.minLength(8), Validators.maxLength(100)]],
@@ -292,6 +357,12 @@ export class UserFormComponent {
           password: '',
           isActive: target.isActive,
         });
+        this.childrenList.set(
+          (target.children ?? []).map((c) => ({
+            name: c.name,
+            ageRange: c.ageRange,
+          })),
+        );
         this.form.controls.username.disable({ emitEvent: false });
       } else {
         this.form.reset({
@@ -304,9 +375,31 @@ export class UserFormComponent {
           password: '',
           isActive: true,
         });
+        this.childrenList.set([]);
         this.form.controls.username.enable({ emitEvent: false });
       }
     });
+  }
+
+  addChild(): void {
+    this.childrenList.update((list) => [
+      ...list,
+      { name: '', ageRange: '6 - 10 Tahun' },
+    ]);
+  }
+
+  removeChild(index: number): void {
+    this.childrenList.update((list) => list.filter((_, i) => i !== index));
+  }
+
+  updateChildField(
+    index: number,
+    field: 'name' | 'ageRange',
+    value: string,
+  ): void {
+    this.childrenList.update((list) =>
+      list.map((item, i) => (i === index ? { ...item, [field]: value } : item)),
+    );
   }
 
   confirmReset(user: PlatformUserSummary): void {
@@ -332,6 +425,10 @@ export class UserFormComponent {
           roleName: raw.roleName ?? 'participant',
           batchId: raw.batchId ?? null,
           isActive: raw.isActive ?? true,
+          children: this.childrenList().map((c, idx) => ({
+            name: c.name.trim() || `Anak ${idx + 1}`,
+            ageRange: c.ageRange || '6 - 10 Tahun',
+          })),
         },
       });
       return;

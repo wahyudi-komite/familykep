@@ -37,8 +37,7 @@ export class UsersController {
   @Get()
   @RequirePermissions('users.read')
   async findAll() {
-    const users = await this.usersService.findAllWithRoles();
-    return users.map((user) => this.usersService.toSummary(user));
+    return this.usersService.findAllSummaries();
   }
 
   @Post()

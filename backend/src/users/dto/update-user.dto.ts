@@ -1,5 +1,6 @@
 import { Type } from 'class-transformer';
 import {
+  IsArray,
   IsBoolean,
   IsIn,
   IsInt,
@@ -7,9 +8,22 @@ import {
   IsOptional,
   IsString,
   MaxLength,
+  ValidateNested,
 } from 'class-validator';
 import { ALLOWED_USER_ROLES } from './create-user.dto.js';
 import type { AllowedUserRole } from './create-user.dto.js';
+
+export class UpdateUserChildDto {
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(150)
+  name!: string;
+
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(40)
+  ageRange!: string;
+}
 
 export class UpdateUserDto {
   @IsOptional()
@@ -25,7 +39,7 @@ export class UpdateUserDto {
 
   @IsOptional()
   @IsString()
-  @MaxLength(10)
+  @MaxLength(40)
   familyStatus?: string | null;
 
   @IsOptional()
@@ -40,4 +54,10 @@ export class UpdateUserDto {
   @IsOptional()
   @IsBoolean()
   isActive?: boolean;
+
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => UpdateUserChildDto)
+  children?: UpdateUserChildDto[];
 }

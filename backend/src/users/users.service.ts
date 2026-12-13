@@ -5,9 +5,11 @@ import {
   ForbiddenException,
   Injectable,
   NotFoundException,
+  Optional,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { isAdultAgeRange } from '../attendance/portion-calculator.js';
 import { PasswordHashService } from '../auth/services/password-hash.service.js';
 import { BatchEntity } from '../batches/entities/batch.entity.js';
 import type { AuthenticatedUser } from '../common/interfaces/authenticated-user.interface.js';
@@ -15,9 +17,18 @@ import { RoleEntity } from '../roles/entities/role.entity.js';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { ResetUserPasswordDto } from './dto/reset-user-password.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
+import { UserChildEntity } from './entities/user-child.entity.js';
 import { UserEntity } from './entities/user.entity.js';
 
 export const DEFAULT_USER_PASSWORD = 'FamilyKEP';
+
+export interface UserChildSummary {
+  id: number;
+  childOrder: number;
+  name: string;
+  ageRange: string;
+  isAdultPortion: boolean;
+}
 
 export interface UserSummary {
   id: number;
@@ -33,6 +44,7 @@ export interface UserSummary {
   lastLoginAt: Date | null;
   loginCount: number;
   createdAt: Date;
+  children?: UserChildSummary[];
 }
 
 interface Actor {
@@ -62,6 +74,9 @@ export class UsersService {
     @InjectRepository(BatchEntity)
     private readonly batchesRepository: Repository<BatchEntity>,
     private readonly passwordHashService: PasswordHashService,
+    @Optional()
+    @InjectRepository(UserChildEntity)
+    private readonly childrenRepository?: Repository<UserChildEntity>,
   ) {}
 
   /**
@@ -105,6 +120,32 @@ export class UsersService {
       relations: { role: true, batch: true },
       order: { username: 'ASC' },
     });
+  }
+
+  async findAllSummaries(): Promise<UserSummary[]> {
+    const users = await this.findAllWithRoles();
+    const childrenByUser = new Map<number, UserChildSummary[]>();
+
+    if (this.childrenRepository) {
+      const allChildren = await this.childrenRepository.find({
+        order: { childOrder: 'ASC', id: 'ASC' },
+      });
+      for (const child of allChildren) {
+        const list = childrenByUser.get(child.userId) ?? [];
+        list.push({
+          id: child.id,
+          childOrder: child.childOrder,
+          name: child.name,
+          ageRange: child.ageRange,
+          isAdultPortion: child.isAdultPortion,
+        });
+        childrenByUser.set(child.userId, list);
+      }
+    }
+
+    return users.map((user) =>
+      this.toSummary(user, childrenByUser.get(user.id) ?? []),
+    );
   }
 
   async createUser(
@@ -238,7 +279,56 @@ export class UsersService {
     }
 
     const saved = await this.usersRepository.save(user);
-    return this.toSummary(saved);
+
+    let updatedChildren: UserChildSummary[] | undefined;
+    if (dto.children !== undefined && this.childrenRepository) {
+      await this.childrenRepository.delete({ userId: saved.id });
+      const cleaned = dto.children
+        .map((c, idx) => ({
+          name: c.name.trim() || `Anak ${idx + 1}`,
+          ageRange: c.ageRange.trim() || '6 - 10 Tahun',
+        }))
+        .filter((c) => c.name.length > 0);
+
+      if (cleaned.length > 0) {
+        const entities = cleaned.map((c, idx) =>
+          this.childrenRepository!.create({
+            userId: saved.id,
+            childOrder: idx + 1,
+            name: c.name,
+            ageRange: c.ageRange,
+            isAdultPortion: isAdultAgeRange(c.ageRange),
+          }),
+        );
+        const savedChildren = await this.childrenRepository.save(entities);
+        updatedChildren = savedChildren.map((c) => ({
+          id: c.id,
+          childOrder: c.childOrder,
+          name: c.name,
+          ageRange: c.ageRange,
+          isAdultPortion: c.isAdultPortion,
+        }));
+      } else {
+        updatedChildren = [];
+      }
+
+      saved.declaredChildrenCount = updatedChildren.length;
+      await this.usersRepository.save(saved);
+    } else if (this.childrenRepository) {
+      const existingChildren = await this.childrenRepository.find({
+        where: { userId: saved.id },
+        order: { childOrder: 'ASC', id: 'ASC' },
+      });
+      updatedChildren = existingChildren.map((c) => ({
+        id: c.id,
+        childOrder: c.childOrder,
+        name: c.name,
+        ageRange: c.ageRange,
+        isAdultPortion: c.isAdultPortion,
+      }));
+    }
+
+    return this.toSummary(saved, updatedChildren);
   }
 
   async resetPassword(
@@ -284,7 +374,10 @@ export class UsersService {
     };
   }
 
-  toSummary(user: UserEntity): UserSummary {
+  toSummary(
+    user: UserEntity,
+    children?: UserChildSummary[],
+  ): UserSummary {
     return {
       id: user.id,
       username: user.username,
@@ -299,6 +392,7 @@ export class UsersService {
       lastLoginAt: user.lastLoginAt,
       loginCount: user.loginCount,
       createdAt: user.createdAt,
+      ...(children !== undefined ? { children } : {}),
     };
   }
 

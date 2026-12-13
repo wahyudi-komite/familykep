@@ -49,6 +49,14 @@ export interface AssignParticipantResponse extends BatchParticipantSummary {
 
 export type AllowedUserRole = 'participant' | 'admin' | 'superadmin';
 
+export interface UserChildSummary {
+  id?: number;
+  childOrder?: number;
+  name: string;
+  ageRange: string;
+  isAdultPortion?: boolean;
+}
+
 export interface PlatformUserSummary {
   id: number;
   username: string;
@@ -63,6 +71,7 @@ export interface PlatformUserSummary {
   lastLoginAt: string | null;
   loginCount: number;
   createdAt: string;
+  children?: UserChildSummary[];
 }
 
 export interface CreateUserRequest {
@@ -83,6 +92,7 @@ export interface UpdateUserRequest {
   roleName?: AllowedUserRole;
   batchId?: number | null;
   isActive?: boolean;
+  children?: UserChildSummary[];
 }
 
 export interface ResetUserPasswordRequest {
