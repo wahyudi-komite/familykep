@@ -8,6 +8,7 @@ import { BatchDetailTabsComponent } from '../shared/batch-detail-tabs/batch-deta
 import { BatchFormComponent } from '../shared/batch-form/batch-form.component';
 import { DispensasiDisplayComponent } from '../shared/dispensasi-display/dispensasi-display.component';
 import { MobileAppMenuGridComponent } from '../shared/mobile-app-menu-grid/mobile-app-menu-grid.component';
+import { ParticipantBatchStatusComponent } from '../shared/participant-batch-status/participant-batch-status.component';
 import { QrFamilyDisplayComponent } from '../shared/qr-family-display/qr-family-display.component';
 import { QrScannerPanelComponent } from '../shared/qr-scanner-panel/qr-scanner-panel.component';
 import { RundownDisplayComponent } from '../shared/rundown-display/rundown-display.component';
@@ -25,6 +26,7 @@ import { HomeDashboardStateService } from '../state/home-dashboard-state.service
     BatchFormComponent,
     DispensasiDisplayComponent,
     MobileAppMenuGridComponent,
+    ParticipantBatchStatusComponent,
     QrFamilyDisplayComponent,
     QrScannerPanelComponent,
     RundownDisplayComponent,

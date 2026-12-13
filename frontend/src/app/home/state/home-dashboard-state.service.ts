@@ -592,7 +592,11 @@ export class HomeDashboardStateService {
             this.loadMeRundown();
           }
         } else if (resolved === 'batch') {
-          this.loadBatches();
+          if (this.canManageBatches()) {
+            this.loadBatches();
+          } else {
+            this.loadMeFamily();
+          }
         } else if (resolved === 'rundown') {
           if (this.canManageBatches()) {
             this.loadBatches();
@@ -656,7 +660,11 @@ export class HomeDashboardStateService {
         this.loadMeRundown();
       }
     } else if (target === 'batch') {
-      this.loadBatches();
+      if (this.canManageBatches()) {
+        this.loadBatches();
+      } else {
+        this.loadMeFamily();
+      }
     } else if (target === 'rundown') {
       if (this.canManageBatches()) {
         this.loadBatches();

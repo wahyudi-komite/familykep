@@ -194,7 +194,8 @@
       }
 
       @case ('batch') {
-        <section class="grid gap-3">
+        @if (state.canManageBatches()) {
+          <section class="grid gap-3">
           <div class="relative">
             <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5C636A]">
               <app-icon name="search" [size]="16" />
@@ -238,6 +239,9 @@
             />
           }
         </section>
+        } @else {
+          <app-participant-batch-status />
+        }
       }
 
       @case ('rundown') {
