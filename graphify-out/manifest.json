@@ -325,8 +325,8 @@
     "semantic_hash": ""
   },
   "frontend/src/app/home/desktop/home-desktop.component.ts": {
-    "mtime": 1797143588.6609776,
-    "ast_hash": "034d69e2d797fa9ce0634c2f4b891e64",
+    "mtime": 1797144578.8059978,
+    "ast_hash": "a7ef30420724a65645ae801b758b15f5",
     "semantic_hash": ""
   },
   "frontend/src/app/home/mobile/home-mobile.component.ts": {
@@ -375,8 +375,8 @@
     "semantic_hash": ""
   },
   "frontend/src/app/home/desktop/home-desktop.component.html": {
-    "mtime": 1797143362.5356345,
-    "ast_hash": "651eae1f973cc1fe7ef0e3a3042b9727",
+    "mtime": 1797144632.3373868,
+    "ast_hash": "2ffff3b19d972b1d767be0395fcdbc56",
     "semantic_hash": ""
   },
   "frontend/src/app/home/mobile/home-mobile.component.html": {
@@ -825,8 +825,8 @@
     "semantic_hash": ""
   },
   "frontend/src/app/home/shared/mobile-app-menu-grid/mobile-app-menu-grid.component.ts": {
-    "mtime": 1797144539.3672087,
-    "ast_hash": "978274799dbd7abc9f7ebd32f384ce43",
+    "mtime": 1797144632.3975055,
+    "ast_hash": "aeabcfc1240185591e40196f0f7a8f29",
     "semantic_hash": ""
   }
 }
