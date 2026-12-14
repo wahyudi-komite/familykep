@@ -240,7 +240,8 @@ export class QrFamilyDisplayComponent {
 
   private async generateQr(token: string): Promise<void> {
     try {
-      const QRCode = await import('qrcode');
+      const qrModule = await import('qrcode');
+      const QRCode = qrModule.default ?? qrModule;
       const dataUrl = await QRCode.toDataURL(token, {
         width: 320,
         margin: 2,
