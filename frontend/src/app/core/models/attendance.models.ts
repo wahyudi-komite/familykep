@@ -58,6 +58,15 @@ export interface AttendanceScanResponse {
   snapshot: FamilyAttendanceSnapshot;
 }
 
+export interface UnregisteredParticipantItem {
+  id: number;
+  username: string;
+  name: string;
+  wa: string | null;
+  batchId: number | null;
+  batchCode: string | null;
+}
+
 export interface AttendanceSummaryResponse {
   registrasiCount: number;
   registrasiAdults: number;
@@ -75,6 +84,7 @@ export interface AttendanceSummaryResponse {
     name: string;
     batchCode: string | null;
   }>;
+  unregisteredParticipants: UnregisteredParticipantItem[];
 }
 
 export interface ExcelImportResult {
