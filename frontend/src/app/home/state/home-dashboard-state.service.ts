@@ -1333,10 +1333,21 @@ export class HomeDashboardStateService {
     });
   }
 
-  previewAttendanceCode(code: string): void {
+  readonly activeScanBatchId = signal<number | null>(null);
+
+  setActiveScanBatch(batchId: number | null): void {
+    this.activeScanBatchId.set(batchId);
+    this.scannedPreview.set(null);
     this.scanError.set(null);
     this.scanFeedback.set(null);
-    this.attendanceService.previewByCode(code).subscribe({
+    this.loadAttendanceSummary(batchId ?? undefined);
+  }
+
+  previewAttendanceCode(code: string, batchId?: number | null): void {
+    const effectiveBatchId = batchId ?? this.activeScanBatchId();
+    this.scanError.set(null);
+    this.scanFeedback.set(null);
+    this.attendanceService.previewByCode(code, effectiveBatchId).subscribe({
       next: (res) => {
         this.scannedPreview.set(res);
       },
@@ -1349,25 +1360,32 @@ export class HomeDashboardStateService {
     });
   }
 
-  recordAttendanceScan(code: string, checkpoint: AttendanceCheckpoint): void {
+  recordAttendanceScan(
+    code: string,
+    checkpoint: AttendanceCheckpoint,
+    batchId?: number | null,
+  ): void {
+    const effectiveBatchId = batchId ?? this.activeScanBatchId();
     this.scanError.set(null);
     this.scanFeedback.set(null);
-    this.attendanceService.recordScan(code, checkpoint).subscribe({
-      next: (res) => {
-        this.scannedPreview.set(res.snapshot);
-        const label =
-          checkpoint === 'registrasi' ? 'Registrasi & Snack' : 'Makan Siang';
-        this.scanFeedback.set(
-          `${label} untuk ${res.snapshot.user.name} (${res.scan.adultCount} Dewasa, ${res.scan.childCount} Anak) berhasil dicatat.`,
-        );
-        this.loadAttendanceSummary();
-      },
-      error: (err: { error?: { message?: string } }) => {
-        this.scanError.set(
-          err?.error?.message ?? 'Gagal mencatat scan peserta.',
-        );
-      },
-    });
+    this.attendanceService
+      .recordScan(code, checkpoint, effectiveBatchId)
+      .subscribe({
+        next: (res) => {
+          this.scannedPreview.set(res.snapshot);
+          const label =
+            checkpoint === 'registrasi' ? 'Registrasi & Snack' : 'Makan Siang';
+          this.scanFeedback.set(
+            `${label} untuk ${res.snapshot.user.name} (${res.scan.adultCount} Dewasa, ${res.scan.childCount} Anak) berhasil dicatat.`,
+          );
+          this.loadAttendanceSummary(effectiveBatchId ?? undefined);
+        },
+        error: (err: { error?: { message?: string } }) => {
+          this.scanError.set(
+            err?.error?.message ?? 'Gagal mencatat scan peserta.',
+          );
+        },
+      });
   }
 
   readonly batchReport = this.attendanceService.batchReport;

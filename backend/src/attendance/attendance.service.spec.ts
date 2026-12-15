@@ -146,4 +146,102 @@ describe('AttendanceService', () => {
       ConflictException,
     );
   });
+
+  it('returns lunchScans filtered to lunch checkpoint in getSummary', async () => {
+    const { service, usersRepository, scansRepository } = createMocks();
+
+    vi.mocked(scansRepository.find).mockResolvedValue([
+      {
+        id: 2,
+        userId: 10,
+        batchId: 1,
+        checkpoint: 'lunch',
+        adultCount: 2,
+        childCount: 1,
+        scannedAt: new Date('2026-12-15T12:15:00Z'),
+        user: { username: '15080', name: 'Anggun' } as UserEntity,
+        batch: { code: 'BATCH-01-A' } as BatchEntity,
+      } as AttendanceScanEntity,
+      {
+        id: 1,
+        userId: 10,
+        batchId: 1,
+        checkpoint: 'registrasi',
+        adultCount: 2,
+        childCount: 1,
+        scannedAt: new Date('2026-12-15T08:00:00Z'),
+        user: { username: '15080', name: 'Anggun' } as UserEntity,
+        batch: { code: 'BATCH-01-A' } as BatchEntity,
+      } as AttendanceScanEntity,
+    ]);
+    vi.mocked(usersRepository.find).mockResolvedValue([
+      {
+        id: 10,
+        username: '15080',
+        name: 'Anggun',
+        batchId: 1,
+      } as UserEntity,
+      {
+        id: 11,
+        username: '24144',
+        name: 'Rino',
+        batchId: 1,
+      } as UserEntity,
+    ]);
+
+    const summary = await service.getSummary();
+    expect(summary.registrasiCount).toBe(1);
+    expect(summary.registrasiScans).toHaveLength(1);
+    expect(summary.registrasiScans[0]?.checkpoint).toBe('registrasi');
+    expect(summary.lunchCount).toBe(1);
+    expect(summary.lunchScans).toHaveLength(1);
+    expect(summary.lunchScans[0]?.checkpoint).toBe('lunch');
+    expect(summary.lunchScans[0]?.username).toBe('15080');
+    expect(summary.unregisteredParticipants).toHaveLength(1);
+    expect(summary.unregisteredParticipants[0]?.username).toBe('24144');
+    expect(summary.unclaimedLunchParticipants).toHaveLength(1);
+    expect(summary.unclaimedLunchParticipants[0]?.username).toBe('24144');
+    expect(summary.recentScans).toHaveLength(2);
+  });
+
+  it('rejects preview and scan when participant belongs to a different batch than selected session', async () => {
+    const { service, usersRepository, batchesRepository } = createMocks();
+
+    vi.mocked(usersRepository.findOne).mockResolvedValue({
+      id: 10,
+      username: '15080',
+      name: 'Anggun',
+      qrToken: 'qr-15080',
+      batchId: 2,
+      isActive: true,
+    } as UserEntity);
+    vi.mocked(batchesRepository.findOne)
+      .mockResolvedValueOnce({
+        id: 1,
+        code: 'BATCH-01-A',
+        status: 'open',
+      } as BatchEntity)
+      .mockResolvedValueOnce({
+        id: 2,
+        code: 'BATCH-02-A',
+        status: 'open',
+      } as BatchEntity)
+      .mockResolvedValueOnce({
+        id: 1,
+        code: 'BATCH-01-A',
+        status: 'open',
+      } as BatchEntity)
+      .mockResolvedValueOnce({
+        id: 2,
+        code: 'BATCH-02-A',
+        status: 'open',
+      } as BatchEntity);
+
+    await expect(service.previewByCode('qr-15080', 1)).rejects.toThrow(
+      BadRequestException,
+    );
+    await expect(service.recordScan('qr-15080', 'registrasi', 99, 1)).rejects.toThrow(
+      BadRequestException,
+    );
+  });
 });

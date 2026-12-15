@@ -59,6 +59,45 @@ import { HomeDashboardStateService } from '../../state/home-dashboard-state.serv
           </div>
         </div>
 
+        <div class="mt-4 rounded-xl border border-black/10 bg-[#F7F8F5] p-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label
+              for="scan-active-batch"
+              class="text-xs font-bold text-[#14171A]"
+            >
+              Sesi / Batch Aktif Scan
+            </label>
+            @if (selectedBatch(); as batch) {
+              <span class="font-mono-tabular rounded-full bg-[#3E9A2B]/15 px-2.5 py-0.5 text-[10px] font-bold text-[#2E7A1F]">
+                Aktif: {{ batch.code }} · {{ batch.startTime }} - {{ batch.endTime }}
+              </span>
+            } @else {
+              <span class="font-mono-tabular rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold text-amber-900">
+                Wajib pilih sesi batch dulu
+              </span>
+            }
+          </div>
+          <select
+            id="scan-active-batch"
+            aria-label="Pilih batch sesi aktif untuk scan"
+            [value]="state.activeScanBatchId() ? '' + state.activeScanBatchId() : ''"
+            (change)="onActiveBatchChange($any($event.target).value)"
+            class="mt-2 h-10 w-full rounded-xl border border-black/15 bg-white px-3 text-xs font-semibold text-[#14171A] outline-none focus:border-[#D91E2A]"
+          >
+            <option value="">-- Pilih Batch Sesi Aktif --</option>
+            @for (b of activeBatches(); track b.id) {
+              <option [value]="'' + b.id">
+                {{ b.code }} · {{ b.name }} ({{ b.startTime }} - {{ b.endTime }})
+              </option>
+            }
+          </select>
+          @if (!state.activeScanBatchId()) {
+            <p class="mt-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-[11px] font-medium text-amber-900">
+              Pilih batch sesi aktif terlebih dahulu sebelum mengaktifkan kamera atau scan peserta.
+            </p>
+          }
+        </div>
+
         <div class="mt-4 grid min-w-0 gap-4 lg:grid-cols-12">
           <!-- Camera / Manual Input (5 cols) -->
           <div class="grid min-w-0 gap-3 lg:col-span-5">
@@ -73,7 +112,8 @@ import { HomeDashboardStateService } from '../../state/home-dashboard-state.serv
                 @if (!cameraActive()) {
                   <button
                     type="button"
-                    class="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#D91E2A] px-4 text-xs font-bold text-white transition-all hover:brightness-95"
+                    class="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#D91E2A] px-4 text-xs font-bold text-white transition-all hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
+                    [disabled]="!state.activeScanBatchId()"
                     (click)="startCamera()"
                   >
                     <app-icon name="qr-code" [size]="15" />
@@ -94,13 +134,19 @@ import { HomeDashboardStateService } from '../../state/home-dashboard-state.serv
             <!-- Manual NPK / Code Input + iOS Photo Scan Fallback -->
             <div class="flex flex-wrap gap-2">
               <label
-                class="inline-flex h-10 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-black/15 bg-[#F7F8F5] px-3 text-xs font-bold text-[#14171A] transition-colors hover:bg-white"
+                class="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-black/15 bg-[#F7F8F5] px-3 text-xs font-bold text-[#14171A] transition-colors"
+                [class]="
+                  state.activeScanBatchId()
+                    ? 'cursor-pointer hover:bg-white'
+                    : 'cursor-not-allowed opacity-50'
+                "
               >
                 <input
                   type="file"
                   accept="image/*"
                   capture="environment"
                   class="sr-only"
+                  [disabled]="!state.activeScanBatchId()"
                   (change)="onQrImageSelected($event)"
                 />
                 <app-icon name="qr-code" [size]="14" />
@@ -113,13 +159,14 @@ import { HomeDashboardStateService } from '../../state/home-dashboard-state.serv
                 type="text"
                 name="manualCode"
                 [(ngModel)]="manualCode"
+                [disabled]="!state.activeScanBatchId()"
                 placeholder="Atau ketik NPK / kode QR..."
-                class="h-10 flex-1 rounded-xl border border-black/15 bg-[#F7F8F5] px-3 text-xs font-medium text-[#14171A] outline-none placeholder:text-[#5C636A] focus:border-[#D91E2A] focus:bg-white"
+                class="h-10 flex-1 rounded-xl border border-black/15 bg-[#F7F8F5] px-3 text-xs font-medium text-[#14171A] outline-none placeholder:text-[#5C636A] focus:border-[#D91E2A] focus:bg-white disabled:cursor-not-allowed disabled:opacity-50"
               />
               <button
                 type="submit"
                 class="inline-flex h-10 items-center rounded-xl bg-[#14171A] px-4 text-xs font-bold text-white disabled:opacity-50"
-                [disabled]="state.attendanceScanning() || !manualCode.trim()"
+                [disabled]="!state.activeScanBatchId() || state.attendanceScanning() || !manualCode.trim()"
               >
                 Cari
               </button>
@@ -290,11 +337,16 @@ import { HomeDashboardStateService } from '../../state/home-dashboard-state.serv
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-sm font-bold tracking-tight text-[#14171A]">
               Rekap Distribusi Panitia
+              @if (selectedBatch(); as batch) {
+                <span class="font-mono-tabular ml-1 text-xs font-semibold text-[#5C636A]">
+                  · {{ batch.code }}
+                </span>
+              }
             </h3>
             <button
               type="button"
               class="inline-flex h-8 items-center gap-1 rounded-lg border border-black/10 bg-[#F7F8F5] px-2.5 text-[11px] font-semibold text-[#14171A]"
-              (click)="state.loadAttendanceSummary()"
+              (click)="state.loadAttendanceSummary(state.activeScanBatchId() ?? undefined)"
             >
               <app-icon name="refresh" [size]="13" />
               <span>Refresh</span>
@@ -324,37 +376,45 @@ import { HomeDashboardStateService } from '../../state/home-dashboard-state.serv
             </div>
           </div>
 
-          <!-- Tabs: Scan Terbaru vs Belum Registrasi -->
+          <!-- Tabs: Checkpoint-specific Scanned vs Unscanned -->
           <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-b border-black/10 pb-3">
-            <div class="inline-flex rounded-xl border border-black/10 bg-[#F7F8F5] p-1">
+            <div class="inline-flex flex-wrap rounded-xl border border-black/10 bg-[#F7F8F5] p-1">
               <button
                 type="button"
                 class="rounded-lg px-3 py-1.5 text-xs font-bold transition-all"
                 [class]="
-                  summaryTab() === 'recent'
+                  summaryTab() === 'scanned'
                     ? 'bg-[#14171A] text-white shadow-2xs'
                     : 'text-[#5C636A] hover:text-[#14171A]'
                 "
-                (click)="summaryTab.set('recent')"
+                (click)="summaryTab.set('scanned')"
               >
-                Scan Terbaru ({{ summary.recentScans.length }})
+                @if (checkpoint() === 'registrasi') {
+                  Scan Registrasi ({{ registrasiScansList().length }})
+                } @else {
+                  Scan Makan Siang ({{ lunchScansList().length }})
+                }
               </button>
               <button
                 type="button"
                 class="rounded-lg px-3 py-1.5 text-xs font-bold transition-all"
                 [class]="
-                  summaryTab() === 'unregistered'
+                  summaryTab() === 'unscanned'
                     ? 'bg-[#D91E2A] text-white shadow-2xs'
                     : 'text-[#5C636A] hover:text-[#14171A]'
                 "
-                (click)="summaryTab.set('unregistered')"
+                (click)="summaryTab.set('unscanned')"
               >
-                Belum Registrasi ({{ (summary.unregisteredParticipants ?? []).length }})
+                @if (checkpoint() === 'registrasi') {
+                  Belum Registrasi ({{ (summary.unregisteredParticipants ?? []).length }})
+                } @else {
+                  Belum Makan Siang ({{ (summary.unclaimedLunchParticipants ?? []).length }})
+                }
               </button>
             </div>
 
-            @if (summaryTab() === 'unregistered') {
-              <div class="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+            <div class="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+              @if (!state.activeScanBatchId()) {
                 <select
                   aria-label="Filter batch aktif"
                   [value]="'' + unregisteredBatchFilter()"
@@ -366,29 +426,29 @@ import { HomeDashboardStateService } from '../../state/home-dashboard-state.serv
                     <option [value]="'' + b.id">{{ b.code }}</option>
                   }
                 </select>
-                <input
-                  type="search"
-                  [value]="unregisteredQuery()"
-                  (input)="unregisteredQuery.set($any($event.target).value)"
-                  placeholder="Cari NPK / nama / batch..."
-                  class="h-8 flex-1 rounded-lg border border-black/10 bg-[#F7F8F5] px-3 text-xs font-medium text-[#14171A] outline-none placeholder:text-[#5C636A] focus:border-[#D91E2A] focus:bg-white sm:w-52 sm:flex-none"
-                />
-              </div>
-            }
+              }
+              <input
+                type="search"
+                [value]="unregisteredQuery()"
+                (input)="unregisteredQuery.set($any($event.target).value)"
+                placeholder="Cari NPK / nama / batch..."
+                class="h-8 flex-1 rounded-lg border border-black/10 bg-[#F7F8F5] px-3 text-xs font-medium text-[#14171A] outline-none placeholder:text-[#5C636A] focus:border-[#D91E2A] focus:bg-white sm:w-52 sm:flex-none"
+              />
+            </div>
           </div>
 
-          @if (summaryTab() === 'recent') {
-            @if (summary.recentScans.length > 0) {
+          @if (summaryTab() === 'scanned') {
+            @if (filteredScannedRows().length > 0) {
               <!-- Mobile Card List -->
               <ul class="mt-3 grid list-none gap-2 p-0 sm:hidden">
-                @for (row of summary.recentScans; track row.id) {
+                @for (row of filteredScannedRows(); track row.id) {
                   <li class="rounded-xl border border-black/10 bg-[#F7F8F5] p-3 text-xs">
                     <div class="flex items-start justify-between gap-2">
                       <p class="min-w-0 break-words font-semibold text-[#14171A]">
                         {{ row.username }} · {{ row.name }}
                       </p>
-                      <span class="font-mono-tabular shrink-0 rounded-full bg-white px-2 py-0.5 text-[10px] font-bold uppercase text-[#14171A] border border-black/10">
-                        {{ row.checkpoint }}
+                      <span class="font-mono-tabular shrink-0 rounded-full border border-black/10 bg-white px-2 py-0.5 text-[10px] font-bold text-[#14171A]">
+                        {{ row.batchCode || '-' }}
                       </span>
                     </div>
                     <div class="mt-2 flex items-center justify-between gap-2 text-[11px] text-[#5C636A]">
@@ -408,13 +468,13 @@ import { HomeDashboardStateService } from '../../state/home-dashboard-state.serv
                     <tr>
                       <th class="px-3 py-2 font-semibold text-[#5C636A]">Waktu</th>
                       <th class="px-3 py-2 font-semibold text-[#5C636A]">Peserta</th>
-                      <th class="px-3 py-2 font-semibold text-[#5C636A]">Checkpoint</th>
+                      <th class="px-3 py-2 font-semibold text-[#5C636A]">Batch</th>
                       <th class="px-3 py-2 font-semibold text-[#5C636A]">Dewasa</th>
                       <th class="px-3 py-2 font-semibold text-[#5C636A]">Anak</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-black/10">
-                    @for (row of summary.recentScans; track row.id) {
+                    @for (row of filteredScannedRows(); track row.id) {
                       <tr>
                         <td class="font-mono-tabular px-3 py-2 text-[#5C636A]">
                           {{ row.scannedAt | date: 'HH:mm:ss' }}
@@ -422,8 +482,8 @@ import { HomeDashboardStateService } from '../../state/home-dashboard-state.serv
                         <td class="px-3 py-2 font-semibold text-[#14171A]">
                           {{ row.username }} · {{ row.name }}
                         </td>
-                        <td class="px-3 py-2 uppercase font-mono-tabular">
-                          {{ row.checkpoint }}
+                        <td class="font-mono-tabular px-3 py-2 text-[#5C636A]">
+                          {{ row.batchCode || '-' }}
                         </td>
                         <td class="font-mono-tabular px-3 py-2 font-bold">{{ row.adultCount }}</td>
                         <td class="font-mono-tabular px-3 py-2 font-bold">{{ row.childCount }}</td>
@@ -434,14 +494,20 @@ import { HomeDashboardStateService } from '../../state/home-dashboard-state.serv
               </div>
             } @else {
               <p class="mt-3 rounded-xl border border-dashed border-black/15 bg-[#F7F8F5] px-4 py-6 text-center text-xs text-[#5C636A]">
-                Belum ada riwayat scan pada checkpoint hari ini.
+                @if (unregisteredQuery().trim() || unregisteredBatchFilter() !== 'all') {
+                  Tidak ada data scan yang cocok dengan filter.
+                } @else if (checkpoint() === 'registrasi') {
+                  Belum ada peserta yang melakukan scan registrasi.
+                } @else {
+                  Belum ada peserta yang melakukan scan makan siang.
+                }
               </p>
             }
           } @else {
-            @if (filteredUnregistered().length > 0) {
+            @if (filteredUnscannedParticipants().length > 0) {
               <!-- Mobile Card List -->
               <ul class="mt-3 grid list-none gap-2 p-0 sm:hidden">
-                @for (p of filteredUnregistered(); track p.id) {
+                @for (p of filteredUnscannedParticipants(); track p.id) {
                   <li class="rounded-xl border border-black/10 bg-[#F7F8F5] p-3 text-xs">
                     <div class="flex items-start justify-between gap-2">
                       <div class="min-w-0">
@@ -449,6 +515,11 @@ import { HomeDashboardStateService } from '../../state/home-dashboard-state.serv
                           NPK {{ p.username }}
                           @if (p.batchCode) {
                             · {{ p.batchCode }}
+                          }
+                          @if (checkpoint() === 'lunch' && p.hasRegistrasi === false) {
+                            <span class="ml-1 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-900">
+                              Belum Reg
+                            </span>
                           }
                         </p>
                         <p class="mt-0.5 break-words font-semibold text-[#14171A]">
@@ -460,7 +531,8 @@ import { HomeDashboardStateService } from '../../state/home-dashboard-state.serv
                       </div>
                       <button
                         type="button"
-                        class="shrink-0 rounded-lg border border-black/10 bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#14171A]"
+                        class="shrink-0 rounded-lg border border-black/10 bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#14171A] disabled:cursor-not-allowed disabled:opacity-50"
+                        [disabled]="!state.activeScanBatchId()"
                         (click)="selectUnregistered(p.username)"
                       >
                         Pilih
@@ -483,13 +555,18 @@ import { HomeDashboardStateService } from '../../state/home-dashboard-state.serv
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-black/10">
-                    @for (p of filteredUnregistered(); track p.id) {
+                    @for (p of filteredUnscannedParticipants(); track p.id) {
                       <tr>
                         <td class="font-mono-tabular px-3 py-2 font-semibold text-[#14171A]">
                           {{ p.username }}
                         </td>
                         <td class="px-3 py-2 font-semibold text-[#14171A]">
                           {{ p.name }}
+                          @if (checkpoint() === 'lunch' && p.hasRegistrasi === false) {
+                            <span class="font-mono-tabular ml-1.5 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-900">
+                              Belum Reg
+                            </span>
+                          }
                         </td>
                         <td class="font-mono-tabular px-3 py-2 text-[#5C636A]">
                           {{ p.batchCode || '-' }}
@@ -500,7 +577,8 @@ import { HomeDashboardStateService } from '../../state/home-dashboard-state.serv
                         <td class="px-3 py-2 text-right">
                           <button
                             type="button"
-                            class="rounded-lg border border-black/10 bg-[#F7F8F5] px-2.5 py-1 text-[11px] font-bold text-[#14171A] hover:bg-white"
+                            class="rounded-lg border border-black/10 bg-[#F7F8F5] px-2.5 py-1 text-[11px] font-bold text-[#14171A] hover:bg-white disabled:cursor-not-allowed disabled:opacity-50"
+                            [disabled]="!state.activeScanBatchId()"
                             (click)="selectUnregistered(p.username)"
                           >
                             Pilih
@@ -513,7 +591,13 @@ import { HomeDashboardStateService } from '../../state/home-dashboard-state.serv
               </div>
             } @else {
               <p class="mt-3 rounded-xl border border-dashed border-black/15 bg-[#F7F8F5] px-4 py-6 text-center text-xs text-[#5C636A]">
-                {{ unregisteredQuery().trim() ? 'Tidak ada peserta yang cocok dengan pencarian.' : 'Seluruh peserta sudah melakukan registrasi.' }}
+                @if (unregisteredQuery().trim() || unregisteredBatchFilter() !== 'all') {
+                  Tidak ada peserta yang cocok dengan pencarian.
+                } @else if (checkpoint() === 'registrasi') {
+                  Seluruh peserta sudah melakukan registrasi.
+                } @else {
+                  Seluruh peserta sudah melakukan scan makan siang.
+                }
               </p>
             }
           }
@@ -529,26 +613,66 @@ export class QrScannerPanelComponent implements OnInit {
     viewChild<ElementRef<HTMLDivElement>>('readerHost');
 
   readonly checkpoint = signal<AttendanceCheckpoint>('registrasi');
-  readonly summaryTab = signal<'recent' | 'unregistered'>('recent');
+  readonly summaryTab = signal<'scanned' | 'unscanned'>('scanned');
   readonly unregisteredBatchFilter = signal<'all' | number>('all');
   readonly activeBatches = computed(() =>
     this.state.batches().filter((b) => b.status === 'open'),
   );
+  readonly selectedBatch = computed(() => {
+    const id = this.state.activeScanBatchId();
+    if (!id) return null;
+    return this.activeBatches().find((b) => b.id === id) ?? null;
+  });
   readonly unregisteredQuery = signal<string>('');
-  readonly filteredUnregistered = computed(() => {
-    const list = this.state.attendanceSummary()?.unregisteredParticipants ?? [];
+  readonly registrasiScansList = computed(() => {
+    const summary = this.state.attendanceSummary();
+    if (!summary) return [];
+    return (
+      summary.registrasiScans ??
+      summary.recentScans.filter((s) => s.checkpoint === 'registrasi')
+    );
+  });
+  readonly lunchScansList = computed(() => {
+    const summary = this.state.attendanceSummary();
+    if (!summary) return [];
+    return (
+      summary.lunchScans ??
+      summary.recentScans.filter((s) => s.checkpoint === 'lunch')
+    );
+  });
+  readonly filteredScannedRows = computed(() => {
+    const list =
+      this.checkpoint() === 'registrasi'
+        ? this.registrasiScansList()
+        : this.lunchScansList();
+    return list.filter((row) => this.matchesTableFilter(row));
+  });
+  readonly filteredUnscannedParticipants = computed(() => {
+    const summary = this.state.attendanceSummary();
+    if (!summary) return [];
+    const list =
+      this.checkpoint() === 'registrasi'
+        ? (summary.unregisteredParticipants ?? [])
+        : (summary.unclaimedLunchParticipants ?? []);
+    return list.filter((p) => this.matchesTableFilter(p));
+  });
+
+  private matchesTableFilter(item: {
+    batchId?: number | null;
+    username: string;
+    name: string;
+    batchCode: string | null;
+  }): boolean {
     const batchFilter = this.unregisteredBatchFilter();
     const q = this.unregisteredQuery().trim().toLowerCase();
-    return list.filter((p) => {
-      const matchBatch = batchFilter === 'all' || p.batchId === batchFilter;
-      const matchQuery =
-        !q ||
-        p.username.toLowerCase().includes(q) ||
-        p.name.toLowerCase().includes(q) ||
-        (p.batchCode ?? '').toLowerCase().includes(q);
-      return matchBatch && matchQuery;
-    });
-  });
+    const matchBatch = batchFilter === 'all' || item.batchId === batchFilter;
+    const matchQuery =
+      !q ||
+      item.username.toLowerCase().includes(q) ||
+      item.name.toLowerCase().includes(q) ||
+      (item.batchCode ?? '').toLowerCase().includes(q);
+    return matchBatch && matchQuery;
+  }
   readonly cameraActive = signal<boolean>(false);
   readonly cameraError = signal<string | null>(null);
   manualCode = '';
@@ -558,7 +682,9 @@ export class QrScannerPanelComponent implements OnInit {
   private lastDecodedAt = 0;
 
   ngOnInit(): void {
-    this.state.loadAttendanceSummary();
+    this.state.loadAttendanceSummary(
+      this.state.activeScanBatchId() ?? undefined,
+    );
     if (this.state.batches().length === 0) {
       this.state.loadBatches();
     }
@@ -567,7 +693,21 @@ export class QrScannerPanelComponent implements OnInit {
     });
   }
 
+  onActiveBatchChange(raw: string): void {
+    const parsed = Number(raw);
+    const batchId = raw && Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+    if (!batchId && this.cameraActive()) {
+      void this.stopCamera();
+    }
+    this.unregisteredBatchFilter.set('all');
+    this.state.setActiveScanBatch(batchId);
+  }
+
   async startCamera(): Promise<void> {
+    if (!this.state.activeScanBatchId()) {
+      this.cameraError.set('Pilih batch sesi aktif terlebih dahulu.');
+      return;
+    }
     this.cameraError.set(null);
     const hostEl = this.readerHost()?.nativeElement;
     if (!hostEl) return;
@@ -646,6 +786,10 @@ export class QrScannerPanelComponent implements OnInit {
     const file = input?.files?.[0];
     if (input) input.value = '';
     if (!file) return;
+    if (!this.state.activeScanBatchId()) {
+      this.cameraError.set('Pilih batch sesi aktif terlebih dahulu.');
+      return;
+    }
 
     this.cameraError.set(null);
     const hostEl = this.readerHost()?.nativeElement;
@@ -681,16 +825,19 @@ export class QrScannerPanelComponent implements OnInit {
   }
 
   submitManualCode(): void {
+    if (!this.state.activeScanBatchId()) return;
     const code = this.manualCode.trim();
     if (!code) return;
     this.state.previewAttendanceCode(code);
   }
 
   confirmScan(code: string): void {
+    if (!this.state.activeScanBatchId()) return;
     this.state.recordAttendanceScan(code, this.checkpoint());
   }
 
   selectUnregistered(username: string): void {
+    if (!this.state.activeScanBatchId()) return;
     this.manualCode = username;
     this.state.previewAttendanceCode(username);
   }

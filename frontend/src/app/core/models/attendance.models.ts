@@ -65,6 +65,19 @@ export interface UnregisteredParticipantItem {
   wa: string | null;
   batchId: number | null;
   batchCode: string | null;
+  hasRegistrasi?: boolean;
+}
+
+export interface AttendanceSummaryScanItem {
+  id: number;
+  checkpoint: AttendanceCheckpoint;
+  adultCount: number;
+  childCount: number;
+  scannedAt: string;
+  username: string;
+  name: string;
+  batchId?: number | null;
+  batchCode: string | null;
 }
 
 export interface AttendanceSummaryResponse {
@@ -74,17 +87,11 @@ export interface AttendanceSummaryResponse {
   lunchCount: number;
   lunchAdults: number;
   lunchChildren: number;
-  recentScans: Array<{
-    id: number;
-    checkpoint: AttendanceCheckpoint;
-    adultCount: number;
-    childCount: number;
-    scannedAt: string;
-    username: string;
-    name: string;
-    batchCode: string | null;
-  }>;
+  recentScans: AttendanceSummaryScanItem[];
+  registrasiScans?: AttendanceSummaryScanItem[];
+  lunchScans?: AttendanceSummaryScanItem[];
   unregisteredParticipants: UnregisteredParticipantItem[];
+  unclaimedLunchParticipants?: UnregisteredParticipantItem[];
 }
 
 export interface ExcelImportResult {

@@ -36,12 +36,15 @@ export class AttendanceService {
       );
   }
 
-  previewByCode(code: string): Observable<FamilyAttendanceSnapshot> {
+  previewByCode(
+    code: string,
+    batchId?: number | null,
+  ): Observable<FamilyAttendanceSnapshot> {
     this.scanning.set(true);
     return this.http
       .post<FamilyAttendanceSnapshot>(
         `${this.apiBaseUrl}/attendance/preview`,
-        { code },
+        { code, ...(batchId ? { batchId } : {}) },
         { withCredentials: true },
       )
       .pipe(finalize(() => this.scanning.set(false)));
@@ -50,12 +53,13 @@ export class AttendanceService {
   recordScan(
     code: string,
     checkpoint: AttendanceCheckpoint,
+    batchId?: number | null,
   ): Observable<AttendanceScanResponse> {
     this.scanning.set(true);
     return this.http
       .post<AttendanceScanResponse>(
         `${this.apiBaseUrl}/attendance/scan`,
-        { code, checkpoint },
+        { code, checkpoint, ...(batchId ? { batchId } : {}) },
         { withCredentials: true },
       )
       .pipe(finalize(() => this.scanning.set(false)));
