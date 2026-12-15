@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - master
-      - dev
     paths:
       - 'backend/**'
       - 'ecosystem.config.cjs'
@@ -117,7 +116,7 @@ jobs:
   deploy-development:
     name: Deploy development (dev)
     needs: build
-    if: github.ref == 'refs/heads/dev'
+    if: false && github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
 
     environment:
