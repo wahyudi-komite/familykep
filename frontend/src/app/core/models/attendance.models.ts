@@ -94,3 +94,47 @@ export interface ExcelImportResult {
   childrenCount: number;
   batchId: number | null;
 }
+
+export interface BatchReportRow {
+  batchId: number;
+  code: string;
+  name: string;
+  visitDate: string;
+  startTime: string;
+  endTime: string;
+  location: string;
+  status: 'draft' | 'open' | 'closed';
+  quota: number;
+  registeredUsersCount: number;
+  expectedAdults: number;
+  expectedChildren: number;
+  registrasiCount: number;
+  unregisteredCount: number;
+  registrasiRate: number;
+  registrasiAdults: number;
+  registrasiChildren: number;
+  lunchCount: number;
+  lunchRate: number;
+  lunchAdults: number;
+  lunchChildren: number;
+}
+
+export interface BatchReportTotals {
+  totalBatches: number;
+  totalQuota: number;
+  totalParticipants: number;
+  totalExpectedAdults: number;
+  totalExpectedChildren: number;
+  totalRegistrasiCount: number;
+  totalUnregisteredCount: number;
+  totalRegistrasiAdults: number;
+  totalRegistrasiChildren: number;
+  totalLunchCount: number;
+  totalLunchAdults: number;
+  totalLunchChildren: number;
+}
+
+export interface BatchReportResponse {
+  totals: BatchReportTotals;
+  batches: BatchReportRow[];
+}

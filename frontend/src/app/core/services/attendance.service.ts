@@ -6,6 +6,7 @@ import {
   AttendanceCheckpoint,
   AttendanceScanResponse,
   AttendanceSummaryResponse,
+  BatchReportResponse,
   ExcelImportResult,
   FamilyAttendanceSnapshot,
 } from '../models/attendance.models';
@@ -19,6 +20,8 @@ export class AttendanceService {
   readonly meLoading = signal<boolean>(false);
   readonly scanning = signal<boolean>(false);
   readonly summary = signal<AttendanceSummaryResponse | null>(null);
+  readonly batchReport = signal<BatchReportResponse | null>(null);
+  readonly batchReportLoading = signal<boolean>(false);
   readonly importing = signal<boolean>(false);
 
   loadMeFamily(): Observable<FamilyAttendanceSnapshot> {
@@ -66,6 +69,18 @@ export class AttendanceService {
         { withCredentials: true },
       )
       .pipe(tap((res) => this.summary.set(res)));
+  }
+
+  loadBatchReport(): Observable<BatchReportResponse> {
+    this.batchReportLoading.set(true);
+    return this.http
+      .get<BatchReportResponse>(`${this.apiBaseUrl}/attendance/batch-report`, {
+        withCredentials: true,
+      })
+      .pipe(
+        tap((res) => this.batchReport.set(res)),
+        finalize(() => this.batchReportLoading.set(false)),
+      );
   }
 
   importExcel(file: File, batchId?: number | null): Observable<ExcelImportResult> {

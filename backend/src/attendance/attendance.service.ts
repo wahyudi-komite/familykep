@@ -212,6 +212,159 @@ export class AttendanceService {
     };
   }
 
+  async getBatchReport() {
+    const [batches, participants, allChildren, scans] = await Promise.all([
+      this.batchesRepository.find({
+        order: { visitDate: 'ASC', startTime: 'ASC', id: 'ASC' },
+      }),
+      this.usersRepository.find({
+        where: { isActive: true, role: { name: 'participant' } },
+        relations: { role: true },
+      }),
+      this.childrenRepository.find(),
+      this.scansRepository.find(),
+    ]);
+
+    const childrenByUser = new Map<number, UserChildEntity[]>();
+    for (const child of allChildren) {
+      const list = childrenByUser.get(child.userId) ?? [];
+      list.push(child);
+      childrenByUser.set(child.userId, list);
+    }
+
+    const participantsByBatch = new Map<number, UserEntity[]>();
+    for (const participant of participants) {
+      if (!participant.batchId) continue;
+      const list = participantsByBatch.get(participant.batchId) ?? [];
+      list.push(participant);
+      participantsByBatch.set(participant.batchId, list);
+    }
+
+    const scansByBatch = new Map<number, AttendanceScanEntity[]>();
+    for (const scan of scans) {
+      if (!scan.batchId) continue;
+      const list = scansByBatch.get(scan.batchId) ?? [];
+      list.push(scan);
+      scansByBatch.set(scan.batchId, list);
+    }
+
+    let totalParticipants = 0;
+    let totalQuota = 0;
+    let totalExpectedAdults = 0;
+    let totalExpectedChildren = 0;
+    let totalRegistrasiCount = 0;
+    let totalRegistrasiAdults = 0;
+    let totalRegistrasiChildren = 0;
+    let totalLunchCount = 0;
+    let totalLunchAdults = 0;
+    let totalLunchChildren = 0;
+
+    const rows = batches.map((batch) => {
+      const batchParticipants = participantsByBatch.get(batch.id) ?? [];
+      const batchScans = scansByBatch.get(batch.id) ?? [];
+
+      let expectedAdults = 0;
+      let expectedChildren = 0;
+      for (const p of batchParticipants) {
+        const portions = calculateFamilyPortions(
+          p.familyStatus,
+          childrenByUser.get(p.id) ?? [],
+        );
+        expectedAdults += portions.totalAdults;
+        expectedChildren += portions.totalChildren;
+      }
+
+      let registrasiCount = 0;
+      let registrasiAdults = 0;
+      let registrasiChildren = 0;
+      let lunchCount = 0;
+      let lunchAdults = 0;
+      let lunchChildren = 0;
+
+      for (const scan of batchScans) {
+        if (scan.checkpoint === 'registrasi') {
+          registrasiCount += 1;
+          registrasiAdults += scan.adultCount;
+          registrasiChildren += scan.childCount;
+        } else if (scan.checkpoint === 'lunch') {
+          lunchCount += 1;
+          lunchAdults += scan.adultCount;
+          lunchChildren += scan.childCount;
+        }
+      }
+
+      const registeredUsersCount = batchParticipants.length;
+      const unregisteredCount = Math.max(
+        0,
+        registeredUsersCount - registrasiCount,
+      );
+      const registrasiRate =
+        registeredUsersCount > 0
+          ? Math.round((registrasiCount / registeredUsersCount) * 100)
+          : 0;
+      const lunchRate =
+        registeredUsersCount > 0
+          ? Math.round((lunchCount / registeredUsersCount) * 100)
+          : 0;
+
+      totalParticipants += registeredUsersCount;
+      totalQuota += batch.quota;
+      totalExpectedAdults += expectedAdults;
+      totalExpectedChildren += expectedChildren;
+      totalRegistrasiCount += registrasiCount;
+      totalRegistrasiAdults += registrasiAdults;
+      totalRegistrasiChildren += registrasiChildren;
+      totalLunchCount += lunchCount;
+      totalLunchAdults += lunchAdults;
+      totalLunchChildren += lunchChildren;
+
+      return {
+        batchId: batch.id,
+        code: batch.code,
+        name: batch.name,
+        visitDate: batch.visitDate,
+        startTime: batch.startTime,
+        endTime: batch.endTime,
+        location: batch.location,
+        status: batch.status,
+        quota: batch.quota,
+        registeredUsersCount,
+        expectedAdults,
+        expectedChildren,
+        registrasiCount,
+        unregisteredCount,
+        registrasiRate,
+        registrasiAdults,
+        registrasiChildren,
+        lunchCount,
+        lunchRate,
+        lunchAdults,
+        lunchChildren,
+      };
+    });
+
+    return {
+      totals: {
+        totalBatches: batches.length,
+        totalQuota,
+        totalParticipants,
+        totalExpectedAdults,
+        totalExpectedChildren,
+        totalRegistrasiCount,
+        totalUnregisteredCount: Math.max(
+          0,
+          totalParticipants - totalRegistrasiCount,
+        ),
+        totalRegistrasiAdults,
+        totalRegistrasiChildren,
+        totalLunchCount,
+        totalLunchAdults,
+        totalLunchChildren,
+      },
+      batches: rows,
+    };
+  }
+
   private async resolveUserByCode(code: string): Promise<UserEntity> {
     const trimmed = code.trim();
     if (!trimmed) {
