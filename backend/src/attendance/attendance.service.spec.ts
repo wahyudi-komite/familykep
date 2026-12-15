@@ -9,6 +9,7 @@ import type { AttendanceScanEntity } from './entities/attendance-scan.entity.js'
 
 function createMocks() {
   const usersRepository = {
+    find: vi.fn().mockResolvedValue([]),
     findOne: vi.fn(),
     update: vi.fn(),
   } as unknown as Repository<UserEntity>;

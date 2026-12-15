@@ -142,11 +142,22 @@ export class AttendanceService {
 
   async getSummary(batchId?: number) {
     const whereClause = batchId ? { batchId } : {};
-    const scans = await this.scansRepository.find({
-      where: whereClause,
-      relations: { user: true, batch: true },
-      order: { scannedAt: 'DESC' },
-    });
+    const [scans, participants] = await Promise.all([
+      this.scansRepository.find({
+        where: whereClause,
+        relations: { user: true, batch: true },
+        order: { scannedAt: 'DESC' },
+      }),
+      this.usersRepository.find({
+        where: {
+          isActive: true,
+          ...(batchId ? { batchId } : {}),
+          role: { name: 'participant' },
+        },
+        relations: { role: true, batch: true },
+        order: { username: 'ASC' },
+      }),
+    ]);
 
     let registrasiCount = 0;
     let registrasiAdults = 0;
@@ -154,18 +165,31 @@ export class AttendanceService {
     let lunchCount = 0;
     let lunchAdults = 0;
     let lunchChildren = 0;
+    const registeredUserIds = new Set<number>();
 
     for (const scan of scans) {
       if (scan.checkpoint === 'registrasi') {
         registrasiCount += 1;
         registrasiAdults += scan.adultCount;
         registrasiChildren += scan.childCount;
+        registeredUserIds.add(scan.userId);
       } else if (scan.checkpoint === 'lunch') {
         lunchCount += 1;
         lunchAdults += scan.adultCount;
         lunchChildren += scan.childCount;
       }
     }
+
+    const unregisteredParticipants = participants
+      .filter((u) => !registeredUserIds.has(u.id))
+      .map((u) => ({
+        id: u.id,
+        username: u.username,
+        name: u.name,
+        wa: u.wa ?? null,
+        batchId: u.batchId ?? null,
+        batchCode: u.batch?.code ?? null,
+      }));
 
     return {
       registrasiCount,
@@ -184,6 +208,7 @@ export class AttendanceService {
         name: s.user?.name ?? '-',
         batchCode: s.batch?.code ?? null,
       })),
+      unregisteredParticipants,
     };
   }
 
