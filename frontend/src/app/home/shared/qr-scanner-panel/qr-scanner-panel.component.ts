@@ -17,9 +17,9 @@ import { HomeDashboardStateService } from '../../state/home-dashboard-state.serv
   selector: 'app-qr-scanner-panel',
   imports: [DatePipe, FormsModule, AppIconComponent],
   template: `
-    <section class="grid gap-4">
+    <section class="grid min-w-0 gap-4">
       <!-- Checkpoint Selector + Camera Controls -->
-      <article class="rounded-2xl border border-black/10 bg-white p-5">
+      <article class="min-w-0 rounded-2xl border border-black/10 bg-white p-4 sm:p-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-base font-bold tracking-tight text-[#14171A]">
@@ -58,9 +58,9 @@ import { HomeDashboardStateService } from '../../state/home-dashboard-state.serv
           </div>
         </div>
 
-        <div class="mt-4 grid gap-4 lg:grid-cols-12">
+        <div class="mt-4 grid min-w-0 gap-4 lg:grid-cols-12">
           <!-- Camera / Manual Input (5 cols) -->
-          <div class="grid gap-3 lg:col-span-5">
+          <div class="grid min-w-0 gap-3 lg:col-span-5">
             <div class="overflow-hidden rounded-2xl border border-black/10 bg-[#14171A] p-3 text-white">
               <div
                 #readerHost
@@ -132,7 +132,7 @@ import { HomeDashboardStateService } from '../../state/home-dashboard-state.serv
           </div>
 
           <!-- Scan Result Card (7 cols) -->
-          <div class="lg:col-span-7">
+          <div class="min-w-0 lg:col-span-7">
             @if (state.scanError()) {
               <p
                 class="mb-3 rounded-xl border border-[#D91E2A]/30 bg-[#D91E2A]/10 px-4 py-3 text-xs font-semibold text-[#B3121D]"
@@ -285,7 +285,7 @@ import { HomeDashboardStateService } from '../../state/home-dashboard-state.serv
 
       <!-- Live Summary Totals -->
       @if (state.attendanceSummary(); as summary) {
-        <article class="rounded-2xl border border-black/10 bg-white p-5">
+        <article class="min-w-0 rounded-2xl border border-black/10 bg-white p-4 sm:p-5">
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-sm font-bold tracking-tight text-[#14171A]">
               Rekap Distribusi Panitia
@@ -324,7 +324,30 @@ import { HomeDashboardStateService } from '../../state/home-dashboard-state.serv
           </div>
 
           @if (summary.recentScans.length > 0) {
-            <div class="mt-4 overflow-x-auto rounded-xl border border-black/10">
+            <!-- Mobile Card List -->
+            <ul class="mt-4 grid list-none gap-2 p-0 sm:hidden">
+              @for (row of summary.recentScans; track row.id) {
+                <li class="rounded-xl border border-black/10 bg-[#F7F8F5] p-3 text-xs">
+                  <div class="flex items-start justify-between gap-2">
+                    <p class="min-w-0 break-words font-semibold text-[#14171A]">
+                      {{ row.username }} · {{ row.name }}
+                    </p>
+                    <span class="font-mono-tabular shrink-0 rounded-full bg-white px-2 py-0.5 text-[10px] font-bold uppercase text-[#14171A] border border-black/10">
+                      {{ row.checkpoint }}
+                    </span>
+                  </div>
+                  <div class="mt-2 flex items-center justify-between gap-2 text-[11px] text-[#5C636A]">
+                    <span class="font-mono-tabular">{{ row.scannedAt | date: 'HH:mm:ss' }}</span>
+                    <span class="font-mono-tabular font-semibold text-[#14171A]">
+                      Dewasa: <strong>{{ row.adultCount }}</strong> · Anak: <strong>{{ row.childCount }}</strong>
+                    </span>
+                  </div>
+                </li>
+              }
+            </ul>
+
+            <!-- Desktop / Tablet Table -->
+            <div class="mt-4 hidden overflow-x-auto rounded-xl border border-black/10 sm:block">
               <table class="w-full min-w-[560px] border-collapse text-left text-xs">
                 <thead class="border-b border-black/10 bg-[#F7F8F5]">
                   <tr>
