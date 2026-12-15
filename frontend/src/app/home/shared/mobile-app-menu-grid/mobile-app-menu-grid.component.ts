@@ -113,6 +113,15 @@ export class MobileAppMenuGridComponent {
           sectionId: 'scan',
         },
         {
+          id: 'reporting',
+          label: 'Reporting',
+          icon: 'activity',
+          circleClass:
+            'bg-gradient-to-br from-[#0EA5E9] to-[#0284C7] shadow-[0_8px_18px_-4px_rgba(14,165,233,0.65)]',
+          action: 'section',
+          sectionId: 'reporting',
+        },
+        {
           id: 'users',
           label: 'User',
           icon: 'users',
@@ -188,6 +197,15 @@ export class MobileAppMenuGridComponent {
             'bg-gradient-to-br from-[#F43F5E] to-[#E11D48] shadow-[0_8px_18px_-4px_rgba(244,63,94,0.65)]',
           action: 'section',
           sectionId: 'scan',
+        },
+        {
+          id: 'reporting',
+          label: 'Reporting',
+          icon: 'activity',
+          circleClass:
+            'bg-gradient-to-br from-[#0EA5E9] to-[#0284C7] shadow-[0_8px_18px_-4px_rgba(14,165,233,0.65)]',
+          action: 'section',
+          sectionId: 'reporting',
         },
         {
           id: 'users',

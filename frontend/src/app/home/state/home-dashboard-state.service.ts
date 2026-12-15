@@ -43,6 +43,7 @@ export type NavSectionId =
   | 'dispensasi'
   | 'qr'
   | 'scan'
+  | 'reporting'
   | 'sos'
   | 'informasi'
   | 'users'
@@ -146,6 +147,12 @@ export class HomeDashboardStateService {
           icon: 'qr-code',
         },
         {
+          id: 'reporting',
+          label: 'Reporting Batch',
+          shortLabel: 'Report',
+          icon: 'activity',
+        },
+        {
           id: 'informasi',
           label: 'Family Informasi',
           shortLabel: 'Informasi',
@@ -215,7 +222,7 @@ export class HomeDashboardStateService {
   readonly adminMenuOpen = signal<boolean>(true);
   readonly adminSheetOpen = signal<boolean>(false);
   readonly isAdminSubSection = computed(() =>
-    ['batch', 'rundown', 'dispensasi', 'scan', 'informasi', 'users'].includes(
+    ['batch', 'rundown', 'dispensasi', 'scan', 'reporting', 'informasi', 'users'].includes(
       this.activeSection(),
     ),
   );
@@ -243,6 +250,12 @@ export class HomeDashboardStateService {
       label: 'Scan QR',
       shortLabel: 'Scan',
       icon: 'qr-code',
+    },
+    {
+      id: 'reporting',
+      label: 'Reporting',
+      shortLabel: 'Report',
+      icon: 'activity',
     },
     {
       id: 'informasi',
@@ -669,6 +682,8 @@ export class HomeDashboardStateService {
           this.loadMeFamily();
         } else if (resolved === 'scan' && this.canManageBatches()) {
           this.loadAttendanceSummary();
+        } else if (resolved === 'reporting' && this.canManageBatches()) {
+          this.loadBatchReport();
         } else if (resolved === 'informasi') {
           this.loadFamilyInfo();
         } else if (resolved === 'users' && this.canManageBatches()) {
@@ -748,6 +763,8 @@ export class HomeDashboardStateService {
       this.loadMeFamily();
     } else if (target === 'scan' && this.canManageBatches()) {
       this.loadAttendanceSummary();
+    } else if (target === 'reporting' && this.canManageBatches()) {
+      this.loadBatchReport();
     } else if (target === 'informasi') {
       this.loadFamilyInfo();
     } else if (target === 'users' && this.canManageBatches()) {
@@ -1353,8 +1370,23 @@ export class HomeDashboardStateService {
     });
   }
 
+  readonly batchReport = this.attendanceService.batchReport;
+  readonly batchReportLoading = this.attendanceService.batchReportLoading;
+  readonly batchReportError = signal<string | null>(null);
+
   loadAttendanceSummary(batchId?: number): void {
     this.attendanceService.loadSummary(batchId).subscribe();
+  }
+
+  loadBatchReport(): void {
+    this.batchReportError.set(null);
+    this.attendanceService.loadBatchReport().subscribe({
+      error: (err: { error?: { message?: string } }) => {
+        this.batchReportError.set(
+          err?.error?.message ?? 'Gagal memuat laporan per batch.',
+        );
+      },
+    });
   }
 
   onExcelFileSelected(batchId: number | null, event: Event): void {

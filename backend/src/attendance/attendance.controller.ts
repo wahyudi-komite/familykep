@@ -54,4 +54,10 @@ export class AttendanceController {
   ) {
     return this.attendanceService.getSummary(batchId);
   }
+
+  @Get('batch-report')
+  @RequirePermissions('users.read')
+  batchReport() {
+    return this.attendanceService.getBatchReport();
+  }
 }
