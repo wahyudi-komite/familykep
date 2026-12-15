@@ -384,6 +384,26 @@
       <app-horizontal-chips [options]="state.userRoleChips()" [selectedId]="state.userRoleFilter()"
         (selectedChange)="state.userRoleFilter.set($any($event))" />
 
+      <div class="grid grid-cols-2 gap-2">
+        <select aria-label="Filter status user" [value]="state.userStatusFilter()"
+          (change)="state.userStatusFilter.set($any($event.target).value)"
+          class="h-10 rounded-xl border border-black/10 bg-white px-3 text-xs font-semibold text-[#14171A] outline-none focus:border-[#D91E2A]">
+          <option value="all">Semua Status</option>
+          <option value="active">Aktif</option>
+          <option value="inactive">Nonaktif</option>
+        </select>
+
+        <select aria-label="Filter batch user" [value]="'' + state.userBatchFilter()"
+          (change)="state.setUserBatchFilter($any($event.target).value)"
+          class="h-10 rounded-xl border border-black/10 bg-white px-3 text-xs font-semibold text-[#14171A] outline-none focus:border-[#D91E2A]">
+          <option value="all">Semua Batch</option>
+          <option value="unassigned">Belum Ada Batch</option>
+          @for (b of state.batches(); track b.id) {
+          <option [value]="'' + b.id">{{ b.code }}</option>
+          }
+        </select>
+      </div>
+
       @if (state.userFeedback()) {
       <p class="rounded-xl border border-[#3E9A2B]/30 bg-[#3E9A2B]/10 px-3.5 py-2.5 text-xs font-semibold text-[#2E7A1F]"
         role="status">
