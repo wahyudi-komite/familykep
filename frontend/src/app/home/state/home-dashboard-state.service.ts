@@ -290,6 +290,7 @@ export class HomeDashboardStateService {
   readonly userSearchQuery = signal<string>('');
   readonly userRoleFilter = signal<'all' | 'participant' | 'admin' | 'superadmin'>('all');
   readonly userStatusFilter = signal<'all' | 'active' | 'inactive'>('all');
+  readonly userBatchFilter = signal<'all' | 'unassigned' | number>('all');
   readonly userSortKey = signal<UserSortKey>('username');
   readonly userSortDir = signal<'asc' | 'desc'>('asc');
   readonly userDrawerOpen = signal<boolean>(false);
@@ -345,6 +346,7 @@ export class HomeDashboardStateService {
   readonly filteredUsers = computed<PlatformUserSummary[]>(() => {
     const role = this.userRoleFilter();
     const status = this.userStatusFilter();
+    const batchFilter = this.userBatchFilter();
     const query = this.userSearchQuery().trim().toLowerCase();
     const sortKey = this.userSortKey();
     const sortFactor = this.userSortDir() === 'asc' ? 1 : -1;
@@ -354,6 +356,11 @@ export class HomeDashboardStateService {
       const matchStatus =
         status === 'all' ||
         (status === 'active' ? item.isActive : !item.isActive);
+      const matchBatch =
+        batchFilter === 'all' ||
+        (batchFilter === 'unassigned'
+          ? item.batchId === null
+          : item.batchId === batchFilter);
       const matchQuery =
         !query ||
         item.username.toLowerCase().includes(query) ||
@@ -361,7 +368,7 @@ export class HomeDashboardStateService {
         (item.wa ?? '').toLowerCase().includes(query) ||
         (item.familyStatus ?? '').toLowerCase().includes(query) ||
         (item.batchCode ?? '').toLowerCase().includes(query);
-      return matchRole && matchStatus && matchQuery;
+      return matchRole && matchStatus && matchBatch && matchQuery;
     });
 
     return [...filtered].sort((a, b) => {
@@ -385,6 +392,17 @@ export class HomeDashboardStateService {
       return (cmp !== 0 ? cmp : a.username.localeCompare(b.username, 'id', { numeric: true })) * sortFactor;
     });
   });
+
+  setUserBatchFilter(raw: string): void {
+    if (raw === 'all' || raw === 'unassigned') {
+      this.userBatchFilter.set(raw);
+      return;
+    }
+    const parsed = Number(raw);
+    this.userBatchFilter.set(
+      Number.isFinite(parsed) && parsed > 0 ? parsed : 'all',
+    );
+  }
 
   toggleUserSort(key: UserSortKey): void {
     if (this.userSortKey() === key) {
