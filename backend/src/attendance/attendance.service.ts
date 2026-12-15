@@ -84,8 +84,12 @@ export class AttendanceService {
     return this.buildSnapshot(user);
   }
 
-  async previewByCode(code: string): Promise<FamilyAttendanceSnapshot> {
+  async previewByCode(
+    code: string,
+    batchId?: number,
+  ): Promise<FamilyAttendanceSnapshot> {
     const user = await this.resolveUserByCode(code);
+    await this.assertMatchesActiveBatch(user, batchId);
     return this.buildSnapshot(user);
   }
 
@@ -93,8 +97,10 @@ export class AttendanceService {
     code: string,
     checkpoint: AttendanceCheckpoint,
     scannedByUserId: number,
+    batchId?: number,
   ): Promise<{ scan: ScanRecordDto; snapshot: FamilyAttendanceSnapshot }> {
     const user = await this.resolveUserByCode(code);
+    await this.assertMatchesActiveBatch(user, batchId);
     const snapshot = await this.buildSnapshot(user);
 
     if (checkpoint === 'registrasi' && snapshot.registrasiScan) {
@@ -166,6 +172,7 @@ export class AttendanceService {
     let lunchAdults = 0;
     let lunchChildren = 0;
     const registeredUserIds = new Set<number>();
+    const lunchUserIds = new Set<number>();
 
     for (const scan of scans) {
       if (scan.checkpoint === 'registrasi') {
@@ -177,19 +184,39 @@ export class AttendanceService {
         lunchCount += 1;
         lunchAdults += scan.adultCount;
         lunchChildren += scan.childCount;
+        lunchUserIds.add(scan.userId);
       }
     }
 
+    const mapParticipantSummary = (u: UserEntity) => ({
+      id: u.id,
+      username: u.username,
+      name: u.name,
+      wa: u.wa ?? null,
+      batchId: u.batchId ?? null,
+      batchCode: u.batch?.code ?? null,
+      hasRegistrasi: registeredUserIds.has(u.id),
+    });
+
     const unregisteredParticipants = participants
       .filter((u) => !registeredUserIds.has(u.id))
-      .map((u) => ({
-        id: u.id,
-        username: u.username,
-        name: u.name,
-        wa: u.wa ?? null,
-        batchId: u.batchId ?? null,
-        batchCode: u.batch?.code ?? null,
-      }));
+      .map(mapParticipantSummary);
+
+    const unclaimedLunchParticipants = participants
+      .filter((u) => !lunchUserIds.has(u.id))
+      .map(mapParticipantSummary);
+
+    const mapSummaryScan = (s: AttendanceScanEntity) => ({
+      id: s.id,
+      checkpoint: s.checkpoint,
+      adultCount: s.adultCount,
+      childCount: s.childCount,
+      scannedAt: s.scannedAt,
+      username: s.user?.username ?? '-',
+      name: s.user?.name ?? '-',
+      batchId: s.batchId ?? null,
+      batchCode: s.batch?.code ?? null,
+    });
 
     return {
       registrasiCount,
@@ -198,17 +225,15 @@ export class AttendanceService {
       lunchCount,
       lunchAdults,
       lunchChildren,
-      recentScans: scans.slice(0, 25).map((s) => ({
-        id: s.id,
-        checkpoint: s.checkpoint,
-        adultCount: s.adultCount,
-        childCount: s.childCount,
-        scannedAt: s.scannedAt,
-        username: s.user?.username ?? '-',
-        name: s.user?.name ?? '-',
-        batchCode: s.batch?.code ?? null,
-      })),
+      recentScans: scans.slice(0, 25).map(mapSummaryScan),
+      registrasiScans: scans
+        .filter((s) => s.checkpoint === 'registrasi')
+        .map(mapSummaryScan),
+      lunchScans: scans
+        .filter((s) => s.checkpoint === 'lunch')
+        .map(mapSummaryScan),
       unregisteredParticipants,
+      unclaimedLunchParticipants,
     };
   }
 
@@ -386,6 +411,40 @@ export class AttendanceService {
     }
 
     return user;
+  }
+
+  private async assertMatchesActiveBatch(
+    user: UserEntity,
+    batchId?: number,
+  ): Promise<void> {
+    if (!batchId) return;
+
+    const activeBatch = await this.batchesRepository.findOne({
+      where: { id: batchId },
+    });
+    if (!activeBatch) {
+      throw new BadRequestException('Batch sesi yang dipilih tidak ditemukan.');
+    }
+    if (activeBatch.status !== 'open') {
+      throw new BadRequestException(
+        `Batch ${activeBatch.code} tidak berstatus aktif.`,
+      );
+    }
+    if (user.batchId === batchId) return;
+
+    let userBatchLabel = 'belum terdaftar di batch mana pun';
+    if (user.batchId) {
+      const userBatch = await this.batchesRepository.findOne({
+        where: { id: user.batchId },
+      });
+      userBatchLabel = userBatch
+        ? `batch ${userBatch.code}`
+        : `batch #${user.batchId}`;
+    }
+
+    throw new BadRequestException(
+      `Peserta ${user.name} (${user.username}) terdaftar di ${userBatchLabel}, bukan di batch sesi aktif (${activeBatch.code}).`,
+    );
   }
 
   private async ensureQrToken(user: UserEntity): Promise<string> {
