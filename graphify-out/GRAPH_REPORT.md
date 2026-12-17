@@ -1,16 +1,16 @@
-# Graph Report - familykep  (2026-12-15)
+# Graph Report - familykep  (2026-12-17)
 
 ## Corpus Check
-- 164 files · ~129,032 words
+- 166 files · ~134,578 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 4412 nodes · 9624 edges · 420 communities (98 shown, 322 thin omitted)
+- 4509 nodes · 9829 edges · 420 communities (99 shown, 321 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 52 edges (avg confidence: 0.79)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4700e201`
+- Built from commit: `9c16059b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -328,6 +328,7 @@
 - [[_COMMUNITY_Community 315|Community 315]]
 - [[_COMMUNITY_Community 316|Community 316]]
 - [[_COMMUNITY_Community 317|Community 317]]
+- [[_COMMUNITY_Community 318|Community 318]]
 - [[_COMMUNITY_Community 319|Community 319]]
 - [[_COMMUNITY_Community 320|Community 320]]
 - [[_COMMUNITY_Community 321|Community 321]]
@@ -362,6 +363,7 @@
 - [[_COMMUNITY_Community 350|Community 350]]
 - [[_COMMUNITY_Community 351|Community 351]]
 - [[_COMMUNITY_Community 352|Community 352]]
+- [[_COMMUNITY_Community 353|Community 353]]
 - [[_COMMUNITY_Community 354|Community 354]]
 - [[_COMMUNITY_Community 355|Community 355]]
 - [[_COMMUNITY_Community 356|Community 356]]
@@ -389,12 +391,10 @@
 - [[_COMMUNITY_Community 378|Community 378]]
 - [[_COMMUNITY_Community 379|Community 379]]
 - [[_COMMUNITY_Community 380|Community 380]]
-- [[_COMMUNITY_Community 381|Community 381]]
 - [[_COMMUNITY_Community 382|Community 382]]
 - [[_COMMUNITY_Community 383|Community 383]]
 - [[_COMMUNITY_Community 384|Community 384]]
 - [[_COMMUNITY_Community 385|Community 385]]
-- [[_COMMUNITY_Community 386|Community 386]]
 - [[_COMMUNITY_Community 387|Community 387]]
 - [[_COMMUNITY_Community 388|Community 388]]
 - [[_COMMUNITY_Community 389|Community 389]]
@@ -413,7 +413,6 @@
 - [[_COMMUNITY_Community 402|Community 402]]
 - [[_COMMUNITY_Community 403|Community 403]]
 - [[_COMMUNITY_Community 404|Community 404]]
-- [[_COMMUNITY_Community 405|Community 405]]
 - [[_COMMUNITY_Community 406|Community 406]]
 - [[_COMMUNITY_Community 407|Community 407]]
 - [[_COMMUNITY_Community 408|Community 408]]
@@ -425,7 +424,8 @@
 - [[_COMMUNITY_Community 414|Community 414]]
 - [[_COMMUNITY_Community 415|Community 415]]
 - [[_COMMUNITY_Community 416|Community 416]]
-- [[_COMMUNITY_Community 418|Community 418]]
+- [[_COMMUNITY_Community 417|Community 417]]
+- [[_COMMUNITY_Community 419|Community 419]]
 - [[_COMMUNITY_Community 420|Community 420]]
 - [[_COMMUNITY_Community 423|Community 423]]
 - [[_COMMUNITY_Community 427|Community 427]]
@@ -437,7 +437,7 @@
 3. `TemplateNamespace` - 115 edges
 4. `shadow()` - 107 edges
 5. `getStringOption()` - 85 edges
-6. `HomeDashboardStateService` - 66 edges
+6. `HomeDashboardStateService` - 75 edges
 7. `Catalog` - 52 edges
 8. `PDFEditor` - 51 edges
 9. `UserEntity` - 47 edges
@@ -472,43 +472,43 @@
 - **RBAC Enforcement Surface** — authentication_rbac_model, authentication_permissions_guard, authentication_jwt_auth_guard, home_permission_card [INFERRED 0.80]
 - **Documented Security Posture Set** — authentication_bcrypt_hashing, authentication_login_throttling, authentication_refresh_rotation, authentication_jwt_env_config, home_security_checklist [INFERRED 0.80]
 
-## Communities (420 total, 322 thin omitted)
+## Communities (420 total, 321 thin omitted)
 
 ### Community 0 - "Community 0"
-Cohesion: 0.10
-Nodes (14): BatchDocumentMeta, BatchDocumentType, BatchItem, BatchStatus, CreateBatchRequest, MeDocumentsResponse, UpdateBatchRequest, BatchDocumentsService (+6 more)
+Cohesion: 0.08
+Nodes (16): DispensasiDisplayComponent, PdfCanvasViewerComponent, BatchDocumentMeta, BatchDocumentType, BatchItem, BatchStatus, CreateBatchRequest, MeDocumentsResponse (+8 more)
 
 ### Community 1 - "Community 1"
-Cohesion: 0.10
-Nodes (25): AttendanceController, PreviewAttendanceDto, ScanAttendanceDto, AttendanceService, ChildInfoDto, FamilyAttendanceSnapshot, ScanRecordDto, calculateFamilyPortions() (+17 more)
+Cohesion: 0.23
+Nodes (9): FamilyAttendanceSnapshot, calculateFamilyPortions(), FamilyPortionBreakdown, hasSpouseByFamilyStatus(), isAdultAgeRange(), PortionChildInput, run(), normalizeWhatsappNumber() (+1 more)
 
 ### Community 2 - "Community 2"
-Cohesion: 0.10
-Nodes (18): AuthRuntimeConfig, getAccessTokenCookieOptions(), getAuthRuntimeConfig(), getClearCookieOptions(), getRefreshTokenCookieOptions(), parseDurationToMs(), AuthController, methodHandler() (+10 more)
+Cohesion: 0.07
+Nodes (26): PreviewAttendanceDto, AuthRuntimeConfig, getAccessTokenCookieOptions(), getAuthRuntimeConfig(), getClearCookieOptions(), getRefreshTokenCookieOptions(), parseDurationToMs(), AuthController (+18 more)
 
 ### Community 3 - "Community 3"
 Cohesion: 0.10
-Nodes (12): App, appConfig, routes, authGuard(), guestGuard(), requirePasswordChangedGuard(), authInterceptor(), AuthRole (+4 more)
+Nodes (13): App, appConfig, routes, environment, authGuard(), guestGuard(), requirePasswordChangedGuard(), authInterceptor() (+5 more)
 
 ### Community 4 - "Community 4"
 Cohesion: 0.11
 Nodes (30): Angular App Shell (router-outlet), Authentication Layer (ADM Family Visit), bcrypt 12-Round Password Hashing (salt + password), POST /api/v1/auth/change-password, cpasswd First-Login Password Change Flag, Employee Day 2026 Application, Frontend withCredentials + localStorage Profile Only, InitialAuth Migration (1733000000000-InitialAuth.ts) (+22 more)
 
 ### Community 5 - "Community 5"
-Cohesion: 0.07
-Nodes (31): App Controller, App Controller Spec, App Service, AttendanceModule, AuthModule, Cookie Option Builders, parseDurationToMs, Auth Runtime Config (+23 more)
+Cohesion: 0.11
+Nodes (19): AttendanceModule, AuthModule, BatchesModule, findJwtSecretProblems(), isValidDuration(), isValidHttpUrl(), isValidPort(), NODE_ENVIRONMENTS (+11 more)
 
 ### Community 6 - "Community 6"
-Cohesion: 0.06
-Nodes (35): dependencies, @angular/common, @angular/compiler, @angular/core, @angular/forms, @angular/platform-browser, @angular/router, html5-qrcode (+27 more)
+Cohesion: 0.05
+Nodes (36): dependencies, @angular/common, @angular/compiler, @angular/core, @angular/forms, @angular/platform-browser, @angular/router, html5-qrcode (+28 more)
 
 ### Community 7 - "Community 7"
 Cohesion: 0.04
 Nodes (48): build, serve, test, builder, configurations, defaultConfiguration, options, cli (+40 more)
 
 ### Community 8 - "Community 8"
-Cohesion: 0.07
-Nodes (17): AssignParticipantResponse, BatchParticipantsResponse, BatchParticipantsService, MeRundownResponse, ParticipantSummary, BatchesController, BatchesService, RundownController (+9 more)
+Cohesion: 0.09
+Nodes (12): AssignParticipantResponse, BatchParticipantsResponse, BatchParticipantsService, MeRundownResponse, ParticipantSummary, RundownController, RundownService, AssignParticipantDto (+4 more)
 
 ### Community 9 - "Community 9"
 Cohesion: 0.10
@@ -527,8 +527,8 @@ Cohesion: 0.11
 Nodes (18): 1. Intent & alasan, 2. Goals, 3. Non-goals, 4. Anti-goals, 5. Constraints, 6. Pendekatan yang dipertimbangkan, 7.1 Model data, 7.2 API (+10 more)
 
 ### Community 13 - "Community 13"
-Cohesion: 0.05
-Nodes (18): adjustMapping(), computeIDs(), escapePDFName(), fetchBinaryData(), getIndexes(), getSizeInBytes(), GlobalColorSpaceCache, GlobalImageCache (+10 more)
+Cohesion: 0.07
+Nodes (8): GlobalImageCache, MurmurHash3_64, parseMarkedContentProps(), _parseVisibilityExpression(), Ref, RefMap, validateCSSFont(), validateFontName()
 
 ### Community 14 - "Community 14"
 Cohesion: 0.29
@@ -544,39 +544,43 @@ Nodes (5): collection, compilerOptions, deleteOutDir, $schema, sourceRoot
 
 ### Community 21 - "Community 21"
 Cohesion: 0.06
-Nodes (22): FOCUSABLE_SELECTOR, ModalFocusGuard, BatchFormComponent, BottomSheetComponent, BrandMarkComponent, SlideOverDrawerComponent, DispensasiDisplayComponent, PdfCanvasViewerComponent (+14 more)
+Nodes (24): FOCUSABLE_SELECTOR, ModalFocusGuard, BatchFormComponent, BrandMarkComponent, SlideOverDrawerComponent, FamilyInfoAdminComponent, ChipOption, HorizontalChipsComponent (+16 more)
 
 ### Community 22 - "Community 22"
 Cohesion: 0.14
 Nodes (13): Audit UI/UX — Family Visit Portal (Frontend), Checklist tindak lanjut, Fondasi, Metode, P0 — Perlu segera diperbaiki, P1 — Penting, tapi tidak memblokir, P2 — Perbaikan bertahap, Quick wins (½–1 hari) (+5 more)
 
 ### Community 24 - "Community 24"
-Cohesion: 0.07
-Nodes (27): environment, AttendanceCheckpoint, AttendanceScanResponse, AttendanceSummaryResponse, ChildInfo, ExcelImportResult, FamilyAttendanceSnapshot, FamilyPortionBreakdown (+19 more)
+Cohesion: 0.10
+Nodes (14): BatchReportingPanelComponent, AttendanceCheckpoint, AttendanceScanResponse, AttendanceSummaryResponse, BatchReportResponse, BatchReportRow, BatchReportTotals, ChildInfo (+6 more)
 
 ### Community 25 - "Community 25"
 Cohesion: 0.01
-Nodes (177): Aa, addChildren(), af, al, an, ar, as, ba (+169 more)
+Nodes (189): Aa, addChildren(), af, al, an, ar, as, ba (+181 more)
 
 ### Community 26 - "Community 26"
-Cohesion: 0.07
-Nodes (11): AppDataSource, buildDatabaseOptions(), REGISTERED_ENTITIES, REGISTERED_MIGRATIONS, InitialAuth1733000000000, AddUserTokenVersion1733000001000, CreateBatchesTable1733000002000, AddRundownAndBatchAssignment1733000003000 (+3 more)
+Cohesion: 0.13
+Nodes (21): ChildInfoDto, AppDataSource, buildDatabaseOptions(), REGISTERED_ENTITIES, REGISTERED_MIGRATIONS, AppDataSource (TypeORM CLI DataSource), AttendanceScanEntity, BatchEntity (+13 more)
 
 ### Community 27 - "Community 27"
 Cohesion: 0.18
 Nodes (10): Authentication, Database, Endpoints, Environment, Login request, Login response, Runbook, Security notes (+2 more)
 
 ### Community 28 - "Community 28"
-Cohesion: 0.10
+Cohesion: 0.11
 Nodes (17): CMapFactory, createBuiltInCMap(), expectInt(), expectString(), extendCMap(), isCmd(), Linearization, parseBfChar() (+9 more)
 
 ### Community 29 - "Community 29"
 Cohesion: 0.13
 Nodes (4): HomeDesktopComponent, MobileCardItem, HomeMobileComponent, ViewportService
 
+### Community 30 - "Community 30"
+Cohesion: 0.05
+Nodes (10): CFFCompiler, CFFDict, CFFOffsetTracker, CFFParser, CFFPrivateDict, CFFStrings, CFFTopDict, FontFinder (+2 more)
+
 ### Community 33 - "Community 33"
 Cohesion: 0.02
-Nodes (53): AppearanceFilter, BatchOutput, Bind, Calculate, Certificates, Color, Compress, Connect (+45 more)
+Nodes (52): AppearanceFilter, BatchOutput, Bind, Calculate, Certificates, Compress, Connect, CurrencySymbol (+44 more)
 
 ### Community 35 - "Community 35"
 Cohesion: 0.15
@@ -591,236 +595,240 @@ Cohesion: 0.06
 Nodes (32): 10. Operasi dan verifikasi, 10. Rollback, 11. Backup database (disarankan), 11. Rollback, 12. Backup database (disarankan), 12. Troubleshooting, 13. Catatan frontend, 13. Troubleshooting (+24 more)
 
 ### Community 43 - "Community 43"
-Cohesion: 0.05
-Nodes (9): AppearanceStreamEvaluator, _collectAction(), collectActions(), ColorSpaceUtils, FeatureTest, info(), InfoUtils, Page (+1 more)
+Cohesion: 0.06
+Nodes (11): CFF, FileSpec, getSoundFormat(), isDict(), isName(), MediaAnnotation, RichMediaAnnotation, ScreenAnnotation (+3 more)
 
 ### Community 44 - "Community 44"
 Cohesion: 0.03
-Nodes (26): Arc, Break, BreakAfter, BreakBefore, ChoiceList, Comb, config_Area, DayNames (+18 more)
+Nodes (32): Arc, Barcode, Break, BreakAfter, BreakBefore, ChoiceList, Comb, config_Area (+24 more)
 
 ### Community 45 - "Community 45"
 Cohesion: 0.12
-Nodes (3): DecodeStream, DecryptStream, StreamsSequenceStream
+Nodes (6): AttendanceController, ScanAttendanceDto, AttendanceService, ScanRecordDto, MeFamilyController, AttendanceCheckpoint
 
 ### Community 47 - "Community 47"
 Cohesion: 0.16
 Nodes (10): appConfig (Application Config), App Root Component, Application Routes, App Component Tests, HomeComponent, LoginComponent, main.ts Bootstrap Entry, App TypeScript Config (+2 more)
-
-### Community 48 - "Community 48"
-Cohesion: 0.05
-Nodes (12): Catalog, CFF, deepCompare(), fetchDest(), FileSpec, getSoundFormat(), isRefsEqual(), MediaAnnotation (+4 more)
 
 ### Community 49 - "Community 49"
 Cohesion: 0.67
 Nodes (3): NVM_DIR, usage(), deploy.sh script
 
 ### Community 50 - "Community 50"
-Cohesion: 0.07
-Nodes (5): _collectJS(), isName(), PDFEditor, stringToAsciiOrUTF16BE(), writeObject()
+Cohesion: 0.09
+Nodes (10): computeIDs(), createImageDict(), escapePDFName(), getNewAnnotationsMap(), incrementalUpdate(), PDFEditor, writeDict(), writeObject() (+2 more)
 
 ### Community 52 - "Community 52"
 Cohesion: 0.04
-Nodes (11): AnnotationFactory, clearGlobalCaches(), getXfaFontDict(), getXfaFontName(), ir, normalizeCSSFontFamily(), ObjectLoader, PDFDocument (+3 more)
-
-### Community 53 - "Community 53"
-Cohesion: 0.14
-Nodes (3): CompositeGlyph, GlyfTable, Glyph
+Nodes (19): AppearanceStreamEvaluator, Catalog, ColorSpaceUtils, createValidAbsoluteUrl(), decodeString(), FeatureTest, fetchDest(), fetchRemoteDest() (+11 more)
 
 ### Community 55 - "Community 55"
-Cohesion: 0.09
-Nodes (9): D, getColorConversionBatchSize(), isNumberArray(), lookupNormalRect(), lookupRect(), parseShadingFunction(), recoverSigned16BitBBox(), Stipple (+1 more)
-
-### Community 57 - "Community 57"
-Cohesion: 0.22
-Nodes (6): Binder, createDataNode(), createText(), parseExpression(), parseIndex(), searchNode()
+Cohesion: 0.10
+Nodes (3): recoverSigned16BitBBox(), TranslatedFont, Util
 
 ### Community 58 - "Community 58"
-Cohesion: 0.13
-Nodes (15): adjustWidths(), amendFallbackToUnicode(), createCmapTable(), createNameTable(), createOS2Table(), createPostscriptName(), createPostTable(), DataBuilder (+7 more)
+Cohesion: 0.11
+Nodes (20): adjustMapping(), buildMapping(), buildToFontChar(), cn, createCmapTable(), createNameTable(), createOS2Table(), createPostscriptName() (+12 more)
+
+### Community 59 - "Community 59"
+Cohesion: 0.11
+Nodes (4): Dict, getModificationDate(), PopupAnnotation, stringToAsciiOrUTF16BE()
 
 ### Community 60 - "Community 60"
-Cohesion: 0.10
-Nodes (4): CalGrayCS, CalRGBCS, DeviceCmykCS, LabCS
+Cohesion: 0.14
+Nodes (3): CalGrayCS, DeviceCmykCS, LabCS
 
 ### Community 61 - "Community 61"
-Cohesion: 0.15
-Nodes (6): AllowedUserRole, CreateUserRequest, PlatformUserSummary, UpdateUserRequest, UsersService, UserFormComponent
+Cohesion: 0.06
+Nodes (25): AllowedUserRole, AssignParticipantResponse, BatchParticipantsResponse, BatchParticipantSummary, CreateRundownRequest, CreateUserRequest, MeRundownBatch, MeRundownResponse (+17 more)
 
 ### Community 62 - "Community 62"
-Cohesion: 0.08
-Nodes (13): ButtonWidgetAnnotation, createValidAbsoluteUrl(), decodeString(), fetchRemoteDest(), getInheritableProperty(), isDefaultDecodeHelper(), isDict(), parseXFAPath() (+5 more)
+Cohesion: 0.11
+Nodes (7): ButtonWidgetAnnotation, ChoiceWidgetAnnotation, _collectAction(), collectActions(), deepCompare(), getInheritableProperty(), isRefsEqual()
 
 ### Community 63 - "Community 63"
-Cohesion: 0.09
-Nodes (3): Annotation, AnnotationBorderStyle, MarkupAnnotation
+Cohesion: 0.06
+Nodes (9): Annotation, AnnotationBorderStyle, getColorConversionBatchSize(), getPdfColorArray(), getQuadPoints(), getRgbColor(), HighlightAnnotation, MarkupAnnotation (+1 more)
 
 ### Community 64 - "Community 64"
-Cohesion: 0.07
-Nodes (13): Caption, CheckButton, ContentArea, Draw, Field, fixTextIndent(), getMeasurement(), mapStyle() (+5 more)
+Cohesion: 0.08
+Nodes (12): Caption, CheckButton, Corner, Draw, Edge, Field, fixTextIndent(), getMeasurement() (+4 more)
+
+### Community 65 - "Community 65"
+Cohesion: 0.22
+Nodes (5): encodeASCIIString(), PSStackToTree, section(), unsignedLEB128(), vec()
 
 ### Community 66 - "Community 66"
-Cohesion: 0.27
-Nodes (11): findJwtSecretProblems(), isValidDuration(), isValidHttpUrl(), isValidPort(), NODE_ENVIRONMENTS, NodeEnvironment, readString(), SAME_SITE_VALUES (+3 more)
+Cohesion: 0.19
+Nodes (5): BatchesController, BatchesService, CreateBatchDto, UpdateBatchDto, BatchStatus
 
 ### Community 67 - "Community 67"
-Cohesion: 0.16
-Nodes (8): decrypt(), findBlock(), isHexDigit(), isSpecial(), isWhiteSpace(), Lexer, toHexDigit(), Type1Parser
-
-### Community 68 - "Community 68"
-Cohesion: 0.13
-Nodes (10): CreateRoleDto, UpdateRoleDto, PermissionEntity, RoleEntity, InitialAuth Migration (1733000000000), RolesController, RolePermissionSummary, RolesService (+2 more)
+Cohesion: 0.20
+Nodes (4): convertCidString(), Font, un, yn
 
 ### Community 69 - "Community 69"
-Cohesion: 0.09
-Nodes (6): EquateRange, PageRange, PsJsCompiler, SimpleGlyph, Type1CharString, Window
+Cohesion: 0.07
+Nodes (9): AESBaseCipher, encodeToXmlString(), EquateRange, getIndexes(), PageRange, PsJsCompiler, SimpleGlyph, SimpleXMLParser (+1 more)
+
+### Community 71 - "Community 71"
+Cohesion: 0.05
+Nodes (13): Builder, buildPostScriptWasmFunction(), CFFFont, DatasetXMLParser, interpolate(), isWhiteSpace(), parsePostScriptFunction(), PDFFunction (+5 more)
 
 ### Community 73 - "Community 73"
-Cohesion: 0.10
-Nodes (5): AlternateCS, ColorSpace, DefaultAppearanceEvaluator, DeviceRgbaCS, IccColorSpace
+Cohesion: 0.12
+Nodes (3): AlternateCS, ColorSpace, DeviceRgbaCS
 
 ### Community 75 - "Community 75"
 Cohesion: 0.08
 Nodes (7): BooleanElement, DateElement, DateTime, Float, Integer, Time, valueToHtml()
 
 ### Community 76 - "Community 76"
-Cohesion: 0.18
-Nodes (5): convertBlackAndWhiteToRGBA(), convertToRGBA(), PDFImage, sumOpaqueRow(), sumTransparentRow()
+Cohesion: 0.14
+Nodes (9): assert(), convertBlackAndWhiteToRGBA(), convertToRGBA(), createImage(), LZWStream, PDFImage, sumOpaqueRow(), sumTransparentRow() (+1 more)
 
 ### Community 77 - "Community 77"
-Cohesion: 0.09
-Nodes (6): BasePDFStreamRangeReader, BaseShading, BaseStream, Pattern, RadialAxialShading, unreachable()
+Cohesion: 0.05
+Nodes (9): BasePdfManager, BasePDFStreamRangeReader, BasePDFStreamReader, BaseShading, BaseStream, Pattern, PatternCS, RadialAxialShading (+1 more)
 
 ### Community 79 - "Community 79"
-Cohesion: 0.08
-Nodes (14): MeFamilyController, BatchDocumentsController, BatchDocumentMeta, BatchDocumentsService, BatchDocumentType, MeDocumentsResponse, parseBatchDocumentType(), sanitizeOriginalFilename() (+6 more)
+Cohesion: 0.11
+Nodes (11): BatchDocumentsController, BatchDocumentMeta, BatchDocumentsService, BatchDocumentType, MeDocumentsResponse, parseBatchDocumentType(), sanitizeOriginalFilename(), UploadedPdfFile (+3 more)
 
 ### Community 80 - "Community 80"
 Cohesion: 0.10
 Nodes (6): addHTML(), createLine(), ExclGroup, flushHTML(), getAvailableSpace(), Subform
 
 ### Community 81 - "Community 81"
-Cohesion: 0.22
-Nodes (5): calculateSHA384(), isArrayEqual(), NullCipher, PDF20, PDFBase
+Cohesion: 0.11
+Nodes (8): ARCFourCipher, calculateMD5(), calculateSHA384(), CipherTransformFactory, isArrayEqual(), NullCipher, PDF20, PDFBase
 
 ### Community 82 - "Community 82"
-Cohesion: 0.10
-Nodes (9): ariaLabel(), Corner, Edge, hasMargin(), Html, HTMLResult, isRequired(), measureToString() (+1 more)
+Cohesion: 0.16
+Nodes (5): ariaLabel(), Html, HTMLResult, isRequired(), toStyle()
 
 ### Community 83 - "Community 83"
-Cohesion: 0.31
-Nodes (8): calculateSHA512(), ch(), littleSigma(), littleSigmaPrime(), maj(), sigma(), sigmaPrime(), Word64
-
-### Community 84 - "Community 84"
-Cohesion: 0.27
-Nodes (6): buildPostScriptWasmFunction(), interpolate(), parsePostScriptFunction(), PDFFunction, setArity(), toNumberArray()
+Cohesion: 0.28
+Nodes (9): calculateSHA512(), ch(), generateFont(), littleSigma(), littleSigmaPrime(), maj(), sigma(), sigmaPrime() (+1 more)
 
 ### Community 85 - "Community 85"
-Cohesion: 0.09
-Nodes (7): Ascii85Stream, AsciiHexStream, BrotliStream, JpxStream, ka, PredictorStream, RunLengthStream
+Cohesion: 0.06
+Nodes (10): Ascii85Stream, AsciiHexStream, BrotliStream, DecodeStream, DecryptStream, JpxStream, ka, PredictorStream (+2 more)
 
 ### Community 87 - "Community 87"
 Cohesion: 0.08
 Nodes (7): B, Br, FontSelector, I, layoutText(), P, TextMeasure
 
-### Community 89 - "Community 89"
-Cohesion: 0.18
-Nodes (3): isPDFFunction(), normalizeBlendMode(), PartialEvaluator
-
-### Community 90 - "Community 90"
+### Community 88 - "Community 88"
 Cohesion: 0.10
-Nodes (7): addCachedImageOps(), CheckedOperatorList, getNewAnnotationsMap(), getTilingPatternIR(), getTransformMatrix(), lookupMatrix(), OperatorList
+Nodes (11): buildHuffmanTable(), CompositeGlyph, decodeScan(), findNextFileMarker(), FontRendererFactory, GlyfTable, Glyph, parseCff() (+3 more)
+
+### Community 89 - "Community 89"
+Cohesion: 0.14
+Nodes (6): addCachedImageOps(), CheckedOperatorList, DummyShading, isPDFFunction(), normalizeBlendMode(), PartialEvaluator
 
 ### Community 91 - "Community 91"
-Cohesion: 0.16
-Nodes (19): applyAssist(), checkDimensions(), computeBbox(), createWrapper(), Empty, fixDimensions(), getBorderDims(), getLookupTableFactory() (+11 more)
+Cohesion: 0.26
+Nodes (15): applyAssist(), checkDimensions(), computeBbox(), createWrapper(), fixDimensions(), getBorderDims(), handleOverflow(), isPrintOnly() (+7 more)
 
 ### Community 92 - "Community 92"
-Cohesion: 0.17
-Nodes (6): bytesToString(), FontRendererFactory, getFontFileType(), isTrueTypeCollectionFile(), parseCff(), Type1Font
+Cohesion: 0.20
+Nodes (5): bytesToString(), findBlock(), getFontFileType(), isTrueTypeCollectionFile(), Type1Font
 
 ### Community 93 - "Community 93"
-Cohesion: 0.25
-Nodes (3): getB(), MeshShading, MeshStreamReader
+Cohesion: 0.20
+Nodes (4): buildMeshVertexData(), FunctionBasedShading, MeshShading, MeshStreamReader
 
 ### Community 95 - "Community 95"
 Cohesion: 0.11
 Nodes (18): scripts, build, deploy, format, lint, migration:revert, migration:run, migration:show (+10 more)
 
 ### Community 97 - "Community 97"
-Cohesion: 0.22
-Nodes (11): generateFont(), getFamilyName(), getFontSubstitution(), getStandardFontName(), hn, isKnownFontName(), kn, mn (+3 more)
+Cohesion: 0.11
+Nodes (19): adjustWidths(), amendFallbackToUnicode(), applyStandardFontGlyphMap(), en, fs, getEncoding(), getFamilyName(), getFontSubstitution() (+11 more)
 
-### Community 102 - "Community 102"
-Cohesion: 0.29
-Nodes (3): assert(), FlateStream, toRomanNumerals()
+### Community 99 - "Community 99"
+Cohesion: 0.15
+Nodes (20): App Controller, App Controller Spec, App Service, Cookie Option Builders, parseDurationToMs, Auth Runtime Config, Auth Controller, Auth Module (+12 more)
+
+### Community 100 - "Community 100"
+Cohesion: 0.16
+Nodes (7): FamilyInfoPageEntity, FamilyInfoController, UpdateFamilyInfoPageDto, FamilyInfoModule, detectImageFormat(), FamilyInfoService, UploadedImageFile
+
+### Community 101 - "Community 101"
+Cohesion: 0.17
+Nodes (8): CmykICCBasedCS, fetchSync(), getUint8ArrayMemory0(), IccColorSpace, passArray8ToWasm0(), qcms_convert_array(), __wbg_finalize_init(), __wbg_get_imports()
 
 ### Community 103 - "Community 103"
-Cohesion: 0.06
-Nodes (20): createImage(), createImageDict(), createPNGLikeImage(), createRawImage(), ErrorFont, escapeString(), FakeUnicodeFont, FreeTextAnnotation (+12 more)
+Cohesion: 0.12
+Nodes (9): ErrorFont, escapeString(), FreeTextAnnotation, getPdfColor(), numberToString(), parseDefaultAppearance(), stringToUTF16String(), TextWidgetAnnotation (+1 more)
 
 ### Community 104 - "Community 104"
-Cohesion: 0.08
-Nodes (18): applyStandardFontGlyphMap(), buildMapping(), buildToFontChar(), cn, convertCidString(), en, Font, fs (+10 more)
+Cohesion: 0.18
+Nodes (3): parseXFAPath(), searchNode(), SimpleDOMNode
 
 ### Community 105 - "Community 105"
 Cohesion: 0.20
-Nodes (5): Barcode, getKeyword(), getRatio(), OptionObject, Submit
+Nodes (4): AGE_RANGE_ORDER, ChildSortKey, EmployeeChildrenPanelComponent, EmployeeChildRow
+
+### Community 106 - "Community 106"
+Cohesion: 0.04
+Nodes (10): AnnotationFactory, clearGlobalCaches(), getXfaFontDict(), getXfaFontName(), GlobalColorSpaceCache, ir, normalizeCSSFontFamily(), ObjectLoader (+2 more)
 
 ### Community 107 - "Community 107"
-Cohesion: 0.14
-Nodes (7): CFFFDSelect, compileCharString(), CompiledFont, getSubroutineBias(), lookupCmap(), removeCharStringBytes(), Type2Compiled
+Cohesion: 0.07
+Nodes (12): CFFFDSelect, Commands, compileCharString(), CompiledFont, compileGlyf(), EvaluatorPreprocessor, getFloat214(), getSubroutineBias() (+4 more)
 
 ### Community 108 - "Community 108"
 Cohesion: 0.10
 Nodes (7): addHex(), BinaryCMapReader, BinaryCMapStream, hexToInt(), hexToStr(), IdentityCMap, incHex()
 
 ### Community 112 - "Community 112"
-Cohesion: 0.12
-Nodes (10): find(), FontFinder, FontInfo, getCurrentPara(), PageSet, selectFont(), serializeFontFamily(), setFontFamily() (+2 more)
+Cohesion: 0.13
+Nodes (9): find(), FontInfo, getCurrentPara(), selectFont(), serializeFontFamily(), setFontFamily(), setPara(), stripQuotes() (+1 more)
 
 ### Community 113 - "Community 113"
-Cohesion: 0.11
-Nodes (3): textSinkWrapper(), TextState, TimeSlotManager
+Cohesion: 0.12
+Nodes (4): BaseLocalCache, textSinkWrapper(), TextState, TimeSlotManager
 
 ### Community 114 - "Community 114"
-Cohesion: 0.22
+Cohesion: 0.29
 Nodes (3): CipherTransform, StringStream, stringToBytes()
 
-### Community 115 - "Community 115"
-Cohesion: 0.18
-Nodes (5): ARCFourCipher, calculateMD5(), CipherTransformFactory, utf8PasswordToBytes(), utf8StringToString()
-
 ### Community 119 - "Community 119"
-Cohesion: 0.14
-Nodes (5): compileGlyf(), EvaluatorPreprocessor, getFloat214(), StateManager, TrueTypeCompiled
+Cohesion: 0.15
+Nodes (6): getTilingPatternIR(), getTransformMatrix(), isNumberArray(), lookupMatrix(), lookupNormalRect(), lookupRect()
 
 ### Community 121 - "Community 121"
-Cohesion: 0.42
-Nodes (6): buildHuffmanTable(), decodeScan(), findNextFileMarker(), prepareComponents(), readDataBlock(), skipData()
+Cohesion: 0.19
+Nodes (6): decrypt(), isHexDigit(), isSpecial(), Lexer, toHexDigit(), Type1Parser
 
 ### Community 126 - "Community 126"
-Cohesion: 0.08
-Nodes (16): AddUserTokenVersion Migration (1733000001000), ACCESS_SECRET, REFRESH_SECRET, ALLOWED_USER_ROLES, AllowedUserRole, CreateUserDto, UpdateUserDto, AuthenticatedUser (+8 more)
+Cohesion: 0.09
+Nodes (15): AddUserTokenVersion Migration (1733000001000), ALLOWED_USER_ROLES, AllowedUserRole, CreateUserDto, UpdateUserChildDto, UpdateUserDto, UploadedExcelFile, UsersController (+7 more)
 
-### Community 127 - "Community 127"
-Cohesion: 0.08
-Nodes (4): CCITTFaxStream, JBig2CCITTFaxImage, JpegStream, JpxImage
-
-### Community 133 - "Community 133"
-Cohesion: 0.52
-Nodes (4): encodeASCIIString(), section(), unsignedLEB128(), vec()
-
-### Community 135 - "Community 135"
-Cohesion: 0.16
-Nodes (3): encodeToXmlString(), MetadataParser, SimpleDOMNode
+### Community 132 - "Community 132"
+Cohesion: 0.31
+Nodes (3): InkAnnotation, StampAnnotation, writeLineToCurveToAppearance()
 
 ### Community 136 - "Community 136"
 Cohesion: 0.27
 Nodes (9): calculate_sha256_ch(), calculate_sha256_littleSigma(), calculate_sha256_littleSigmaPrime(), calculate_sha256_maj(), calculate_sha256_sigma(), calculate_sha256_sigmaPrime(), calculateSHA256(), PDF17 (+1 more)
 
 ### Community 138 - "Community 138"
-Cohesion: 0.33
-Nodes (3): IndexedCS, MathClamp(), sumPreblendedRow()
+Cohesion: 0.16
+Nodes (5): CalRGBCS, getB(), IndexedCS, MathClamp(), sumPreblendedRow()
+
+### Community 140 - "Community 140"
+Cohesion: 0.50
+Nodes (3): createDataNode(), parseExpression(), parseIndex()
+
+### Community 141 - "Community 141"
+Cohesion: 0.15
+Nodes (3): CCITTFaxStream, JBig2CCITTFaxImage, JpxImage
+
+### Community 142 - "Community 142"
+Cohesion: 0.13
+Nodes (7): Empty, getLookupTableFactory(), handleBreak(), hasMargin(), makeObj(), measureToString(), Root
 
 ### Community 147 - "Community 147"
 Cohesion: 0.25
@@ -831,40 +839,36 @@ Cohesion: 0.29
 Nodes (4): a, Button, fixURL(), recoverJsURL()
 
 ### Community 151 - "Community 151"
-Cohesion: 0.07
-Nodes (6): Area, Border, getRelevant(), PageArea, SubformSet, Value
-
-### Community 156 - "Community 156"
-Cohesion: 0.10
-Nodes (5): ChoiceWidgetAnnotation, getModificationDate(), StructTreePage, StructTreeRoot, XRefWrapper
+Cohesion: 0.08
+Nodes (6): Area, Border, ContentArea, getRelevant(), PageArea, PageSet
 
 ### Community 166 - "Community 166"
-Cohesion: 0.40
-Nodes (5): App e2e Spec, AppDataSource (TypeORM CLI DataSource), Environment Validation (validateEnvironment), Application Bootstrap (main.ts), seedAdmin Script
+Cohesion: 0.16
+Nodes (6): CreateRoleDto, UpdateRoleDto, RolesController, RolePermissionSummary, RolesService, RoleSummary
 
-### Community 261 - "Community 261"
-Cohesion: 0.11
-Nodes (12): CircleAnnotation, getPdfColorArray(), getQuadPoints(), getRgbColor(), HighlightAnnotation, LineAnnotation, LinkAnnotation, PolylineAnnotation (+4 more)
+### Community 275 - "Community 275"
+Cohesion: 0.67
+Nodes (3): App e2e Spec, Environment Validation (validateEnvironment), Application Bootstrap (main.ts)
 
 ## Knowledge Gaps
-- **434 isolated node(s):** `BatchDetailTab`, `UserSortKey`, `AccessEntry`, `ChipItem`, `$schema` (+429 more)
+- **445 isolated node(s):** `name`, `version`, `ng`, `start`, `build` (+440 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **322 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **321 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `ConfigNamespace` connect `Community 31` to `Community 25`, `Community 114`, `Community 125`, `Community 143`?**
-  _High betweenness centrality (0.055) - this node is a cross-community bridge._
-- **Why does `TemplateNamespace` connect `Community 34` to `Community 25`, `Community 76`, `Community 13`?**
-  _High betweenness centrality (0.028) - this node is a cross-community bridge._
-- **Why does `warn()` connect `Community 62` to `Community 261`, `Community 13`, `Community 142`, `Community 141`, `Community 145`, `Community 150`, `Community 25`, `Community 28`, `Community 156`, `Community 33`, `Community 43`, `Community 44`, `Community 48`, `Community 50`, `Community 52`, `Community 57`, `Community 58`, `Community 190`, `Community 63`, `Community 67`, `Community 69`, `Community 70`, `Community 71`, `Community 73`, `Community 74`, `Community 82`, `Community 84`, `Community 89`, `Community 90`, `Community 91`, `Community 92`, `Community 97`, `Community 100`, `Community 103`, `Community 104`, `Community 107`, `Community 236`, `Community 113`, `Community 115`, `Community 119`, `Community 121`, `Community 127`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
-- **What connects `BatchDetailTab`, `UserSortKey`, `AccessEntry` to the rest of the system?**
-  _434 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `TemplateNamespace` connect `Community 34` to `Community 25`, `Community 76`, `Community 156`?**
+  _High betweenness centrality (0.041) - this node is a cross-community bridge._
+- **Why does `ConfigNamespace` connect `Community 31` to `Community 25`, `Community 107`, `Community 125`, `Community 94`?**
+  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+- **Why does `XFAObject` connect `Community 56` to `Community 135`, `Community 140`, `Community 145`, `Community 50`, `Community 52`, `Community 25`?**
+  _High betweenness centrality (0.029) - this node is a cross-community bridge._
+- **What connects `name`, `version`, `ng` to the rest of the system?**
+  _445 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.09716599190283401 - nodes in this community are weakly interconnected._
-- **Should `Community 1` be split into smaller, more focused modules?**
-  _Cohesion score 0.09562289562289562 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07712765957446809 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**
-  _Cohesion score 0.10384068278805121 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06829488919041157 - nodes in this community are weakly interconnected._
+- **Should `Community 3` be split into smaller, more focused modules?**
+  _Cohesion score 0.0960960960960961 - nodes in this community are weakly interconnected._
