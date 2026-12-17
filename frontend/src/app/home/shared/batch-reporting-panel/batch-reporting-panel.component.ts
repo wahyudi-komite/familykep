@@ -99,11 +99,11 @@ import { HomeDashboardStateService } from '../../state/home-dashboard-state.serv
         <div class="grid min-w-0 gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <article class="rounded-2xl border border-black/10 bg-white p-4">
             <span class="font-mono-tabular text-[10px] font-bold uppercase tracking-wider text-[#5C636A]">
-              Peserta Terdaftar / Kuota
+              Peserta Hadir / Total Batch
             </span>
             <p class="font-mono-tabular mt-1.5 text-3xl font-extrabold text-[#14171A]">
-              {{ batch.registeredUsersCount }}
-              <span class="text-sm font-semibold text-[#5C636A]">/ {{ batch.quota }}</span>
+              {{ batch.registrasiCount }}
+              <span class="text-sm font-semibold text-[#5C636A]">/ {{ batch.registeredUsersCount }}</span>
             </p>
             <p class="mt-1 text-[11px] text-[#5C636A]">
               Estimasi porsi: <strong>{{ batch.expectedAdults }}</strong> Dewasa ·
@@ -495,8 +495,8 @@ export class BatchReportingPanelComponent implements OnInit {
       'Jam',
       'Lokasi',
       'Status',
-      'Kuota',
-      'Peserta Terdaftar',
+      'Total Peserta Batch',
+      'Estimasi Dewasa',
       'Estimasi Dewasa',
       'Estimasi Anak',
       'Hadir Registrasi',
@@ -522,7 +522,6 @@ export class BatchReportingPanelComponent implements OnInit {
       `${r.startTime}-${r.endTime}`,
       r.location,
       r.status,
-      r.quota,
       r.registeredUsersCount,
       r.expectedAdults,
       r.expectedChildren,
