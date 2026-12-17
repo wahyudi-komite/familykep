@@ -525,6 +525,12 @@
     }
     }
 
+    @case ('children') {
+    @if (state.canManageBatches()) {
+    <app-employee-children-panel />
+    }
+    }
+
     @case ('keamanan') {
     <section class="grid gap-3">
       <app-mobile-card-list [items]="securityCards()" />
@@ -630,7 +636,7 @@
       </span>
       <span class="max-w-full truncate px-0.5">Super</span>
     </button>
-    } @else if (item.id !== 'rundown' && item.id !== 'dispensasi' && item.id !== 'scan' && item.id !== 'reporting' && item.id !== 'informasi' && item.id !== 'users' &&
+    } @else if (item.id !== 'rundown' && item.id !== 'dispensasi' && item.id !== 'scan' && item.id !== 'reporting' && item.id !== 'informasi' && item.id !== 'users' && item.id !== 'children' &&
     item.id !== 'roles') {
     <button type="button"
       class="flex min-h-[48px] min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold transition-all duration-200 active:scale-[0.97]"

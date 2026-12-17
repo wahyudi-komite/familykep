@@ -13,6 +13,7 @@ import { MobileAppMenuGridComponent } from '../shared/mobile-app-menu-grid/mobil
 import { ParticipantBatchStatusComponent } from '../shared/participant-batch-status/participant-batch-status.component';
 import { ParticipantChildrenCardComponent } from '../shared/participant-children-card/participant-children-card.component';
 import { BatchReportingPanelComponent } from '../shared/batch-reporting-panel/batch-reporting-panel.component';
+import { EmployeeChildrenPanelComponent } from '../shared/employee-children-panel/employee-children-panel.component';
 import { QrFamilyDisplayComponent } from '../shared/qr-family-display/qr-family-display.component';
 import { QrScannerPanelComponent } from '../shared/qr-scanner-panel/qr-scanner-panel.component';
 import { RundownDisplayComponent } from '../shared/rundown-display/rundown-display.component';
@@ -36,6 +37,7 @@ import { HomeDashboardStateService } from '../state/home-dashboard-state.service
     ParticipantBatchStatusComponent,
     ParticipantChildrenCardComponent,
     BatchReportingPanelComponent,
+    EmployeeChildrenPanelComponent,
     QrFamilyDisplayComponent,
     QrScannerPanelComponent,
     RundownDisplayComponent,
