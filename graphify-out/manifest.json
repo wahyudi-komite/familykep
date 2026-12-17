@@ -200,8 +200,8 @@
     "semantic_hash": ""
   },
   "frontend/package.json": {
-    "mtime": 1797143588.6557446,
-    "ast_hash": "2456b74544d685e29e66902de9110b4d",
+    "mtime": 1797494302.9961174,
+    "ast_hash": "35ad116a86a79250a8ae6c4ed01aa95a",
     "semantic_hash": ""
   },
   "frontend/src/app/app.config.ts": {
@@ -325,18 +325,18 @@
     "semantic_hash": ""
   },
   "frontend/src/app/home/desktop/home-desktop.component.ts": {
-    "mtime": 1797150904.389426,
-    "ast_hash": "8c86f7af6cc1d246c54cac6f09bf7c29",
+    "mtime": 1797490484.6156344,
+    "ast_hash": "b14710219b6dca52482d5fb6d5b728c5",
     "semantic_hash": ""
   },
   "frontend/src/app/home/mobile/home-mobile.component.ts": {
-    "mtime": 1797150904.3916001,
-    "ast_hash": "2152097f7d7d59edbc147e4d36161843",
+    "mtime": 1797490484.7252562,
+    "ast_hash": "962a0f1fbf5ef31c246ba9d9663aa382",
     "semantic_hash": ""
   },
   "frontend/src/app/home/state/home-dashboard-state.service.ts": {
-    "mtime": 1797298341.8051908,
-    "ast_hash": "9fd2fd1993d3d90ce62fbfbec4487726",
+    "mtime": 1797494098.7800722,
+    "ast_hash": "aa308f08abe212d92701adfa3f5d39fd",
     "semantic_hash": ""
   },
   "frontend/src/app/shared/desktop/slide-over-drawer.component.ts": {
@@ -375,13 +375,13 @@
     "semantic_hash": ""
   },
   "frontend/src/app/home/desktop/home-desktop.component.html": {
-    "mtime": 1797298341.3809342,
-    "ast_hash": "8b1fd0dfa382bd999efa9051fd3a5807",
+    "mtime": 1797494097.766689,
+    "ast_hash": "dd64e4248195c05ae471dfbdbdc34bf1",
     "semantic_hash": ""
   },
   "frontend/src/app/home/mobile/home-mobile.component.html": {
-    "mtime": 1797298279.4399018,
-    "ast_hash": "bb3f37ae0332890e73b1264d9d3faffe",
+    "mtime": 1797494098.0791984,
+    "ast_hash": "0bc151e399a436927ea77149dd7f490d",
     "semantic_hash": ""
   },
   "frontend/src/app/shared/mobile/bottom-sheet/bottom-sheet.component.html": {
@@ -655,8 +655,8 @@
     "semantic_hash": ""
   },
   ".github/workflows/deploy-backend.yml": {
-    "mtime": 1796807216.007846,
-    "ast_hash": "a6ffab544dbb9f674140a2ac0eecba8a",
+    "mtime": 1797488840.193465,
+    "ast_hash": "61d4c2ce9c65cd9e703ca270df7c4936",
     "semantic_hash": ""
   },
   "docs/DEPLOYMENT.md": {
@@ -675,8 +675,8 @@
     "semantic_hash": ""
   },
   ".github/workflows/deploy-frontend.yml": {
-    "mtime": 1796807216.0992064,
-    "ast_hash": "8573381c55d335da2dc94e17cd42c8c0",
+    "mtime": 1797488840.1950748,
+    "ast_hash": "748796c7a9f055198f98812612294039",
     "semantic_hash": ""
   },
   "docs/DEPLOY-FRONTEND.md": {
@@ -740,8 +740,8 @@
     "semantic_hash": ""
   },
   "backend/src/attendance/attendance.controller.ts": {
-    "mtime": 1797143588.6312163,
-    "ast_hash": "4eed7d6e8d3e851cb444f118e0556b79",
+    "mtime": 1797488840.1989088,
+    "ast_hash": "57386f0b26be349a9affd719e28e5860",
     "semantic_hash": ""
   },
   "backend/src/attendance/attendance.module.ts": {
@@ -750,13 +750,13 @@
     "semantic_hash": ""
   },
   "backend/src/attendance/attendance.service.spec.ts": {
-    "mtime": 1797298567.0036848,
-    "ast_hash": "33fbf8f59a269c48ab9f295eb768cbbe",
+    "mtime": 1797488840.2009284,
+    "ast_hash": "d204156c438ea2907bcfe91e6131456d",
     "semantic_hash": ""
   },
   "backend/src/attendance/attendance.service.ts": {
-    "mtime": 1797298566.864016,
-    "ast_hash": "416ec0f2006a52c95d2cbe6d7693ad71",
+    "mtime": 1797488840.2024457,
+    "ast_hash": "27cb864ca5a1621459601009cc764862",
     "semantic_hash": ""
   },
   "backend/src/attendance/entities/attendance-scan.entity.ts": {
@@ -805,13 +805,13 @@
     "semantic_hash": ""
   },
   "frontend/src/app/core/models/attendance.models.ts": {
-    "mtime": 1797143588.6593907,
-    "ast_hash": "3d4bb4f7898215a02c73815ddaaa5400",
+    "mtime": 1797488840.2034476,
+    "ast_hash": "20908090f63d794d33bfd99b906c7d1f",
     "semantic_hash": ""
   },
   "frontend/src/app/core/services/attendance.service.ts": {
-    "mtime": 1797143588.6609776,
-    "ast_hash": "c7c3b695af9f543f9ed798ea4c9a5ffe",
+    "mtime": 1797488840.207196,
+    "ast_hash": "1f7ae4074d9467a6ab9071c0115a3011",
     "semantic_hash": ""
   },
   "frontend/src/app/home/shared/qr-family-display/qr-family-display.component.ts": {
@@ -820,13 +820,13 @@
     "semantic_hash": ""
   },
   "frontend/src/app/home/shared/qr-scanner-panel/qr-scanner-panel.component.ts": {
-    "mtime": 1797297918.725185,
-    "ast_hash": "e77cbf0ccb38d1b7d59b93f4bb4552d2",
+    "mtime": 1797488840.2158687,
+    "ast_hash": "2b423fe47e5d585f29f773f5561aa5f1",
     "semantic_hash": ""
   },
   "frontend/src/app/home/shared/mobile-app-menu-grid/mobile-app-menu-grid.component.ts": {
-    "mtime": 1797150904.3949578,
-    "ast_hash": "88306cbdc69f6df856451166bd3065e4",
+    "mtime": 1797490484.8641105,
+    "ast_hash": "a98deff10d6bb33d6596114931c8a6c3",
     "semantic_hash": ""
   },
   "backend/src/database/migrations/1733000007000-CreateFamilyInfoPages.ts": {
@@ -917,6 +917,21 @@
   "backend/uploads/family-info/cea9b150-9c51-4ef1-98b8-1156593d2422.jpg": {
     "mtime": 1797149804.8155193,
     "ast_hash": "9e89d28bec4cef13192984c21cc0106c",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/home/shared/batch-reporting-panel/batch-reporting-panel.component.ts": {
+    "mtime": 1797488841.6877022,
+    "ast_hash": "5fc3020b84b115d41a9821a54ebdabbf",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/home/shared/employee-children-panel/employee-children-panel.component.ts": {
+    "mtime": 1797497800.7360003,
+    "ast_hash": "264b4f3b74e2f033bde69de998aa8bdc",
+    "semantic_hash": ""
+  },
+  "backend/uploads/batches/1/undangan-1797489494057-4b39c7b1.pdf": {
+    "mtime": 1797489494.0584404,
+    "ast_hash": "63e13cc775eaac6c7cf57ef187ac692c",
     "semantic_hash": ""
   }
 }

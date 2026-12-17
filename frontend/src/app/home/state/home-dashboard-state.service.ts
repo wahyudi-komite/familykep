@@ -47,6 +47,7 @@ export type NavSectionId =
   | 'sos'
   | 'informasi'
   | 'users'
+  | 'children'
   | 'roles'
   | 'akses'
   | 'keamanan'
@@ -164,6 +165,12 @@ export class HomeDashboardStateService {
           shortLabel: 'User',
           icon: 'users',
         },
+        {
+          id: 'children',
+          label: 'Anak Karyawan',
+          shortLabel: 'Anak',
+          icon: 'users',
+        },
       );
 
       if (this.isSuperAdmin()) {
@@ -222,7 +229,7 @@ export class HomeDashboardStateService {
   readonly adminMenuOpen = signal<boolean>(true);
   readonly adminSheetOpen = signal<boolean>(false);
   readonly isAdminSubSection = computed(() =>
-    ['batch', 'rundown', 'dispensasi', 'scan', 'reporting', 'informasi', 'users'].includes(
+    ['batch', 'rundown', 'dispensasi', 'scan', 'reporting', 'informasi', 'users', 'children'].includes(
       this.activeSection(),
     ),
   );
@@ -267,6 +274,12 @@ export class HomeDashboardStateService {
       id: 'users',
       label: 'User',
       shortLabel: 'User',
+      icon: 'users',
+    },
+    {
+      id: 'children',
+      label: 'Anak Karyawan',
+      shortLabel: 'Anak',
       icon: 'users',
     },
   ];
@@ -686,7 +699,7 @@ export class HomeDashboardStateService {
           this.loadBatchReport();
         } else if (resolved === 'informasi') {
           this.loadFamilyInfo();
-        } else if (resolved === 'users' && this.canManageBatches()) {
+        } else if ((resolved === 'users' || resolved === 'children') && this.canManageBatches()) {
           this.loadUsers();
           if (this.batches().length === 0) {
             this.loadBatches();
@@ -767,7 +780,7 @@ export class HomeDashboardStateService {
       this.loadBatchReport();
     } else if (target === 'informasi') {
       this.loadFamilyInfo();
-    } else if (target === 'users' && this.canManageBatches()) {
+    } else if ((target === 'users' || target === 'children') && this.canManageBatches()) {
       this.loadUsers();
       if (this.batches().length === 0) {
         this.loadBatches();

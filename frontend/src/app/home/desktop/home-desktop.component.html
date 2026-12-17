@@ -141,7 +141,7 @@
             </ul>
             }
           </li>
-          } @else if (item.id !== 'rundown' && item.id !== 'dispensasi' && item.id !== 'scan' && item.id !== 'reporting' && item.id !== 'informasi' && item.id !== 'users' &&
+          } @else if (item.id !== 'rundown' && item.id !== 'dispensasi' && item.id !== 'scan' && item.id !== 'reporting' && item.id !== 'informasi' && item.id !== 'users' && item.id !== 'children' &&
           item.id !== 'roles') {
           <li>
             <button type="button"
@@ -842,6 +842,12 @@
     @case ('reporting') {
     @if (state.canManageBatches()) {
     <app-batch-reporting-panel />
+    }
+    }
+
+    @case ('children') {
+    @if (state.canManageBatches()) {
+    <app-employee-children-panel />
     }
     }
 

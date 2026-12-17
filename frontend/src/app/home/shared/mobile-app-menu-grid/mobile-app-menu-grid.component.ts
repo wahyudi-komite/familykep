@@ -131,6 +131,15 @@ export class MobileAppMenuGridComponent {
           sectionId: 'users',
         },
         {
+          id: 'children',
+          label: 'Anak',
+          icon: 'users',
+          circleClass:
+            'bg-gradient-to-br from-[#EC4899] to-[#DB2777] shadow-[0_8px_18px_-4px_rgba(236,72,153,0.65)]',
+          action: 'section',
+          sectionId: 'children',
+        },
+        {
           id: 'roles',
           label: 'Roles',
           icon: 'shield',
@@ -215,6 +224,15 @@ export class MobileAppMenuGridComponent {
             'bg-gradient-to-br from-[#8B5CF6] to-[#7C3AED] shadow-[0_8px_18px_-4px_rgba(139,92,246,0.65)]',
           action: 'section',
           sectionId: 'users',
+        },
+        {
+          id: 'children',
+          label: 'Anak',
+          icon: 'users',
+          circleClass:
+            'bg-gradient-to-br from-[#EC4899] to-[#DB2777] shadow-[0_8px_18px_-4px_rgba(236,72,153,0.65)]',
+          action: 'section',
+          sectionId: 'children',
         },
         {
           id: 'akun',
