@@ -303,11 +303,11 @@ export class EmployeeChildrenPanelComponent {
         rows.push({
           id: child.id ?? rows.length + 1,
           childOrder: child.childOrder ?? idx + 1,
-          childName: child.name,
+          childName: child.name.toUpperCase(),
           ageRange: child.ageRange,
           isAdultPortion: Boolean(child.isAdultPortion),
           parentUsername: user.username,
-          parentName: user.name,
+          parentName: user.name.toUpperCase(),
           batchId: user.batchId,
           batchCode: user.batchCode,
         });
