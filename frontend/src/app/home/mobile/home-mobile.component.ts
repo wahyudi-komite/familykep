@@ -132,7 +132,7 @@ export class HomeMobileComponent {
   readonly userCards = computed<MobileCardItem[]>(() =>
     this.state.filteredUsers().map((item) => ({
       id: String(item.id),
-      title: `${item.username} · ${item.name}`,
+      title: `${item.username} · ${item.name.toUpperCase()}`,
       subtitle: [
         item.role.toUpperCase(),
         item.batchCode ?? 'Tanpa Batch',
