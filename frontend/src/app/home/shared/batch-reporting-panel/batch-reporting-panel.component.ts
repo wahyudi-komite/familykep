@@ -24,12 +24,12 @@ import { HomeDashboardStateService } from '../../state/home-dashboard-state.serv
           <div class="flex w-full flex-wrap items-center gap-2 sm:w-auto">
             <select
               aria-label="Pilih batch reporting"
-              [value]="selectedBatchId() ?? ''"
+              [value]="selectedBatch()?.batchId ?? ''"
               (change)="onBatchChange($any($event.target).value)"
               class="h-9 min-w-[190px] flex-1 rounded-xl border border-black/10 bg-[#F7F8F5] px-3 text-xs font-semibold text-[#14171A] outline-none focus:border-[#D91E2A] focus:bg-white sm:flex-none"
             >
               @for (b of batches(); track b.batchId) {
-                <option [value]="b.batchId">
+                <option [value]="b.batchId" [selected]="b.batchId === selectedBatch()?.batchId">
                   {{ b.code }} · {{ b.name }} ({{ b.status }})
                 </option>
               }
@@ -373,6 +373,49 @@ import { HomeDashboardStateService } from '../../state/home-dashboard-state.serv
             </div>
           </article>
         </div>
+
+        <!-- Unregistered Participants List -->
+        <article class="min-w-0 rounded-2xl border border-amber-200 bg-white p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold tracking-tight text-[#14171A]">
+                Peserta Belum Registrasi
+              </h3>
+              <p class="mt-0.5 text-xs text-[#5C636A]">
+                Daftar peserta {{ batch.code }} yang belum melakukan scan registrasi.
+              </p>
+            </div>
+            <span class="font-mono-tabular rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold text-amber-900">
+              {{ unregisteredParticipants().length }} peserta
+            </span>
+          </div>
+
+          @if (unregisteredParticipants().length > 0) {
+            <ul class="mt-3 grid max-h-64 list-none gap-1.5 overflow-y-auto p-0 pr-1 sm:grid-cols-2 xl:grid-cols-3">
+              @for (p of unregisteredParticipants(); track p.id) {
+                <li class="flex items-center justify-between gap-2 rounded-xl border border-black/10 bg-[#F7F8F5] px-3 py-2 text-xs">
+                  <div class="min-w-0">
+                    <p class="font-mono-tabular text-[10px] font-bold text-[#5C636A]">
+                      NPK {{ p.username }}
+                    </p>
+                    <p class="truncate font-semibold text-[#14171A]" [title]="p.name">
+                      {{ p.name }}
+                    </p>
+                  </div>
+                  @if (p.wa) {
+                    <span class="font-mono-tabular shrink-0 text-[10px] text-[#5C636A]">
+                      {{ p.wa }}
+                    </span>
+                  }
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="mt-3 rounded-xl border border-dashed border-black/15 bg-[#F7F8F5] px-4 py-5 text-center text-xs text-[#5C636A]">
+              Seluruh peserta batch ini sudah melakukan registrasi.
+            </p>
+          }
+        </article>
       } @else {
         <div class="rounded-2xl border border-dashed border-black/15 bg-white p-8 text-center text-xs text-[#5C636A]">
           Belum ada data batch untuk dilaporkan.
@@ -394,8 +437,16 @@ export class BatchReportingPanelComponent implements OnInit {
     const list = this.batches();
     if (!list.length) return null;
     const id = this.selectedBatchId();
-    return list.find((b) => b.batchId === id) ?? list[0];
+    if (id !== null) {
+      const found = list.find((b) => b.batchId === id);
+      if (found) return found;
+    }
+    return list.find((b) => b.status === 'open') ?? list[0];
   });
+
+  readonly unregisteredParticipants = computed(
+    () => this.selectedBatch()?.unregisteredParticipants ?? [],
+  );
 
   readonly chartMax = computed(() => {
     const b = this.selectedBatch();
@@ -497,11 +548,11 @@ export class BatchReportingPanelComponent implements OnInit {
       'Status',
       'Total Peserta Batch',
       'Estimasi Dewasa',
-      'Estimasi Dewasa',
       'Estimasi Anak',
       'Hadir Registrasi',
       'Persentase Registrasi (%)',
       'Belum Registrasi',
+      'Nama Belum Registrasi',
       'Snack Dewasa',
       'Snack Anak',
       'Klaim Makan Siang',
@@ -528,6 +579,9 @@ export class BatchReportingPanelComponent implements OnInit {
       r.registrasiCount,
       r.registrasiRate,
       r.unregisteredCount,
+      (r.unregisteredParticipants ?? [])
+        .map((p) => `${p.username} - ${p.name}`)
+        .join('; '),
       r.registrasiAdults,
       r.registrasiChildren,
       r.lunchCount,
