@@ -28,7 +28,7 @@ export interface RoleSummary {
   permissions: RolePermissionSummary[];
 }
 
-const SYSTEM_ROLES = new Set(['superadmin', 'admin', 'participant']);
+const SYSTEM_ROLES = new Set(['superadmin', 'admin', 'participant', 'panitia']);
 
 @Injectable()
 export class RolesService {

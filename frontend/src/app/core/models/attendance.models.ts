@@ -102,6 +102,13 @@ export interface ExcelImportResult {
   batchId: number | null;
 }
 
+export interface BatchReportUnregisteredParticipant {
+  id: number;
+  username: string;
+  name: string;
+  wa: string | null;
+}
+
 export interface BatchReportRow {
   batchId: number;
   code: string;
@@ -124,6 +131,7 @@ export interface BatchReportRow {
   lunchRate: number;
   lunchAdults: number;
   lunchChildren: number;
+  unregisteredParticipants?: BatchReportUnregisteredParticipant[];
 }
 
 export interface BatchReportTotals {

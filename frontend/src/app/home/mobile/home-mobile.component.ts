@@ -84,6 +84,12 @@ export class HomeMobileComponent {
           : 'Rundown Saya';
       case 'dispensasi':
         return 'Dispensasi';
+      case 'my-informasi':
+        return 'Family Informasi';
+      case 'my-rundown':
+        return 'Rundown View';
+      case 'my-dispensasi':
+        return 'Dispensasi View';
       case 'qr':
         return 'QR & Keluarga';
       case 'sos':

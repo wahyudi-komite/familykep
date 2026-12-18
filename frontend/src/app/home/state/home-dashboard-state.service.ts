@@ -41,6 +41,9 @@ export type NavSectionId =
   | 'batch'
   | 'rundown'
   | 'dispensasi'
+  | 'my-informasi'
+  | 'my-rundown'
+  | 'my-dispensasi'
   | 'qr'
   | 'scan'
   | 'reporting'
@@ -114,21 +117,79 @@ export class HomeDashboardStateService {
   readonly isSuperAdmin = computed(
     () => this.user()?.role.name.toLowerCase() === 'superadmin',
   );
+  readonly isPanitia = computed(
+    () => this.user()?.role.name.toLowerCase() === 'panitia',
+  );
+  readonly canViewReporting = computed(
+    () =>
+      this.authService.hasPermission('reporting.read') ||
+      this.authService.hasPermission('users.write'),
+  );
 
   readonly navItems = computed<NavItem[]>(() => {
     const isAdmin = this.canManageBatches();
+
+    if (!isAdmin && this.isPanitia()) {
+      const items: NavItem[] = [];
+      if (this.canViewReporting()) {
+        items.push({
+          id: 'reporting',
+          label: 'Reporting Batch',
+          shortLabel: 'Report',
+          icon: 'activity',
+        });
+      }
+      items.push({
+        id: 'akun',
+        label: 'Profil & Sesi',
+        shortLabel: 'Akun',
+        icon: 'user',
+      });
+      return items;
+    }
+
     const items: NavItem[] = [
       { id: 'beranda', label: 'Dashboard', shortLabel: 'Beranda', icon: 'home' },
-      {
-        id: 'batch',
-        label: isAdmin ? 'Kelola Batch' : 'Jadwal Kunjungan',
-        shortLabel: isAdmin ? 'Batch' : 'Jadwal',
-        icon: 'layers',
-      },
     ];
 
     if (isAdmin) {
       items.push(
+        {
+          id: 'my-informasi',
+          label: 'Family Informasi',
+          shortLabel: 'Info',
+          icon: 'book-open',
+        },
+        {
+          id: 'my-rundown',
+          label: 'Rundown Saya',
+          shortLabel: 'Rundown',
+          icon: 'calendar',
+        },
+        {
+          id: 'my-dispensasi',
+          label: 'Dispensasi',
+          shortLabel: 'Dispensasi',
+          icon: 'file-text',
+        },
+        {
+          id: 'qr',
+          label: 'QR Saya',
+          shortLabel: 'QR',
+          icon: 'qr-code',
+        },
+        {
+          id: 'sos',
+          label: 'SOS Panitia',
+          shortLabel: 'SOS',
+          icon: 'phone-call',
+        },
+        {
+          id: 'batch',
+          label: 'Kelola Batch',
+          shortLabel: 'Batch',
+          icon: 'layers',
+        },
         {
           id: 'rundown',
           label: 'Kelola Rundown',
@@ -183,6 +244,12 @@ export class HomeDashboardStateService {
       }
     } else {
       items.push(
+        {
+          id: 'batch',
+          label: 'Jadwal Kunjungan',
+          shortLabel: 'Jadwal',
+          icon: 'layers',
+        },
         {
           id: 'informasi',
           label: 'Family Informasi',
@@ -284,8 +351,46 @@ export class HomeDashboardStateService {
     },
   ];
 
-  readonly superAdminMenuOpen = signal<boolean>(true);
+  readonly superAdminMenuOpen = signal<boolean>(false);
   readonly superAdminSheetOpen = signal<boolean>(false);
+  readonly pesertaMenuOpen = signal<boolean>(true);
+  readonly isPesertaSubSection = computed(() =>
+    ['my-informasi', 'my-rundown', 'my-dispensasi', 'qr', 'sos'].includes(
+      this.activeSection(),
+    ),
+  );
+  readonly pesertaSubItems: NavItem[] = [
+    {
+      id: 'my-informasi',
+      label: 'Family Informasi',
+      shortLabel: 'Informasi',
+      icon: 'book-open',
+    },
+    {
+      id: 'my-rundown',
+      label: 'Rundown View',
+      shortLabel: 'Rundown',
+      icon: 'calendar',
+    },
+    {
+      id: 'my-dispensasi',
+      label: 'Dispensasi View',
+      shortLabel: 'Dispensasi',
+      icon: 'file-text',
+    },
+    {
+      id: 'qr',
+      label: 'QR Saya',
+      shortLabel: 'QR',
+      icon: 'qr-code',
+    },
+    {
+      id: 'sos',
+      label: 'SOS Panitia',
+      shortLabel: 'SOS',
+      icon: 'phone-call',
+    },
+  ];
   readonly isSuperAdminSubSection = computed(() =>
     ['roles', 'akses'].includes(this.activeSection()),
   );
@@ -314,7 +419,9 @@ export class HomeDashboardStateService {
   readonly usersLoading = this.usersService.loading;
   readonly usersSaving = this.usersService.saving;
   readonly userSearchQuery = signal<string>('');
-  readonly userRoleFilter = signal<'all' | 'participant' | 'admin' | 'superadmin'>('all');
+  readonly userRoleFilter = signal<
+    'all' | 'participant' | 'admin' | 'superadmin' | 'panitia'
+  >('all');
   readonly userStatusFilter = signal<'all' | 'active' | 'inactive'>('all');
   readonly userBatchFilter = signal<'all' | 'unassigned' | number>('all');
   readonly userSortKey = signal<UserSortKey>('username');
@@ -360,6 +467,11 @@ export class HomeDashboardStateService {
         id: 'admin',
         label: 'Admin',
         count: all.filter((u) => u.role.toLowerCase() === 'admin').length,
+      },
+      {
+        id: 'panitia',
+        label: 'Panitia',
+        count: all.filter((u) => u.role.toLowerCase() === 'panitia').length,
       },
       {
         id: 'superadmin',
@@ -664,7 +776,11 @@ export class HomeDashboardStateService {
       .subscribe((params) => {
         const tab = params.get('tab') as NavSectionId | null;
         const allowed = this.canOpenSection(tab);
-        const resolved: NavSectionId = tab && allowed ? tab : 'beranda';
+        const fallback: NavSectionId =
+          this.isPanitia() && !this.canManageBatches()
+            ? 'reporting'
+            : 'beranda';
+        const resolved: NavSectionId = tab && allowed ? tab : fallback;
         this.activeSection.set(resolved);
         if (resolved === 'beranda') {
           if (!this.meRundown()) {
@@ -695,10 +811,14 @@ export class HomeDashboardStateService {
           this.loadMeFamily();
         } else if (resolved === 'scan' && this.canManageBatches()) {
           this.loadAttendanceSummary();
-        } else if (resolved === 'reporting' && this.canManageBatches()) {
+        } else if (resolved === 'reporting' && this.canViewReporting()) {
           this.loadBatchReport();
-        } else if (resolved === 'informasi') {
+        } else if (resolved === 'informasi' || resolved === 'my-informasi') {
           this.loadFamilyInfo();
+        } else if (resolved === 'my-rundown') {
+          this.loadMeRundown();
+        } else if (resolved === 'my-dispensasi') {
+          this.loadMeDocuments();
         } else if ((resolved === 'users' || resolved === 'children') && this.canManageBatches()) {
           this.loadUsers();
           if (this.batches().length === 0) {
@@ -706,7 +826,7 @@ export class HomeDashboardStateService {
           }
         } else if (resolved === 'roles' && this.isSuperAdmin()) {
           this.loadRoles();
-        } else if (resolved === 'akun' && !this.meFamily()) {
+        } else if (resolved === 'akun' && !this.meFamily() && !this.isPanitia()) {
           this.loadMeFamily();
         }
       });
@@ -723,9 +843,29 @@ export class HomeDashboardStateService {
     );
   }
 
+  toggleAdminMenu(): void {
+    const next = !this.adminMenuOpen();
+    this.adminMenuOpen.set(next);
+    if (next) {
+      this.superAdminMenuOpen.set(false);
+    }
+  }
+
+  toggleSuperAdminMenu(): void {
+    const next = !this.superAdminMenuOpen();
+    this.superAdminMenuOpen.set(next);
+    if (next) {
+      this.adminMenuOpen.set(false);
+    }
+  }
+
   setSection(section: NavSectionId): void {
     const allowed = this.canOpenSection(section);
-    const target: NavSectionId = allowed ? section : 'beranda';
+    const target: NavSectionId = allowed
+      ? section
+      : this.isPanitia() && !this.canManageBatches()
+        ? 'reporting'
+        : 'beranda';
     this.activeSection.set(target);
     this.confirmDeleteBatchId.set(null);
     this.adminSheetOpen.set(false);
@@ -776,10 +916,14 @@ export class HomeDashboardStateService {
       this.loadMeFamily();
     } else if (target === 'scan' && this.canManageBatches()) {
       this.loadAttendanceSummary();
-    } else if (target === 'reporting' && this.canManageBatches()) {
+    } else if (target === 'reporting' && this.canViewReporting()) {
       this.loadBatchReport();
-    } else if (target === 'informasi') {
+    } else if (target === 'informasi' || target === 'my-informasi') {
       this.loadFamilyInfo();
+    } else if (target === 'my-rundown') {
+      this.loadMeRundown();
+    } else if (target === 'my-dispensasi') {
+      this.loadMeDocuments();
     } else if ((target === 'users' || target === 'children') && this.canManageBatches()) {
       this.loadUsers();
       if (this.batches().length === 0) {
@@ -787,7 +931,7 @@ export class HomeDashboardStateService {
       }
     } else if (target === 'roles' && this.canManageBatches()) {
       this.loadRoles();
-    } else if (target === 'akun' && !this.meFamily()) {
+    } else if (target === 'akun' && !this.meFamily() && !this.isPanitia()) {
       this.loadMeFamily();
     }
   }

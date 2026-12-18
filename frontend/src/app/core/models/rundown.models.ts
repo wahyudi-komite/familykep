@@ -47,7 +47,11 @@ export interface AssignParticipantResponse extends BatchParticipantSummary {
   previousBatchId: number | null;
 }
 
-export type AllowedUserRole = 'participant' | 'admin' | 'superadmin';
+export type AllowedUserRole =
+  | 'participant'
+  | 'admin'
+  | 'superadmin'
+  | 'panitia';
 
 export interface UserChildSummary {
   id?: number;

@@ -305,18 +305,29 @@ export class AttendanceService {
       let lunchCount = 0;
       let lunchAdults = 0;
       let lunchChildren = 0;
+      const registeredUserIds = new Set<number>();
 
       for (const scan of batchScans) {
         if (scan.checkpoint === 'registrasi') {
           registrasiCount += 1;
           registrasiAdults += scan.adultCount;
           registrasiChildren += scan.childCount;
+          registeredUserIds.add(scan.userId);
         } else if (scan.checkpoint === 'lunch') {
           lunchCount += 1;
           lunchAdults += scan.adultCount;
           lunchChildren += scan.childCount;
         }
       }
+
+      const unregisteredParticipants = batchParticipants
+        .filter((p) => !registeredUserIds.has(p.id))
+        .map((p) => ({
+          id: p.id,
+          username: p.username,
+          name: p.name,
+          wa: p.wa ?? null,
+        }));
 
       const registeredUsersCount = batchParticipants.length;
       const unregisteredCount = Math.max(
@@ -365,6 +376,7 @@ export class AttendanceService {
         lunchRate,
         lunchAdults,
         lunchChildren,
+        unregisteredParticipants,
       };
     });
 

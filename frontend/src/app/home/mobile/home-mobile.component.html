@@ -497,6 +497,18 @@
     </section>
     }
 
+    @case ('my-informasi') {
+    <app-family-info-booklet />
+    }
+
+    @case ('my-rundown') {
+    <app-rundown-display />
+    }
+
+    @case ('my-dispensasi') {
+    <app-dispensasi-display />
+    }
+
     @case ('qr') {
     <app-qr-family-display />
     }
@@ -520,7 +532,7 @@
     }
 
     @case ('reporting') {
-    @if (state.canManageBatches()) {
+    @if (state.canViewReporting()) {
     <app-batch-reporting-panel />
     }
     }
@@ -606,7 +618,9 @@
         ? state.isSuperAdmin()
           ? 'grid-cols-4'
           : 'grid-cols-3'
-        : 'grid-cols-5'
+        : state.isPanitia()
+          ? 'grid-cols-2'
+          : 'grid-cols-5'
     " style="bottom: calc(0.65rem + env(safe-area-inset-bottom));" aria-label="Navigasi utama">
     @if (state.canManageBatches()) {
     @for (item of state.navItems(); track item.id) {
@@ -637,7 +651,7 @@
       <span class="max-w-full truncate px-0.5">Super</span>
     </button>
     } @else if (item.id !== 'rundown' && item.id !== 'dispensasi' && item.id !== 'scan' && item.id !== 'reporting' && item.id !== 'informasi' && item.id !== 'users' && item.id !== 'children' &&
-    item.id !== 'roles') {
+    item.id !== 'roles' && !(state.canManageBatches() && (item.id === 'my-informasi' || item.id === 'my-rundown' || item.id === 'my-dispensasi' || item.id === 'qr' || item.id === 'sos'))) {
     <button type="button"
       class="flex min-h-[48px] min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold transition-all duration-200 active:scale-[0.97]"
       [class]="

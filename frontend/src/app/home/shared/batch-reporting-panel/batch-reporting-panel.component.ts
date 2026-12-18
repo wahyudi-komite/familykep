@@ -403,9 +403,17 @@ import { HomeDashboardStateService } from '../../state/home-dashboard-state.serv
                     </p>
                   </div>
                   @if (p.wa) {
-                    <span class="font-mono-tabular shrink-0 text-[10px] text-[#5C636A]">
+                    <a
+                      [href]="waLink(p.wa)"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      [title]="'Chat WhatsApp ' + p.name"
+                      aria-label="Chat WhatsApp {{ p.name }}"
+                      class="font-mono-tabular inline-flex h-7 shrink-0 items-center gap-1.5 rounded-lg border border-emerald-600/20 bg-emerald-50 px-2 text-[10px] font-bold text-emerald-800 transition-colors hover:bg-emerald-600 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+                    >
+                      <app-icon name="phone-call" [size]="12" />
                       {{ p.wa }}
-                    </span>
+                    </a>
                   }
                 </li>
               }
@@ -533,6 +541,18 @@ export class BatchReportingPanelComponent implements OnInit {
     if (status === 'open') return 'bg-emerald-100 text-emerald-900';
     if (status === 'closed') return 'bg-black/10 text-[#5C636A]';
     return 'bg-amber-100 text-amber-900';
+  }
+
+  waLink(wa: string): string {
+    const digits = wa.replace(/\D/g, '');
+    const normalized = digits.startsWith('62')
+      ? digits
+      : digits.startsWith('0')
+        ? `62${digits.slice(1)}`
+        : digits.startsWith('8')
+          ? `62${digits}`
+          : digits;
+    return `https://wa.me/${normalized}`;
   }
 
   exportCsv(): void {

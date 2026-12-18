@@ -48,7 +48,7 @@
                           ? 'bg-[#F7F8F5] text-[#14171A]'
                           : 'text-[#5C636A] hover:text-[#14171A]'
                     " [title]="sidebarCollapsed() ? 'Admin' : ''"
-              (click)="state.adminMenuOpen.set(!state.adminMenuOpen())">
+              (click)="state.toggleAdminMenu()">
               <span class="flex min-w-0 items-center gap-3">
                 <span class="inline-flex shrink-0 items-center justify-center"
                   [class]="state.isAdminSubSection() ? 'text-[#D91E2A]' : ''">
@@ -100,7 +100,7 @@
                           ? 'bg-[#F7F8F5] text-[#14171A]'
                           : 'text-[#5C636A] hover:text-[#14171A]'
                     " [title]="sidebarCollapsed() ? 'Superadmin' : ''"
-              (click)="state.superAdminMenuOpen.set(!state.superAdminMenuOpen())">
+              (click)="state.toggleSuperAdminMenu()">
               <span class="flex min-w-0 items-center gap-3">
                 <span class="inline-flex shrink-0 items-center justify-center"
                   [class]="state.isSuperAdminSubSection() ? 'text-[#D91E2A]' : ''">
@@ -817,6 +817,18 @@
     }
     }
 
+    @case ('my-informasi') {
+      <app-family-info-booklet />
+    }
+
+    @case ('my-rundown') {
+      <app-rundown-display />
+    }
+
+    @case ('my-dispensasi') {
+      <app-dispensasi-display />
+    }
+
     @case ('qr') {
     <app-qr-family-display />
     }
@@ -840,7 +852,7 @@
     }
 
     @case ('reporting') {
-    @if (state.canManageBatches()) {
+    @if (state.canViewReporting()) {
     <app-batch-reporting-panel />
     }
     }
