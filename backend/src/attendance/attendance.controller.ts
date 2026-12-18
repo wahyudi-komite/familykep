@@ -71,7 +71,7 @@ export class AttendanceController {
   }
 
   @Get('batch-report')
-  @RequirePermissions('users.read')
+  @RequirePermissions('reporting.read')
   batchReport() {
     return this.attendanceService.getBatchReport();
   }

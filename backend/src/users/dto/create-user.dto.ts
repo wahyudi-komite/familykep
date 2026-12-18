@@ -10,7 +10,12 @@ import {
   MinLength,
 } from 'class-validator';
 
-export const ALLOWED_USER_ROLES = ['participant', 'admin', 'superadmin'] as const;
+export const ALLOWED_USER_ROLES = [
+  'participant',
+  'admin',
+  'superadmin',
+  'panitia',
+] as const;
 
 export type AllowedUserRole = (typeof ALLOWED_USER_ROLES)[number];
 

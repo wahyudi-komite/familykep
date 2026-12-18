@@ -74,6 +74,7 @@ const AGE_RANGE_OPTIONS = [
           >
             <option value="participant">Peserta (participant)</option>
             <option value="admin">Admin (admin)</option>
+            <option value="panitia">Panitia (panitia)</option>
             @if (canAssignSuperAdmin()) {
               <option value="superadmin">Superadmin (superadmin)</option>
             }

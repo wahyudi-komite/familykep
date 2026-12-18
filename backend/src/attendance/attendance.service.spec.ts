@@ -19,6 +19,7 @@ function createMocks() {
   } as unknown as Repository<UserChildEntity>;
 
   const batchesRepository = {
+    find: vi.fn().mockResolvedValue([]),
     findOne: vi.fn(),
   } as unknown as Repository<BatchEntity>;
 
@@ -202,6 +203,63 @@ describe('AttendanceService', () => {
     expect(summary.unclaimedLunchParticipants).toHaveLength(1);
     expect(summary.unclaimedLunchParticipants[0]?.username).toBe('24144');
     expect(summary.recentScans).toHaveLength(2);
+  });
+
+  it('includes unregistered participant names in getBatchReport', async () => {
+    const {
+      service,
+      usersRepository,
+      childrenRepository,
+      batchesRepository,
+      scansRepository,
+    } = createMocks();
+
+    vi.mocked(batchesRepository.find).mockResolvedValue([
+      {
+        id: 1,
+        code: 'BATCH-01-A',
+        name: 'Batch 1 A',
+        visitDate: '2026-12-15',
+        startTime: '08:00',
+        endTime: '10:00',
+        location: 'Plant',
+        status: 'open',
+        quota: 10,
+      } as BatchEntity,
+    ]);
+    vi.mocked(usersRepository.find).mockResolvedValue([
+      {
+        id: 10,
+        username: '15080',
+        name: 'Anggun',
+        batchId: 1,
+      } as UserEntity,
+      {
+        id: 11,
+        username: '24144',
+        name: 'Rino',
+        batchId: 1,
+      } as UserEntity,
+    ]);
+    vi.mocked(childrenRepository.find).mockResolvedValue([]);
+    vi.mocked(scansRepository.find).mockResolvedValue([
+      {
+        id: 1,
+        userId: 10,
+        batchId: 1,
+        checkpoint: 'registrasi',
+        adultCount: 2,
+        childCount: 0,
+        scannedAt: new Date(),
+      } as AttendanceScanEntity,
+    ]);
+
+    const report = await service.getBatchReport();
+
+    expect(report.batches[0]?.unregisteredCount).toBe(1);
+    expect(report.batches[0]?.unregisteredParticipants).toEqual([
+      { id: 11, username: '24144', name: 'Rino', wa: null },
+    ]);
   });
 
   it('rejects preview and scan when participant belongs to a different batch than selected session', async () => {
