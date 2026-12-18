@@ -194,29 +194,7 @@ interface CameraDeviceInfo {
               </div>
             </div>
 
-            <!-- Manual NPK / Code Input + iOS Photo Scan Fallback -->
-            <div class="flex flex-wrap gap-2">
-              <label
-                class="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-black/15 bg-[#F7F8F5] px-3 text-xs font-bold text-[#14171A] transition-colors"
-                [class]="
-                  state.activeScanBatchId()
-                    ? 'cursor-pointer hover:bg-white'
-                    : 'cursor-not-allowed opacity-50'
-                "
-              >
-                <input
-                  type="file"
-                  accept="image/*"
-                  [attr.capture]="cameraFacing() === 'user' ? 'user' : 'environment'"
-                  class="sr-only"
-                  [disabled]="!state.activeScanBatchId()"
-                  (change)="onQrImageSelected($event)"
-                />
-                <app-icon name="qr-code" [size]="14" />
-                <span>Ambil Foto / Galeri QR</span>
-              </label>
-            </div>
-
+            <!-- Manual NPK / Code Input -->
             <form class="flex gap-2" (ngSubmit)="submitManualCode()">
               <input
                 type="text"
@@ -794,7 +772,7 @@ export class QrScannerPanelComponent implements OnInit {
       window.location.hostname !== '127.0.0.1'
     ) {
       this.cameraError.set(
-        'Kamera langsung di Safari/iOS memerlukan HTTPS. Gunakan tombol "Ambil Foto / Galeri QR" atau input NPK manual.',
+        'Kamera langsung di Safari/iOS memerlukan HTTPS. Gunakan input NPK manual.',
       );
       return;
     }
@@ -828,44 +806,6 @@ export class QrScannerPanelComponent implements OnInit {
         this.cameraError.set(this.describeCameraError(error));
       }
     });
-  }
-
-  async onQrImageSelected(event: Event): Promise<void> {
-    const input = event.target as HTMLInputElement | null;
-    const file = input?.files?.[0];
-    if (input) input.value = '';
-    if (!file) return;
-    if (!this.state.activeScanBatchId()) {
-      this.cameraError.set('Pilih batch sesi aktif terlebih dahulu.');
-      return;
-    }
-
-    this.cameraError.set(null);
-    const hostEl = this.readerHost()?.nativeElement;
-    if (!hostEl) return;
-
-    try {
-      await this.enqueueCameraTask(async () => {
-        await this.closeScanner();
-        const { Html5Qrcode } = await import('html5-qrcode');
-        const fileScanner = new Html5Qrcode(hostEl.id);
-        try {
-          const decodedText = await fileScanner.scanFile(file, false);
-          this.state.previewAttendanceCode(decodedText);
-        } finally {
-          try {
-            fileScanner.clear();
-          } catch {
-            // Ignore cleanup errors
-          }
-          hostEl.innerHTML = '';
-        }
-      });
-    } catch {
-      this.cameraError.set(
-        'QR Code pada foto tidak terbaca. Pastikan foto jelas atau ketik NPK manual.',
-      );
-    }
   }
 
   stopCamera(): void {
@@ -1059,12 +999,12 @@ export class QrScannerPanelComponent implements OnInit {
       return 'Akses kamera ditolak. Izinkan kamera untuk situs ini di pengaturan browser, lalu coba lagi.';
     }
     if (/notfound|devicesnotfound|no_camera/i.test(message)) {
-      return 'Kamera tidak ditemukan. Gunakan "Ambil Foto / Galeri QR" atau input NPK.';
+      return 'Kamera tidak ditemukan. Gunakan input NPK manual.';
     }
     if (/notreadable|trackstarterror|could not start/i.test(message)) {
       return 'Kamera sedang dipakai aplikasi lain. Tutup aplikasi tersebut lalu coba lagi.';
     }
-    return 'Kamera tidak dapat diakses. Pastikan izin kamera browser aktif, atau gunakan "Ambil Foto / Galeri QR" / input NPK.';
+    return 'Kamera tidak dapat diakses. Pastikan izin kamera browser aktif, atau gunakan input NPK manual.';
   }
 
   private errorText(error: unknown): string {
