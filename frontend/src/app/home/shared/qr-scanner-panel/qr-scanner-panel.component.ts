@@ -715,6 +715,45 @@ interface CameraDeviceInfo {
           </div>
         </div>
       }
+      <!-- Error Notification Dialog -->
+      @if (errorDialogOpen()) {
+        <div
+          class="fixed inset-0 z-[70] flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="scan-error-title"
+          (click)="closeErrorDialog()"
+        >
+          <div
+            class="w-full max-w-sm rounded-2xl border border-black/10 bg-white p-6 text-center shadow-2xl"
+            (click)="$event.stopPropagation()"
+          >
+            <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#D91E2A]/10 text-[#D91E2A]">
+              <app-icon name="x" [size]="30" />
+            </div>
+            <h3
+              id="scan-error-title"
+              class="mt-3 text-base font-extrabold tracking-tight text-[#14171A]"
+            >
+              Scan Gagal
+            </h3>
+            <p
+              class="mt-1.5 text-xs font-medium leading-relaxed text-[#5C636A]"
+              role="alert"
+            >
+              {{ errorMessage() }}
+            </p>
+            <button
+              type="button"
+              class="mt-5 inline-flex h-10 w-full items-center justify-center rounded-xl bg-[#D91E2A] px-4 text-xs font-bold text-white transition-all hover:brightness-95 focus:outline-none focus:ring-2 focus:ring-[#D91E2A]/40"
+              autofocus
+              (click)="closeErrorDialog()"
+            >
+              OK
+            </button>
+          </div>
+        </div>
+      }
     </section>
   `,
 })
@@ -728,6 +767,8 @@ export class QrScannerPanelComponent implements OnInit {
   readonly previewPopupOpen = signal<boolean>(false);
   readonly successDialogOpen = signal<boolean>(false);
   readonly successMessage = signal<string>('');
+  readonly errorDialogOpen = signal<boolean>(false);
+  readonly errorMessage = signal<string>('');
   readonly summaryTab = signal<'scanned' | 'unscanned'>('scanned');
   readonly unregisteredBatchFilter = signal<'all' | number>('all');
   readonly activeBatches = computed(() =>
@@ -815,6 +856,13 @@ export class QrScannerPanelComponent implements OnInit {
       const feedback = this.state.scanFeedback();
       if (feedback) {
         this.showSuccessDialog(feedback);
+      }
+    });
+    effect(() => {
+      const error = this.state.scanError();
+      if (error) {
+        this.errorMessage.set(error);
+        this.errorDialogOpen.set(true);
       }
     });
   }
@@ -1137,6 +1185,11 @@ export class QrScannerPanelComponent implements OnInit {
     this.clearSuccessTimer();
     this.successDialogOpen.set(false);
     this.successMessage.set('');
+  }
+
+  closeErrorDialog(): void {
+    this.errorDialogOpen.set(false);
+    this.errorMessage.set('');
   }
 
   private successDialogTimer: ReturnType<typeof setTimeout> | null = null;
