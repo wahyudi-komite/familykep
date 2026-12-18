@@ -3,6 +3,7 @@ import {
   Component,
   computed,
   DestroyRef,
+  effect,
   ElementRef,
   inject,
   OnInit,
@@ -33,9 +34,9 @@ interface CameraDeviceInfo {
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-base font-bold tracking-tight text-[#14171A]">
-              Scan QR Panitia
+              Scan QR
             </h2>
-            <p class="text-xs text-[#5C636A]">
+            <p class="hidden text-xs text-[#5C636A] sm:block">
               Pilih checkpoint acara lalu scan QR peserta untuk melihat jumlah Dewasa &amp; Anak-anak.
             </p>
           </div>
@@ -240,120 +241,23 @@ interface CameraDeviceInfo {
             }
 
             @if (state.scannedPreview(); as preview) {
-              <div class="rounded-2xl border border-black/10 bg-[#F7F8F5] p-5">
-                <div class="flex flex-wrap items-start justify-between gap-2">
-                  <div>
-                    <span class="font-mono-tabular text-[10px] font-bold uppercase tracking-wider text-[#5C636A]">
-                      NPK {{ preview.user.username }}
-                      @if (preview.batch) {
-                        · {{ preview.batch.code }}
-                      }
-                    </span>
-                    <h3 class="mt-0.5 text-lg font-extrabold tracking-tight text-[#14171A]">
-                      {{ preview.user.name }}
-                    </h3>
-                    <p class="text-xs text-[#5C636A]">
-                      Status Keluarga: <strong class="text-[#14171A]">{{ preview.user.familyStatus || '-' }}</strong>
-                    </p>
-                  </div>
-
-                  <span
-                    class="font-mono-tabular rounded-full px-3 py-1 text-[10px] font-bold uppercase"
-                    [class]="
-                      checkpoint() === 'registrasi'
-                        ? preview.canScanRegistrasi
-                          ? 'bg-sky-100 text-sky-900'
-                          : 'bg-[#3E9A2B]/15 text-[#2E7A1F]'
-                        : preview.canScanLunch
-                          ? 'bg-sky-100 text-sky-900'
-                          : 'bg-[#D91E2A]/15 text-[#B3121D]'
-                    "
-                  >
-                    @if (checkpoint() === 'registrasi') {
-                      {{ preview.canScanRegistrasi ? 'Siap Registrasi' : 'Sudah Registrasi' }}
-                    } @else {
-                      {{ preview.canScanLunch ? 'Siap Makan Siang' : (preview.lunchBlockedReason || 'Tidak Bisa Scan') }}
-                    }
-                  </span>
+              <div class="flex h-full min-h-[260px] flex-col items-center justify-center rounded-2xl border border-dashed border-black/15 bg-[#F7F8F5] p-6 text-center">
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#D91E2A] shadow-2xs">
+                  <app-icon name="qr-code" [size]="24" />
                 </div>
-
-                <!-- BIG PORTION NUMBERS FOR COMMITTEE -->
-                <div class="mt-4 grid grid-cols-2 gap-3">
-                  <div class="rounded-2xl border-2 border-sky-300 bg-white p-4 text-center">
-                    <span class="font-mono-tabular text-xs font-bold uppercase text-sky-800">
-                      JUMLAH DEWASA
-                    </span>
-                    <p class="font-mono-tabular mt-1 text-4xl font-black text-sky-950">
-                      {{ preview.portions.totalAdults }}
-                    </p>
-                    <p class="mt-1 text-[11px] text-[#5C636A]">
-                      Karyawan + Istri ({{ preview.portions.spouseCount }}) + Anak &gt;10th ({{ preview.portions.adultChildrenCount }})
-                    </p>
-                  </div>
-
-                  <div class="rounded-2xl border-2 border-amber-300 bg-white p-4 text-center">
-                    <span class="font-mono-tabular text-xs font-bold uppercase text-amber-800">
-                      JUMLAH ANAK-ANAK
-                    </span>
-                    <p class="font-mono-tabular mt-1 text-4xl font-black text-amber-950">
-                      {{ preview.portions.totalChildren }}
-                    </p>
-                    <p class="mt-1 text-[11px] text-[#5C636A]">
-                      Anak usia ≤ 10 tahun
-                    </p>
-                  </div>
-                </div>
-
-                <!-- Children Breakdown -->
-                @if (preview.children.length > 0) {
-                  <div class="mt-3 rounded-xl border border-black/10 bg-white p-3">
-                    <p class="font-mono-tabular text-[10px] font-bold uppercase tracking-wider text-[#5C636A]">
-                      Rincian Anak ({{ preview.children.length }})
-                    </p>
-                    <ul class="mt-2 grid list-none gap-1.5 p-0 text-xs">
-                      @for (c of preview.children; track c.id) {
-                        <li class="flex items-center justify-between gap-2">
-                          <span class="font-medium text-[#14171A]">
-                            {{ c.childOrder }}. {{ c.name }} ({{ c.ageRange }})
-                          </span>
-                          <span
-                            class="font-mono-tabular rounded-full px-2 py-0.5 text-[10px] font-bold"
-                            [class]="c.isAdultPortion ? 'bg-sky-100 text-sky-900' : 'bg-amber-100 text-amber-900'"
-                          >
-                            {{ c.isAdultPortion ? 'Dewasa' : 'Anak' }}
-                          </span>
-                        </li>
-                      }
-                    </ul>
-                  </div>
-                }
-
-                <!-- Confirm Action -->
-                <div class="mt-4 flex flex-wrap gap-2">
-                  @if (checkpoint() === 'registrasi') {
-                    <button
-                      type="button"
-                      class="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#D91E2A] px-5 text-xs font-bold text-white transition-all hover:brightness-95 disabled:opacity-50"
-                      [disabled]="!preview.canScanRegistrasi || state.attendanceScanning()"
-                      (click)="confirmScan(preview.user.qrToken)"
-                    >
-                      <span>
-                        {{ preview.canScanRegistrasi ? 'Konfirmasi Registrasi & Berikan Snack' : 'Sudah Registrasi' }}
-                      </span>
-                    </button>
-                  } @else {
-                    <button
-                      type="button"
-                      class="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#D91E2A] px-5 text-xs font-bold text-white transition-all hover:brightness-95 disabled:opacity-50"
-                      [disabled]="!preview.canScanLunch || state.attendanceScanning()"
-                      (click)="confirmScan(preview.user.qrToken)"
-                    >
-                      <span>
-                        {{ preview.canScanLunch ? 'Konfirmasi & Berikan Makan Siang' : (preview.lunchBlockedReason || 'Tidak Dapat Diklaim') }}
-                      </span>
-                    </button>
-                  }
-                </div>
+                <p class="mt-3 text-sm font-bold text-[#14171A]">
+                  {{ preview.user.name }} ({{ preview.user.username }})
+                </p>
+                <p class="mt-1 max-w-xs text-xs text-[#5C636A]">
+                  Dewasa: <strong>{{ preview.portions.totalAdults }}</strong> · Anak-anak: <strong>{{ preview.portions.totalChildren }}</strong>
+                </p>
+                <button
+                  type="button"
+                  class="mt-3 inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#14171A] px-4 text-xs font-bold text-white"
+                  (click)="previewPopupOpen.set(true)"
+                >
+                  <span>Buka Detail Scan</span>
+                </button>
               </div>
             } @else {
               <div class="flex h-full min-h-[260px] flex-col items-center justify-center rounded-2xl border border-dashed border-black/15 bg-[#F7F8F5] p-6 text-center">
@@ -644,6 +548,170 @@ interface CameraDeviceInfo {
           }
         </article>
       }
+      <!-- Scan Result Popup Modal -->
+      @if (previewPopupOpen() && state.scannedPreview(); as preview) {
+        <div
+          class="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Detail Hasil Scan Peserta"
+          (click)="closePreviewPopup()"
+        >
+          <div
+            class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-black/10 bg-[#F7F8F5] p-5 shadow-2xl"
+            (click)="$event.stopPropagation()"
+          >
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="font-mono-tabular text-[10px] font-bold uppercase tracking-wider text-[#5C636A]">
+                  NPK {{ preview.user.username }}
+                  @if (preview.batch) {
+                    · {{ preview.batch.code }}
+                  }
+                </span>
+                <h3 class="mt-0.5 text-lg font-extrabold tracking-tight text-[#14171A]">
+                  {{ preview.user.name }}
+                </h3>
+                <p class="text-xs text-[#5C636A]">
+                  Status Keluarga: <strong class="text-[#14171A]">{{ preview.user.familyStatus || '-' }}</strong>
+                </p>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span
+                  class="font-mono-tabular rounded-full px-3 py-1 text-[10px] font-bold uppercase"
+                  [class]="
+                    checkpoint() === 'registrasi'
+                      ? preview.canScanRegistrasi
+                        ? 'bg-sky-100 text-sky-900'
+                        : 'bg-[#3E9A2B]/15 text-[#2E7A1F]'
+                      : preview.canScanLunch
+                        ? 'bg-sky-100 text-sky-900'
+                        : 'bg-[#D91E2A]/15 text-[#B3121D]'
+                  "
+                >
+                  @if (checkpoint() === 'registrasi') {
+                    {{ preview.canScanRegistrasi ? 'Siap Registrasi' : 'Sudah Registrasi' }}
+                  } @else {
+                    {{ preview.canScanLunch ? 'Siap Makan Siang' : (preview.lunchBlockedReason || 'Tidak Bisa Scan') }}
+                  }
+                </span>
+
+                <button
+                  type="button"
+                  aria-label="Tutup popup hasil scan"
+                  class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-black/10 bg-white text-[#5C636A] hover:text-[#14171A]"
+                  (click)="closePreviewPopup()"
+                >
+                  <app-icon name="x" [size]="16" />
+                </button>
+              </div>
+            </div>
+
+            @if (state.scanError()) {
+              <p
+                class="mt-3 rounded-xl border border-[#D91E2A]/30 bg-[#D91E2A]/10 px-4 py-2.5 text-xs font-semibold text-[#B3121D]"
+                role="alert"
+              >
+                {{ state.scanError() }}
+              </p>
+            }
+            @if (state.scanFeedback()) {
+              <p
+                class="mt-3 rounded-xl border border-[#3E9A2B]/30 bg-[#3E9A2B]/10 px-4 py-2.5 text-xs font-semibold text-[#2E7A1F]"
+                role="status"
+              >
+                {{ state.scanFeedback() }}
+              </p>
+            }
+
+            <!-- BIG PORTION NUMBERS FOR COMMITTEE -->
+            <div class="mt-4 grid grid-cols-2 gap-3">
+              <div class="rounded-2xl border-2 border-sky-300 bg-white p-4 text-center">
+                <span class="font-mono-tabular text-xs font-bold uppercase text-sky-800">
+                  JUMLAH DEWASA
+                </span>
+                <p class="font-mono-tabular mt-1 text-4xl font-black text-sky-950">
+                  {{ preview.portions.totalAdults }}
+                </p>
+                <p class="mt-1 text-[11px] text-[#5C636A]">
+                  Karyawan + Istri ({{ preview.portions.spouseCount }}) + Anak &gt;10th ({{ preview.portions.adultChildrenCount }})
+                </p>
+              </div>
+
+              <div class="rounded-2xl border-2 border-amber-300 bg-white p-4 text-center">
+                <span class="font-mono-tabular text-xs font-bold uppercase text-amber-800">
+                  JUMLAH ANAK-ANAK
+                </span>
+                <p class="font-mono-tabular mt-1 text-4xl font-black text-amber-950">
+                  {{ preview.portions.totalChildren }}
+                </p>
+                <p class="mt-1 text-[11px] text-[#5C636A]">
+                  Anak usia ≤ 10 tahun
+                </p>
+              </div>
+            </div>
+
+            <!-- Children Breakdown -->
+            @if (preview.children.length > 0) {
+              <div class="mt-3 rounded-xl border border-black/10 bg-white p-3">
+                <p class="font-mono-tabular text-[10px] font-bold uppercase tracking-wider text-[#5C636A]">
+                  Rincian Anak ({{ preview.children.length }})
+                </p>
+                <ul class="mt-2 grid list-none gap-1.5 p-0 text-xs">
+                  @for (c of preview.children; track c.id) {
+                    <li class="flex items-center justify-between gap-2">
+                      <span class="font-medium text-[#14171A]">
+                        {{ c.childOrder }}. {{ c.name }} ({{ c.ageRange }})
+                      </span>
+                      <span
+                        class="font-mono-tabular rounded-full px-2 py-0.5 text-[10px] font-bold"
+                        [class]="c.isAdultPortion ? 'bg-sky-100 text-sky-900' : 'bg-amber-100 text-amber-900'"
+                      >
+                        {{ c.isAdultPortion ? 'Dewasa' : 'Anak' }}
+                      </span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+
+            <!-- Confirm & Close Actions -->
+            <div class="mt-4 flex flex-wrap gap-2">
+              @if (checkpoint() === 'registrasi') {
+                <button
+                  type="button"
+                  class="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#D91E2A] px-5 text-xs font-bold text-white transition-all hover:brightness-95 disabled:opacity-50"
+                  [disabled]="!preview.canScanRegistrasi || state.attendanceScanning()"
+                  (click)="confirmScan(preview.user.qrToken)"
+                >
+                  <span>
+                    {{ preview.canScanRegistrasi ? 'Konfirmasi Registrasi & Berikan Snack' : 'Sudah Registrasi' }}
+                  </span>
+                </button>
+              } @else {
+                <button
+                  type="button"
+                  class="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#D91E2A] px-5 text-xs font-bold text-white transition-all hover:brightness-95 disabled:opacity-50"
+                  [disabled]="!preview.canScanLunch || state.attendanceScanning()"
+                  (click)="confirmScan(preview.user.qrToken)"
+                >
+                  <span>
+                    {{ preview.canScanLunch ? 'Konfirmasi & Berikan Makan Siang' : (preview.lunchBlockedReason || 'Tidak Dapat Diklaim') }}
+                  </span>
+                </button>
+              }
+              <button
+                type="button"
+                class="inline-flex h-11 items-center justify-center rounded-xl border border-black/15 bg-white px-4 text-xs font-bold text-[#14171A] hover:bg-black/5"
+                (click)="closePreviewPopup()"
+              >
+                Tutup
+              </button>
+            </div>
+          </div>
+        </div>
+      }
     </section>
   `,
 })
@@ -654,6 +722,7 @@ export class QrScannerPanelComponent implements OnInit {
     viewChild<ElementRef<HTMLDivElement>>('readerHost');
 
   readonly checkpoint = signal<AttendanceCheckpoint>('registrasi');
+  readonly previewPopupOpen = signal<boolean>(false);
   readonly summaryTab = signal<'scanned' | 'unscanned'>('scanned');
   readonly unregisteredBatchFilter = signal<'all' | number>('all');
   readonly activeBatches = computed(() =>
@@ -730,6 +799,14 @@ export class QrScannerPanelComponent implements OnInit {
 
   /** True saat ada operasi kamera yang sedang berjalan (buka/tutup/ganti kamera). */
   readonly cameraBusy = computed(() => this.cameraStarting());
+
+  constructor() {
+    effect(() => {
+      if (this.state.scannedPreview()) {
+        this.previewPopupOpen.set(true);
+      }
+    });
+  }
 
   ngOnInit(): void {
     this.state.loadAttendanceSummary(
@@ -1033,6 +1110,11 @@ export class QrScannerPanelComponent implements OnInit {
     if (!this.state.activeScanBatchId()) return;
     this.manualCode = username;
     this.state.previewAttendanceCode(username);
+  }
+
+  closePreviewPopup(): void {
+    this.previewPopupOpen.set(false);
+    this.manualCode = '';
   }
 
   setUnregisteredBatchFilter(raw: string): void {
