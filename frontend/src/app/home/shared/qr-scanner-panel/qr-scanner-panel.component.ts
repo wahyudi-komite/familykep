@@ -30,14 +30,25 @@ interface CameraDeviceInfo {
   template: `
     <section class="grid min-w-0 gap-4">
       <!-- Checkpoint Selector + Camera Controls -->
-      <article class="min-w-0 rounded-2xl border border-black/10 bg-white p-4 sm:p-5">
+      <article
+        class="min-w-0 rounded-2xl border p-4 transition-colors sm:p-5"
+        [class]="
+          checkpoint() === 'registrasi'
+            ? 'border-[#D91E2A]/25 bg-white'
+            : 'border-sky-300 bg-sky-50/40'
+        "
+      >
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-base font-bold tracking-tight text-[#14171A]">
-              Scan QR
+              {{ checkpoint() === 'registrasi' ? 'Scan QR · Registrasi & Snack' : 'Scan QR · Makan Siang (Lunch)' }}
             </h2>
             <p class="hidden text-xs text-[#5C636A] sm:block">
-              Pilih checkpoint acara lalu scan QR peserta untuk melihat jumlah Dewasa &amp; Anak-anak.
+              {{
+                checkpoint() === 'registrasi'
+                  ? 'Mode Registrasi: scan kedatangan peserta dan bagikan paket snack.'
+                  : 'Mode Makan Siang: scan pengambilan lunch peserta (harus sudah registrasi).'
+              }}
             </p>
           </div>
 
@@ -59,7 +70,7 @@ interface CameraDeviceInfo {
               class="rounded-lg px-3.5 py-2 text-xs font-bold transition-all"
               [class]="
                 checkpoint() === 'lunch'
-                  ? 'bg-[#D91E2A] text-white shadow-xs'
+                  ? 'bg-sky-600 text-white shadow-xs'
                   : 'text-[#5C636A] hover:text-[#14171A]'
               "
               (click)="checkpoint.set('lunch')"
@@ -69,38 +80,29 @@ interface CameraDeviceInfo {
           </div>
         </div>
 
-        <div class="mt-4 rounded-xl border border-black/10 bg-[#F7F8F5] p-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="mt-3 rounded-xl border border-black/10 bg-[#F7F8F5] px-3 py-2.5">
+          <div class="flex items-center gap-2.5">
             <label
               for="scan-active-batch"
-              class="text-xs font-bold text-[#14171A]"
+              class="shrink-0 text-xs font-bold text-[#14171A]"
             >
-              Sesi / Batch Aktif Scan
+              Batch Scan
             </label>
-            @if (selectedBatch(); as batch) {
-              <span class="font-mono-tabular rounded-full bg-[#3E9A2B]/15 px-2.5 py-0.5 text-[10px] font-bold text-[#2E7A1F]">
-                Aktif: {{ batch.code }} · {{ batch.startTime }} - {{ batch.endTime }}
-              </span>
-            } @else {
-              <span class="font-mono-tabular rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold text-amber-900">
-                Wajib pilih sesi batch dulu
-              </span>
-            }
+            <select
+              id="scan-active-batch"
+              aria-label="Pilih batch sesi aktif untuk scan"
+              [value]="state.activeScanBatchId() ? '' + state.activeScanBatchId() : ''"
+              (change)="onActiveBatchChange($any($event.target).value)"
+              class="h-9 min-w-0 flex-1 rounded-xl border border-black/15 bg-white px-3 text-xs font-semibold text-[#14171A] outline-none focus:border-[#D91E2A]"
+            >
+              <option value="">-- Pilih Batch Sesi Aktif --</option>
+              @for (b of activeBatches(); track b.id) {
+                <option [value]="'' + b.id">
+                  {{ b.code }} · {{ b.name }} ({{ b.startTime }} - {{ b.endTime }})
+                </option>
+              }
+            </select>
           </div>
-          <select
-            id="scan-active-batch"
-            aria-label="Pilih batch sesi aktif untuk scan"
-            [value]="state.activeScanBatchId() ? '' + state.activeScanBatchId() : ''"
-            (change)="onActiveBatchChange($any($event.target).value)"
-            class="mt-2 h-10 w-full rounded-xl border border-black/15 bg-white px-3 text-xs font-semibold text-[#14171A] outline-none focus:border-[#D91E2A]"
-          >
-            <option value="">-- Pilih Batch Sesi Aktif --</option>
-            @for (b of activeBatches(); track b.id) {
-              <option [value]="'' + b.id">
-                {{ b.code }} · {{ b.name }} ({{ b.startTime }} - {{ b.endTime }})
-              </option>
-            }
-          </select>
           @if (!state.activeScanBatchId()) {
             <p class="mt-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-[11px] font-medium text-amber-900">
               Pilih batch sesi aktif terlebih dahulu sebelum mengaktifkan kamera atau scan peserta.
@@ -108,9 +110,9 @@ interface CameraDeviceInfo {
           }
         </div>
 
-        <div class="mt-4 grid min-w-0 gap-4 lg:grid-cols-12">
-          <!-- Camera / Manual Input (5 cols) -->
-          <div class="grid min-w-0 gap-3 lg:col-span-5">
+        <div class="mt-4 grid min-w-0 gap-3">
+          <!-- Camera / Manual Input -->
+          <div class="grid min-w-0 gap-3">
             <div class="overflow-hidden rounded-2xl border border-black/10 bg-[#14171A] p-3 text-white">
               <div
                 #readerHost
@@ -175,7 +177,8 @@ interface CameraDeviceInfo {
                 @if (!cameraActive()) {
                   <button
                     type="button"
-                    class="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#D91E2A] px-4 text-xs font-bold text-white transition-all hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
+                    class="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl px-4 text-xs font-bold text-white transition-all hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
+                    [class]="checkpoint() === 'registrasi' ? 'bg-[#D91E2A]' : 'bg-sky-600'"
                     [disabled]="!state.activeScanBatchId() || cameraBusy()"
                     (click)="startCamera()"
                   >
@@ -219,13 +222,9 @@ interface CameraDeviceInfo {
                 {{ cameraError() }}
               </p>
             }
-          </div>
-
-          <!-- Scan Result Card (7 cols) -->
-          <div class="min-w-0 lg:col-span-7">
             @if (state.scanError()) {
               <p
-                class="mb-3 rounded-xl border border-[#D91E2A]/30 bg-[#D91E2A]/10 px-4 py-3 text-xs font-semibold text-[#B3121D]"
+                class="rounded-xl border border-[#D91E2A]/30 bg-[#D91E2A]/10 px-4 py-3 text-xs font-semibold text-[#B3121D]"
                 role="alert"
               >
                 {{ state.scanError() }}
@@ -233,44 +232,11 @@ interface CameraDeviceInfo {
             }
             @if (state.scanFeedback()) {
               <p
-                class="mb-3 rounded-xl border border-[#3E9A2B]/30 bg-[#3E9A2B]/10 px-4 py-3 text-xs font-semibold text-[#2E7A1F]"
+                class="rounded-xl border border-[#3E9A2B]/30 bg-[#3E9A2B]/10 px-4 py-3 text-xs font-semibold text-[#2E7A1F]"
                 role="status"
               >
                 {{ state.scanFeedback() }}
               </p>
-            }
-
-            @if (state.scannedPreview(); as preview) {
-              <div class="flex h-full min-h-[260px] flex-col items-center justify-center rounded-2xl border border-dashed border-black/15 bg-[#F7F8F5] p-6 text-center">
-                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#D91E2A] shadow-2xs">
-                  <app-icon name="qr-code" [size]="24" />
-                </div>
-                <p class="mt-3 text-sm font-bold text-[#14171A]">
-                  {{ preview.user.name }} ({{ preview.user.username }})
-                </p>
-                <p class="mt-1 max-w-xs text-xs text-[#5C636A]">
-                  Dewasa: <strong>{{ preview.portions.totalAdults }}</strong> · Anak-anak: <strong>{{ preview.portions.totalChildren }}</strong>
-                </p>
-                <button
-                  type="button"
-                  class="mt-3 inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#14171A] px-4 text-xs font-bold text-white"
-                  (click)="previewPopupOpen.set(true)"
-                >
-                  <span>Buka Detail Scan</span>
-                </button>
-              </div>
-            } @else {
-              <div class="flex h-full min-h-[260px] flex-col items-center justify-center rounded-2xl border border-dashed border-black/15 bg-[#F7F8F5] p-6 text-center">
-                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#D91E2A] shadow-2xs">
-                  <app-icon name="qr-code" [size]="24" />
-                </div>
-                <p class="mt-3 text-sm font-bold text-[#14171A]">
-                  Menunggu Scan QR Peserta
-                </p>
-                <p class="mt-1 max-w-xs text-xs text-[#5C636A]">
-                  Arahkan kamera ke QR Code peserta atau masukkan NPK di kolom sebelah kiri.
-                </p>
-              </div>
             }
           </div>
         </div>
@@ -278,7 +244,14 @@ interface CameraDeviceInfo {
 
       <!-- Live Summary Totals -->
       @if (state.attendanceSummary(); as summary) {
-        <article class="min-w-0 rounded-2xl border border-black/10 bg-white p-4 sm:p-5">
+        <article
+          class="min-w-0 rounded-2xl border p-4 transition-colors sm:p-5"
+          [class]="
+            checkpoint() === 'registrasi'
+              ? 'border-[#D91E2A]/25 bg-white'
+              : 'border-sky-300 bg-sky-50/40'
+          "
+        >
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-sm font-bold tracking-tight text-[#14171A]">
               Rekap Distribusi Panitia
@@ -345,7 +318,9 @@ interface CameraDeviceInfo {
                 class="rounded-lg px-3 py-1.5 text-xs font-bold transition-all"
                 [class]="
                   summaryTab() === 'unscanned'
-                    ? 'bg-[#D91E2A] text-white shadow-2xs'
+                    ? checkpoint() === 'lunch'
+                      ? 'bg-sky-600 text-white shadow-2xs'
+                      : 'bg-[#D91E2A] text-white shadow-2xs'
                     : 'text-[#5C636A] hover:text-[#14171A]'
                 "
                 (click)="summaryTab.set('unscanned')"
@@ -692,7 +667,7 @@ interface CameraDeviceInfo {
               } @else {
                 <button
                   type="button"
-                  class="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#D91E2A] px-5 text-xs font-bold text-white transition-all hover:brightness-95 disabled:opacity-50"
+                  class="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-sky-600 px-5 text-xs font-bold text-white transition-all hover:brightness-95 disabled:opacity-50"
                   [disabled]="!preview.canScanLunch || state.attendanceScanning()"
                   (click)="confirmScan(preview.user.qrToken)"
                 >
