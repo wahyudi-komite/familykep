@@ -10,9 +10,18 @@ import {
   viewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import type { Html5Qrcode as Html5QrcodeInstance } from 'html5-qrcode';
 import { AttendanceCheckpoint } from '../../../core/models/attendance.models';
 import { AppIconComponent } from '../../../shared/ui/icon/app-icon.component';
 import { HomeDashboardStateService } from '../../state/home-dashboard-state.service';
+
+type CameraFacing = 'environment' | 'user';
+type CameraStartTarget = string | { facingMode: CameraFacing };
+
+interface CameraDeviceInfo {
+  id: string;
+  label: string;
+}
 
 @Component({
   selector: 'app-qr-scanner-panel',
@@ -108,21 +117,75 @@ import { HomeDashboardStateService } from '../../state/home-dashboard-state.serv
                 class="min-h-[220px] w-full overflow-hidden rounded-xl bg-black/40"
               ></div>
 
+              <!-- Pilihan kamera depan / belakang -->
+              <div class="mt-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono-tabular text-[10px] font-bold uppercase tracking-wider text-white/60">
+                    Pilih Kamera
+                  </span>
+                  @if (cameraActive() && activeCameraLabel()) {
+                    <span
+                      class="max-w-[65%] truncate text-[10px] font-medium text-white/60"
+                      [title]="activeCameraLabel()"
+                    >
+                      {{ activeCameraLabel() }}
+                    </span>
+                  }
+                </div>
+                <div
+                  class="mt-1.5 inline-flex w-full rounded-xl border border-white/15 bg-white/10 p-1"
+                  role="group"
+                  aria-label="Pilih kamera depan atau belakang"
+                >
+                  <button
+                    type="button"
+                    class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold transition-all disabled:cursor-not-allowed disabled:opacity-50"
+                    [class]="
+                      cameraFacing() === 'environment'
+                        ? 'bg-white text-[#14171A] shadow-xs'
+                        : 'text-white/70 hover:text-white'
+                    "
+                    [disabled]="cameraBusy()"
+                    [attr.aria-pressed]="cameraFacing() === 'environment'"
+                    (click)="selectCameraFacing('environment')"
+                  >
+                    <app-icon name="camera" [size]="14" />
+                    <span>Belakang</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold transition-all disabled:cursor-not-allowed disabled:opacity-50"
+                    [class]="
+                      cameraFacing() === 'user'
+                        ? 'bg-white text-[#14171A] shadow-xs'
+                        : 'text-white/70 hover:text-white'
+                    "
+                    [disabled]="cameraBusy()"
+                    [attr.aria-pressed]="cameraFacing() === 'user'"
+                    (click)="selectCameraFacing('user')"
+                  >
+                    <app-icon name="switch-camera" [size]="14" />
+                    <span>Depan</span>
+                  </button>
+                </div>
+              </div>
+
               <div class="mt-3 flex flex-wrap gap-2">
                 @if (!cameraActive()) {
                   <button
                     type="button"
                     class="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#D91E2A] px-4 text-xs font-bold text-white transition-all hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
-                    [disabled]="!state.activeScanBatchId()"
+                    [disabled]="!state.activeScanBatchId() || cameraBusy()"
                     (click)="startCamera()"
                   >
                     <app-icon name="qr-code" [size]="15" />
-                    <span>Aktifkan Kamera QR</span>
+                    <span>{{ cameraBusy() ? 'Membuka Kamera...' : 'Aktifkan Kamera QR' }}</span>
                   </button>
                 } @else {
                   <button
                     type="button"
-                    class="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-4 text-xs font-bold text-white"
+                    class="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-4 text-xs font-bold text-white disabled:opacity-50"
+                    [disabled]="cameraBusy()"
                     (click)="stopCamera()"
                   >
                     <span>Matikan Kamera</span>
@@ -144,7 +207,7 @@ import { HomeDashboardStateService } from '../../state/home-dashboard-state.serv
                 <input
                   type="file"
                   accept="image/*"
-                  capture="environment"
+                  [attr.capture]="cameraFacing() === 'user' ? 'user' : 'environment'"
                   class="sr-only"
                   [disabled]="!state.activeScanBatchId()"
                   (change)="onQrImageSelected($event)"
@@ -674,12 +737,21 @@ export class QrScannerPanelComponent implements OnInit {
     return matchBatch && matchQuery;
   }
   readonly cameraActive = signal<boolean>(false);
+  readonly cameraStarting = signal<boolean>(false);
   readonly cameraError = signal<string | null>(null);
+  /** Kamera yang dipilih: 'environment' = belakang, 'user' = depan. */
+  readonly cameraFacing = signal<CameraFacing>('environment');
+  readonly activeCameraLabel = signal<string | null>(null);
   manualCode = '';
 
-  private scannerInstance: { stop: () => Promise<void>; clear: () => void } | null = null;
+  private scannerInstance: Html5QrcodeInstance | null = null;
   private lastDecoded = '';
   private lastDecodedAt = 0;
+  private cameraQueue: Promise<void> = Promise.resolve();
+  private pendingCameraTasks = 0;
+
+  /** True saat ada operasi kamera yang sedang berjalan (buka/tutup/ganti kamera). */
+  readonly cameraBusy = computed(() => this.cameraStarting());
 
   ngOnInit(): void {
     this.state.loadAttendanceSummary(
@@ -689,28 +761,31 @@ export class QrScannerPanelComponent implements OnInit {
       this.state.loadBatches();
     }
     this.destroyRef.onDestroy(() => {
-      void this.stopCamera();
+      this.stopCamera();
     });
   }
 
   onActiveBatchChange(raw: string): void {
     const parsed = Number(raw);
     const batchId = raw && Number.isFinite(parsed) && parsed > 0 ? parsed : null;
-    if (!batchId && this.cameraActive()) {
-      void this.stopCamera();
+    if (!batchId && (this.cameraActive() || this.scannerInstance)) {
+      this.stopCamera();
     }
     this.unregisteredBatchFilter.set('all');
     this.state.setActiveScanBatch(batchId);
   }
 
-  async startCamera(): Promise<void> {
+  startCamera(): void {
     if (!this.state.activeScanBatchId()) {
       this.cameraError.set('Pilih batch sesi aktif terlebih dahulu.');
       return;
     }
-    this.cameraError.set(null);
-    const hostEl = this.readerHost()?.nativeElement;
-    if (!hostEl) return;
+    // Cegah double-start (klik ganda / izin kamera masih menunggu) yang
+    // menyebabkan dua elemen <video> tampil bertumpuk.
+    if (this.cameraStarting() || this.cameraActive() || this.scannerInstance) {
+      return;
+    }
+    if (!this.readerHost()?.nativeElement) return;
 
     if (
       typeof window !== 'undefined' &&
@@ -724,61 +799,35 @@ export class QrScannerPanelComponent implements OnInit {
       return;
     }
 
-    try {
-      const { Html5Qrcode } = await import('html5-qrcode');
-      const scanner = new Html5Qrcode(hostEl.id);
-      this.scannerInstance = scanner;
-
-      const config = {
-        fps: 10,
-        qrbox: { width: 220, height: 220 },
-        aspectRatio: 1,
-      };
-      const onSuccess = (decodedText: string) => {
-        const now = Date.now();
-        if (decodedText === this.lastDecoded && now - this.lastDecodedAt < 2500) {
-          return;
-        }
-        this.lastDecoded = decodedText;
-        this.lastDecodedAt = now;
-        this.state.previewAttendanceCode(decodedText);
-      };
-      const onMiss = () => {
-        // Ignore per-frame decode misses
-      };
-
+    this.cameraError.set(null);
+    void this.enqueueCameraTask(async () => {
       try {
-        await scanner.start(
-          { facingMode: 'environment' },
-          config,
-          onSuccess,
-          onMiss,
-        );
-      } catch {
-        const cameras = await Html5Qrcode.getCameras();
-        if (!cameras.length) {
-          throw new Error('NO_CAMERA');
-        }
-        const preferred =
-          cameras.find((c) => /back|rear|environment/i.test(c.label)) ??
-          cameras[cameras.length - 1];
-        await scanner.start(preferred.id, config, onSuccess, onMiss);
+        await this.openScanner();
+      } catch (error) {
+        await this.closeScanner();
+        this.cameraError.set(this.describeCameraError(error));
       }
+    });
+  }
 
-      const video = hostEl.querySelector('video');
-      if (video) {
-        video.setAttribute('playsinline', 'true');
-        video.setAttribute('webkit-playsinline', 'true');
-        video.muted = true;
+  selectCameraFacing(facing: CameraFacing): void {
+    if (this.cameraFacing() === facing) return;
+    this.cameraFacing.set(facing);
+    // Belum ada kamera aktif: cukup simpan preferensi, kamera dibuka saat
+    // tombol "Aktifkan Kamera QR" ditekan.
+    if (!this.cameraActive() || this.cameraStarting()) return;
+    if (!this.state.activeScanBatchId()) return;
+
+    this.cameraError.set(null);
+    void this.enqueueCameraTask(async () => {
+      try {
+        await this.closeScanner();
+        await this.openScanner();
+      } catch (error) {
+        await this.closeScanner();
+        this.cameraError.set(this.describeCameraError(error));
       }
-
-      this.cameraActive.set(true);
-    } catch {
-      this.cameraError.set(
-        'Kamera tidak dapat diakses. Pastikan izin kamera Safari/browser aktif, atau gunakan "Ambil Foto / Galeri QR" / input NPK.',
-      );
-      this.cameraActive.set(false);
-    }
+    });
   }
 
   async onQrImageSelected(event: Event): Promise<void> {
@@ -796,14 +845,22 @@ export class QrScannerPanelComponent implements OnInit {
     if (!hostEl) return;
 
     try {
-      if (this.cameraActive()) {
-        await this.stopCamera();
-      }
-      const { Html5Qrcode } = await import('html5-qrcode');
-      const fileScanner = new Html5Qrcode(hostEl.id);
-      const decodedText = await fileScanner.scanFile(file, false);
-      fileScanner.clear();
-      this.state.previewAttendanceCode(decodedText);
+      await this.enqueueCameraTask(async () => {
+        await this.closeScanner();
+        const { Html5Qrcode } = await import('html5-qrcode');
+        const fileScanner = new Html5Qrcode(hostEl.id);
+        try {
+          const decodedText = await fileScanner.scanFile(file, false);
+          this.state.previewAttendanceCode(decodedText);
+        } finally {
+          try {
+            fileScanner.clear();
+          } catch {
+            // Ignore cleanup errors
+          }
+          hostEl.innerHTML = '';
+        }
+      });
     } catch {
       this.cameraError.set(
         'QR Code pada foto tidak terbaca. Pastikan foto jelas atau ketik NPK manual.',
@@ -811,17 +868,213 @@ export class QrScannerPanelComponent implements OnInit {
     }
   }
 
-  async stopCamera(): Promise<void> {
+  stopCamera(): void {
+    if (!this.scannerInstance && !this.cameraActive() && this.pendingCameraTasks === 0) {
+      return;
+    }
+    void this.enqueueCameraTask(() => this.closeScanner());
+  }
+
+  // ---------------------------------------------------------------------------
+  // Camera internals
+  // ---------------------------------------------------------------------------
+
+  private enqueueCameraTask(task: () => Promise<void>): Promise<void> {
+    this.pendingCameraTasks += 1;
+    this.cameraStarting.set(true);
+    const run = async () => {
+      try {
+        await task();
+      } finally {
+        this.pendingCameraTasks -= 1;
+        if (this.pendingCameraTasks === 0) {
+          this.cameraStarting.set(false);
+        }
+      }
+    };
+    const next = this.cameraQueue.then(run, run);
+    this.cameraQueue = next.catch(() => undefined);
+    return next;
+  }
+
+  private async openScanner(): Promise<void> {
+    const hostEl = this.readerHost()?.nativeElement;
+    if (!hostEl) return;
+
+    await this.closeScanner();
+    const { Html5Qrcode } = await import('html5-qrcode');
+    const scanner = new Html5Qrcode(hostEl.id);
+    this.scannerInstance = scanner;
+
+    const config = {
+      fps: 10,
+      qrbox: { width: 220, height: 220 },
+      aspectRatio: 1,
+    };
+    const onSuccess = (decodedText: string) => {
+      const now = Date.now();
+      if (decodedText === this.lastDecoded && now - this.lastDecodedAt < 2500) {
+        return;
+      }
+      this.lastDecoded = decodedText;
+      this.lastDecodedAt = now;
+      this.state.previewAttendanceCode(decodedText);
+    };
+    const onMiss = () => {
+      // Ignore per-frame decode misses
+    };
+
+    const facing = this.cameraFacing();
+    const cameras = await this.readCameras(Html5Qrcode);
+    const targets = this.buildCameraTargets(cameras, facing);
+
+    let lastError: unknown = null;
+    let activeTarget: CameraStartTarget | null = null;
+    for (const target of targets) {
+      try {
+        await scanner.start(target, config, onSuccess, onMiss);
+        activeTarget = target;
+        break;
+      } catch (error) {
+        lastError = error;
+        if (this.isPermissionError(error)) break;
+        // Bersihkan sisa elemen dari percobaan yang gagal sebelum mencoba
+        // target berikutnya agar preview tidak menumpuk.
+        try {
+          scanner.clear();
+        } catch {
+          // Ignore cleanup errors
+        }
+      }
+    }
+
+    if (activeTarget === null) {
+      throw lastError ?? new Error('NO_CAMERA');
+    }
+
+    const video = hostEl.querySelector('video');
+    if (video) {
+      video.setAttribute('playsinline', 'true');
+      video.setAttribute('webkit-playsinline', 'true');
+      video.muted = true;
+      // Preview kamera depan dicerminkan seperti cermin.
+      video.style.transform = facing === 'user' ? 'scaleX(-1)' : '';
+    }
+
+    this.activeCameraLabel.set(this.describeTarget(activeTarget, cameras, facing));
+    this.cameraActive.set(true);
+  }
+
+  private async closeScanner(): Promise<void> {
     const scanner = this.scannerInstance;
     this.scannerInstance = null;
     this.cameraActive.set(false);
-    if (!scanner) return;
-    try {
-      await scanner.stop();
-      scanner.clear();
-    } catch {
-      // Ignore stop errors if already stopped
+    this.activeCameraLabel.set(null);
+    if (scanner) {
+      try {
+        await scanner.stop();
+      } catch {
+        // Ignore stop errors if already stopped
+      }
+      try {
+        scanner.clear();
+      } catch {
+        // Ignore clear errors if still scanning
+      }
     }
+    const hostEl = this.readerHost()?.nativeElement;
+    if (hostEl) {
+      hostEl.innerHTML = '';
+    }
+  }
+
+  private async readCameras(
+    Html5QrcodeCtor: typeof import('html5-qrcode').Html5Qrcode,
+  ): Promise<CameraDeviceInfo[]> {
+    try {
+      const cameras = await Html5QrcodeCtor.getCameras();
+      return cameras.map((camera) => ({
+        id: camera.id,
+        label: camera.label ?? '',
+      }));
+    } catch {
+      // Izin kamera belum diberikan / perangkat tidak mendukung enumerasi.
+      // Fallback ke constraint facingMode saat start.
+      return [];
+    }
+  }
+
+  private buildCameraTargets(
+    cameras: CameraDeviceInfo[],
+    facing: CameraFacing,
+  ): CameraStartTarget[] {
+    const targets: CameraStartTarget[] = [];
+    const add = (target: CameraStartTarget): void => {
+      if (targets.length === 0 || !targets.includes(target)) {
+        targets.push(target);
+      }
+    };
+
+    const matcher =
+      facing === 'environment'
+        ? /(back|rear|environment|belakang)/i
+        : /(front|user|depan|facetime)/i;
+    const matched = cameras.find((camera) => matcher.test(camera.label));
+    if (matched) add(matched.id);
+
+    if (cameras.length === 1) {
+      add(cameras[0].id);
+    } else if (cameras.length > 1) {
+      // Label kamera desktop sering tidak menyebut depan/belakang.
+      add(facing === 'user' ? cameras[0].id : cameras[cameras.length - 1].id);
+    }
+
+    add({ facingMode: facing });
+    for (const camera of cameras) {
+      add(camera.id);
+    }
+    return targets;
+  }
+
+  private describeTarget(
+    target: CameraStartTarget,
+    cameras: CameraDeviceInfo[],
+    facing: CameraFacing,
+  ): string {
+    if (typeof target === 'string') {
+      const camera = cameras.find((item) => item.id === target);
+      if (camera?.label) return camera.label;
+    }
+    return facing === 'user' ? 'Kamera depan' : 'Kamera belakang';
+  }
+
+  private isPermissionError(error: unknown): boolean {
+    const message = this.errorText(error);
+    return /notallowed|permission|denied|securityerror/i.test(message);
+  }
+
+  private describeCameraError(error: unknown): string {
+    const message = this.errorText(error);
+    if (/notallowed|permission|denied/i.test(message)) {
+      return 'Akses kamera ditolak. Izinkan kamera untuk situs ini di pengaturan browser, lalu coba lagi.';
+    }
+    if (/notfound|devicesnotfound|no_camera/i.test(message)) {
+      return 'Kamera tidak ditemukan. Gunakan "Ambil Foto / Galeri QR" atau input NPK.';
+    }
+    if (/notreadable|trackstarterror|could not start/i.test(message)) {
+      return 'Kamera sedang dipakai aplikasi lain. Tutup aplikasi tersebut lalu coba lagi.';
+    }
+    return 'Kamera tidak dapat diakses. Pastikan izin kamera browser aktif, atau gunakan "Ambil Foto / Galeri QR" / input NPK.';
+  }
+
+  private errorText(error: unknown): string {
+    if (typeof error === 'string') return error;
+    if (error instanceof Error) return error.message;
+    if (error && typeof error === 'object') {
+      const candidate = error as { name?: unknown; message?: unknown };
+      return `${candidate.name ?? ''} ${candidate.message ?? ''}`;
+    }
+    return '';
   }
 
   submitManualCode(): void {
