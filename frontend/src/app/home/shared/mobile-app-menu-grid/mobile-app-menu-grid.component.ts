@@ -130,7 +130,7 @@ const ADMIN_TILES: MobileMenuTile[] = [
   {
     id: 'children',
     label: 'Anak',
-    icon: 'users',
+    icon: 'smile',
     circleClass:
       'bg-gradient-to-br from-[#EC4899] to-[#DB2777] shadow-[0_8px_18px_-4px_rgba(236,72,153,0.65)]',
     action: 'section',
