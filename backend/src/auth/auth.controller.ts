@@ -22,6 +22,7 @@ import {
   getAccessTokenCookieOptions,
   getAuthRuntimeConfig,
   getClearCookieOptions,
+  getClearRefreshCookieOptions,
   getRefreshTokenCookieOptions,
 } from './auth.config.js';
 import { ChangePasswordDto } from './dto/change-password.dto.js';
@@ -88,11 +89,26 @@ export class AuthController {
   @Post('logout')
   @HttpCode(HttpStatus.OK)
   @Throttle({ default: { limit: 10, ttl: 60000 } })
-  logout(@Res({ passthrough: true }) response: Response): { message: string } {
+  async logout(
+    @Req() request: Request,
+    @Res({ passthrough: true }) response: Response,
+  ): Promise<{ message: string }> {
     const runtime = getAuthRuntimeConfig(this.configService);
-    const options = getClearCookieOptions(runtime);
-    response.clearCookie(runtime.cookieAccessToken, options);
-    response.clearCookie(runtime.cookieRefreshToken, options);
+    const refreshToken = request.cookies?.[runtime.cookieRefreshToken];
+    const accessToken = request.cookies?.[runtime.cookieAccessToken];
+    await this.authService.revokeSessionFromTokens({
+      refreshToken: typeof refreshToken === 'string' ? refreshToken : undefined,
+      accessToken: typeof accessToken === 'string' ? accessToken : undefined,
+    });
+
+    response.clearCookie(
+      runtime.cookieAccessToken,
+      getClearCookieOptions(runtime),
+    );
+    response.clearCookie(
+      runtime.cookieRefreshToken,
+      getClearRefreshCookieOptions(runtime),
+    );
     return { message: 'Logged out successfully' };
   }
 

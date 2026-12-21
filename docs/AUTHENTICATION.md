@@ -169,7 +169,15 @@ Manual smoke test:
 ## Security notes
 
 - Access and refresh tokens are separate JWTs with separate secrets.
-- Refresh tokens are rotated on every refresh; both cookies are `httpOnly`.
+- Every login creates a server-side session (`auth_sessions`). The session id
+  (`sid`) is embedded in both tokens and checked by `JwtAuthGuard` on every
+  request, so revoking a session invalidates both tokens immediately.
+- Refresh tokens are rotated on every refresh: the session stores the single
+  current refresh token id (`jti`). Replaying a previously rotated refresh token
+  is treated as token reuse and revokes the whole session.
+- `POST /auth/logout` revokes the current session server-side before clearing
+  cookies. Changing the password revokes every session for the user.
+- The refresh cookie is scoped to `/api/v1/auth`; both cookies are `httpOnly`.
 - Login and change-password are throttled; the global limiter is 100/minute.
 - Credentials are compared in constant time via bcrypt, including a dummy hash
   when the account does not exist.

@@ -6,6 +6,8 @@ import type { AuthenticatedUser } from '../common/interfaces/authenticated-user.
 import type { UserEntity } from '../users/entities/user.entity.js';
 import type { UsersService } from '../users/users.service.js';
 import { AuthService } from './auth.service.js';
+import type { AuthSessionEntity } from './entities/auth-session.entity.js';
+import type { AuthSessionsService } from './services/auth-sessions.service.js';
 import { PasswordHashService } from './services/password-hash.service.js';
 
 const ACCESS_SECRET = 'a'.repeat(48);
@@ -102,19 +104,101 @@ function createUsersServiceMock(user: UserEntity) {
   };
 }
 
+class InMemoryAuthSessions {
+  private nextId = 0;
+  private readonly sessions = new Map<number, AuthSessionEntity>();
+
+  async create(
+    userId: number,
+    jti: string,
+    expiresAt: Date,
+  ): Promise<AuthSessionEntity> {
+    const session = {
+      id: ++this.nextId,
+      userId,
+      currentJti: jti,
+      expiresAt,
+      revokedAt: null,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    } as AuthSessionEntity;
+    this.sessions.set(session.id, session);
+    return session;
+  }
+
+  async findById(id: number): Promise<AuthSessionEntity | null> {
+    return this.sessions.get(id) ?? null;
+  }
+
+  async rotate(
+    id: number,
+    currentJti: string,
+    nextJti: string,
+    expiresAt: Date,
+  ): Promise<boolean> {
+    const session = this.sessions.get(id);
+    if (
+      !session ||
+      session.revokedAt ||
+      session.expiresAt.getTime() <= Date.now() ||
+      session.currentJti !== currentJti
+    ) {
+      return false;
+    }
+    session.currentJti = nextJti;
+    session.expiresAt = expiresAt;
+    return true;
+  }
+
+  async revoke(id: number): Promise<void> {
+    const session = this.sessions.get(id);
+    if (session && !session.revokedAt) {
+      session.revokedAt = new Date();
+    }
+  }
+
+  async revokeForUser(id: number, userId: number): Promise<void> {
+    const session = this.sessions.get(id);
+    if (session && session.userId === userId && !session.revokedAt) {
+      session.revokedAt = new Date();
+    }
+  }
+
+  async revokeAllForUser(userId: number): Promise<void> {
+    for (const session of this.sessions.values()) {
+      if (session.userId === userId && !session.revokedAt) {
+        session.revokedAt = new Date();
+      }
+    }
+  }
+
+  async isActive(id: number, userId: number): Promise<boolean> {
+    const session = this.sessions.get(id);
+    return Boolean(
+      session &&
+        session.userId === userId &&
+        !session.revokedAt &&
+        session.expiresAt.getTime() > Date.now(),
+    );
+  }
+}
+
 describe('AuthService', () => {
   let user: UserEntity;
   let usersService: ReturnType<typeof createUsersServiceMock>;
+  let sessions: InMemoryAuthSessions;
   let service: AuthService;
 
   beforeEach(async () => {
     user = await createUser();
     usersService = createUsersServiceMock(user);
+    sessions = new InMemoryAuthSessions();
     service = new AuthService(
       usersService,
       new PasswordHashService(),
       new JwtService(),
       createConfigService(),
+      sessions as unknown as AuthSessionsService,
     );
   });
 
@@ -159,6 +243,90 @@ describe('AuthService', () => {
     expect(refreshed.user.username).toBe('admin');
     expect(refreshed.accessToken).toBeTruthy();
     expect(refreshed.refreshToken).toBeTruthy();
+    expect(refreshed.refreshToken).not.toBe(login.refreshToken);
+  });
+
+  it('invalidates the previous refresh token and revokes the session on reuse', async () => {
+    const login = await service.login({
+      username: 'admin',
+      password: 'Password123!',
+    });
+    const refreshed = await service.refresh(login.refreshToken);
+
+    await expect(service.refresh(login.refreshToken)).rejects.toBeInstanceOf(
+      UnauthorizedException,
+    );
+    // Reuse detection revoked the whole session, including the newest token.
+    await expect(
+      service.refresh(refreshed.refreshToken),
+    ).rejects.toBeInstanceOf(UnauthorizedException);
+  });
+
+  it('supports concurrent sessions across multiple browsers', async () => {
+    const browserA = await service.login({
+      username: 'admin',
+      password: 'Password123!',
+    });
+    const browserB = await service.login({
+      username: 'admin',
+      password: 'Password123!',
+    });
+
+    const payloadA = await service.verifyAccessToken(browserA.accessToken);
+    const payloadB = await service.verifyAccessToken(browserB.accessToken);
+    expect(payloadA.sid).not.toBe(payloadB.sid);
+
+    // Logout in browser A must only revoke browser A's session.
+    await service.revokeSessionFromTokens({
+      accessToken: browserA.accessToken,
+      refreshToken: browserA.refreshToken,
+    });
+    expect(await service.isSessionActive(payloadA.sid!, 1)).toBe(false);
+    expect(await service.isSessionActive(payloadB.sid!, 1)).toBe(true);
+
+    await expect(service.refresh(browserA.refreshToken)).rejects.toBeInstanceOf(
+      UnauthorizedException,
+    );
+    const refreshedB = await service.refresh(browserB.refreshToken);
+    expect(refreshedB.refreshToken).not.toBe(browserB.refreshToken);
+    expect(refreshedB.accessToken).toBeTruthy();
+  });
+
+  it('revokes the session when logout tokens are presented', async () => {
+    const login = await service.login({
+      username: 'admin',
+      password: 'Password123!',
+    });
+    const payload = await service.verifyAccessToken(login.accessToken);
+    expect(payload.sid).toBeTypeOf('number');
+    expect(await service.isSessionActive(payload.sid!, 1)).toBe(true);
+
+    await service.revokeSessionFromTokens({
+      accessToken: login.accessToken,
+      refreshToken: login.refreshToken,
+    });
+
+    expect(await service.isSessionActive(payload.sid!, 1)).toBe(false);
+    await expect(service.refresh(login.refreshToken)).rejects.toBeInstanceOf(
+      UnauthorizedException,
+    );
+  });
+
+  it('revokes previous sessions when the password changes', async () => {
+    const login = await service.login({
+      username: 'admin',
+      password: 'Password123!',
+    });
+
+    await service.changePassword(1, {
+      currentPassword: 'Password123!',
+      newPassword: 'NewPassword456!',
+      confirmPassword: 'NewPassword456!',
+    });
+
+    await expect(service.refresh(login.refreshToken)).rejects.toBeInstanceOf(
+      UnauthorizedException,
+    );
   });
 
   it('rejects a refresh token issued before tokenVersion incremented', async () => {

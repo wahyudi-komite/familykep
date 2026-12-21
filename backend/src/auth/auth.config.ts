@@ -1,6 +1,8 @@
 import type { CookieOptions } from 'express';
 import type { ConfigService } from '@nestjs/config';
 
+const REFRESH_COOKIE_PATH = '/api/v1/auth';
+
 export interface AuthRuntimeConfig {
   accessSecret: string;
   refreshSecret: string;
@@ -71,7 +73,8 @@ export function getRefreshTokenCookieOptions(
     httpOnly: true,
     secure: runtime.cookieSecure,
     sameSite: runtime.cookieSameSite,
-    path: '/',
+    // The refresh token is only needed by /api/v1/auth/* endpoints.
+    path: REFRESH_COOKIE_PATH,
     maxAge: parseDurationToMs(runtime.refreshExpiresIn),
   };
 }
@@ -84,5 +87,16 @@ export function getClearCookieOptions(
     secure: runtime.cookieSecure,
     sameSite: runtime.cookieSameSite,
     path: '/',
+  };
+}
+
+export function getClearRefreshCookieOptions(
+  runtime: AuthRuntimeConfig,
+): CookieOptions {
+  return {
+    httpOnly: true,
+    secure: runtime.cookieSecure,
+    sameSite: runtime.cookieSameSite,
+    path: REFRESH_COOKIE_PATH,
   };
 }

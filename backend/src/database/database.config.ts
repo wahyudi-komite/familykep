@@ -1,5 +1,6 @@
 import type { DataSourceOptions } from 'typeorm';
 import { AttendanceScanEntity } from '../attendance/entities/attendance-scan.entity.js';
+import { AuthSessionEntity } from '../auth/entities/auth-session.entity.js';
 import { BatchRundownEntity } from '../batches/entities/batch-rundown.entity.js';
 import { BatchEntity } from '../batches/entities/batch.entity.js';
 import { FamilyInfoPageEntity } from '../family-info/entities/family-info-page.entity.js';
@@ -15,6 +16,7 @@ import { AddUserWaAndFamilyStatus1733000004000 } from './migrations/173300000400
 import { AddBatchDispensasiFiles1733000005000 } from './migrations/1733000005000-AddBatchDispensasiFiles.js';
 import { AddUserChildrenAndAttendance1733000006000 } from './migrations/1733000006000-AddUserChildrenAndAttendance.js';
 import { CreateFamilyInfoPages1733000007000 } from './migrations/1733000007000-CreateFamilyInfoPages.js';
+import { CreateAuthSessions1733000008000 } from './migrations/1733000008000-CreateAuthSessions.js';
 
 export const REGISTERED_ENTITIES = [
   RoleEntity,
@@ -25,6 +27,7 @@ export const REGISTERED_ENTITIES = [
   BatchRundownEntity,
   AttendanceScanEntity,
   FamilyInfoPageEntity,
+  AuthSessionEntity,
 ];
 
 export const REGISTERED_MIGRATIONS = [
@@ -36,6 +39,7 @@ export const REGISTERED_MIGRATIONS = [
   AddBatchDispensasiFiles1733000005000,
   AddUserChildrenAndAttendance1733000006000,
   CreateFamilyInfoPages1733000007000,
+  CreateAuthSessions1733000008000,
 ];
 
 export function buildDatabaseOptions(
