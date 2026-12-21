@@ -426,6 +426,8 @@ export class HomeDashboardStateService {
   readonly userBatchFilter = signal<'all' | 'unassigned' | number>('all');
   readonly userSortKey = signal<UserSortKey>('username');
   readonly userSortDir = signal<'asc' | 'desc'>('asc');
+  readonly userPage = signal<number>(1);
+  readonly userPageSize = signal<number>(10);
   readonly userDrawerOpen = signal<boolean>(false);
   readonly editingUser = signal<PlatformUserSummary | null>(null);
   readonly userError = signal<string | null>(null);
@@ -530,6 +532,42 @@ export class HomeDashboardStateService {
       return (cmp !== 0 ? cmp : a.username.localeCompare(b.username, 'id', { numeric: true })) * sortFactor;
     });
   });
+
+  readonly totalUserPages = computed(() =>
+    Math.max(1, Math.ceil(this.filteredUsers().length / this.userPageSize())),
+  );
+  readonly currentUserPage = computed(() =>
+    Math.min(Math.max(1, this.userPage()), this.totalUserPages()),
+  );
+  readonly paginatedUsers = computed<PlatformUserSummary[]>(() => {
+    const page = this.currentUserPage();
+    const size = this.userPageSize();
+    return this.filteredUsers().slice((page - 1) * size, page * size);
+  });
+  readonly userPageStart = computed(() =>
+    this.filteredUsers().length === 0
+      ? 0
+      : (this.currentUserPage() - 1) * this.userPageSize() + 1,
+  );
+  readonly userPageEnd = computed(() =>
+    Math.min(
+      this.currentUserPage() * this.userPageSize(),
+      this.filteredUsers().length,
+    ),
+  );
+
+  setUserPage(page: number): void {
+    const clamped = Math.min(Math.max(1, page), this.totalUserPages());
+    this.userPage.set(clamped);
+  }
+
+  setUserPageSize(raw: string): void {
+    const parsed = Number(raw);
+    if (Number.isFinite(parsed) && parsed > 0) {
+      this.userPageSize.set(parsed);
+      this.userPage.set(1);
+    }
+  }
 
   setUserBatchFilter(raw: string): void {
     if (raw === 'all' || raw === 'unassigned') {

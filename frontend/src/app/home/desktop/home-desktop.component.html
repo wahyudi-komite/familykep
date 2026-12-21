@@ -1045,7 +1045,7 @@
               </td>
             </tr>
             } @else {
-            @for (item of state.filteredUsers(); track item.id) {
+            @for (item of state.paginatedUsers(); track item.id) {
             <tr class="transition-colors hover:bg-[#F7F8F5]/80">
               <td class="font-mono-tabular px-4 py-3.5 text-xs font-bold text-[#14171A]">
                 {{ item.username }}
@@ -1122,6 +1122,49 @@
           </tbody>
         </table>
       </div>
+
+      @if (state.filteredUsers().length > 0) {
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[#5C636A]">
+        <div class="flex items-center gap-2">
+          <span class="font-mono-tabular">
+            Menampilkan <strong class="text-[#14171A]">{{ state.userPageStart() }}–{{ state.userPageEnd() }}</strong> dari <strong class="text-[#14171A]">{{ state.filteredUsers().length }}</strong> user
+          </span>
+          <select
+            aria-label="Jumlah user per halaman"
+            [value]="'' + state.userPageSize()"
+            (change)="state.setUserPageSize($any($event.target).value)"
+            class="h-8 rounded-lg border border-black/10 bg-[#F7F8F5] px-2 text-xs font-semibold text-[#14171A] outline-none focus:border-[#D91E2A]"
+          >
+            <option value="10">10 / hal</option>
+            <option value="15">15 / hal</option>
+            <option value="25">25 / hal</option>
+            <option value="50">50 / hal</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button
+            type="button"
+            class="inline-flex h-8 items-center rounded-lg border border-black/10 bg-[#F7F8F5] px-3 font-semibold text-[#14171A] transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
+            [disabled]="state.currentUserPage() <= 1"
+            (click)="state.setUserPage(state.currentUserPage() - 1)"
+          >
+            Sebelumnya
+          </button>
+          <span class="font-mono-tabular px-2 font-semibold text-[#14171A]">
+            {{ state.currentUserPage() }} / {{ state.totalUserPages() }}
+          </span>
+          <button
+            type="button"
+            class="inline-flex h-8 items-center rounded-lg border border-black/10 bg-[#F7F8F5] px-3 font-semibold text-[#14171A] transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
+            [disabled]="state.currentUserPage() >= state.totalUserPages()"
+            (click)="state.setUserPage(state.currentUserPage() + 1)"
+          >
+            Berikutnya
+          </button>
+        </div>
+      </div>
+      }
     </section>
     }
     }

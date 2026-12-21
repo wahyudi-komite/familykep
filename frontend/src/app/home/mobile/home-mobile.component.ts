@@ -136,7 +136,7 @@ export class HomeMobileComponent {
   );
 
   readonly userCards = computed<MobileCardItem[]>(() =>
-    this.state.filteredUsers().map((item) => ({
+    this.state.paginatedUsers().map((item) => ({
       id: String(item.id),
       title: `${item.username} · ${item.name.toUpperCase()}`,
       subtitle: [
