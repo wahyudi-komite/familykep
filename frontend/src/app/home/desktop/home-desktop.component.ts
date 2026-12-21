@@ -60,6 +60,50 @@ export class HomeDesktopComponent {
   );
   readonly selectedImportBatchId = signal<number | null>(null);
 
+  async downloadExcelTemplate(): Promise<void> {
+    const xlsxMod = await import('xlsx');
+    const XLSX = xlsxMod.default ?? xlsxMod;
+    const sampleRows = [
+      {
+        'NPK :': '15090',
+        'Nama Karyawan :': 'CONTOH KARYAWAN 1',
+        'No. WA :': '081234567890',
+        'Status Keluarga': 'K02',
+        '1. Nama Lengkap Anak :': 'ANAK PERTAMA',
+        '2. Nama Lengkap Anak :': 'ANAK KEDUA',
+        '1. Usia Anak Karyawan yang akan mengikuti Famili Visit ?': '11 - 15 Tahun',
+        '2. Usia Anak Karyawan yang akan mengikuti Famili Visit ?': '6 - 10 Tahun',
+        'Moda transportasi yang digunakan untuk acara family visit ?': 'Mobil pribadi',
+      },
+      {
+        'NPK :': '24144',
+        'Nama Karyawan :': 'CONTOH KARYAWAN 2',
+        'No. WA :': '085200001111',
+        'Status Keluarga': 'K01',
+        '1. Nama Lengkap Anak :': 'ANAK SATU',
+        '2. Nama Lengkap Anak :': '',
+        '1. Usia Anak Karyawan yang akan mengikuti Famili Visit ?': '1 - 5 Tahun',
+        '2. Usia Anak Karyawan yang akan mengikuti Famili Visit ?': '',
+        'Moda transportasi yang digunakan untuk acara family visit ?': 'Sepeda Motor',
+      },
+    ];
+    const worksheet = XLSX.utils.json_to_sheet(sampleRows);
+    worksheet['!cols'] = [
+      { wch: 12 },
+      { wch: 24 },
+      { wch: 16 },
+      { wch: 16 },
+      { wch: 24 },
+      { wch: 24 },
+      { wch: 22 },
+      { wch: 22 },
+      { wch: 18 },
+    ];
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, 'Template Peserta');
+    XLSX.writeFile(workbook, 'template-import-peserta.xlsx');
+  }
+
   readonly activeNavIndex = computed(() => {
     const id = this.state.activeSection();
     return Math.max(

@@ -230,7 +230,7 @@ export class HomeDashboardStateService {
           id: 'children',
           label: 'Anak Karyawan',
           shortLabel: 'Anak',
-          icon: 'users',
+          icon: 'smile',
         },
       );
 
@@ -347,7 +347,7 @@ export class HomeDashboardStateService {
       id: 'children',
       label: 'Anak Karyawan',
       shortLabel: 'Anak',
-      icon: 'users',
+      icon: 'smile',
     },
   ];
 
