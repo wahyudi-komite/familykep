@@ -930,7 +930,7 @@
 
           <label
             class="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl border border-black/15 bg-[#F7F8F5] px-3 text-xs font-bold text-[#14171A] transition-colors hover:bg-white">
-            <input type="file" accept=".xlsx,.xls" class="sr-only" [disabled]="state.excelImporting()"
+            <input type="file" accept=".xlsx" class="sr-only" [disabled]="state.excelImporting()"
               (change)="state.onExcelFileSelected(selectedImportBatchId(), $event)" />
             <app-icon name="upload" [size]="14" />
             <span>{{ state.excelImporting() ? 'Mengimpor...' : 'Import Excel' }}</span>

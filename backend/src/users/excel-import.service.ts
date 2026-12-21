@@ -2,7 +2,8 @@ import { randomBytes, randomUUID } from 'node:crypto';
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import * as XLSX from 'xlsx';
+import { readSheet } from 'read-excel-file/node';
+import type { SheetData } from 'read-excel-file/node';
 import { isAdultAgeRange } from '../attendance/portion-calculator.js';
 import { PasswordHashService } from '../auth/services/password-hash.service.js';
 import { BatchEntity } from '../batches/entities/batch.entity.js';
@@ -49,20 +50,15 @@ export function normalizeWhatsappNumber(raw: unknown): string | null {
   return digits;
 }
 
-export function parseParticipantExcelBuffer(
+export async function parseParticipantExcelBuffer(
   buffer: Buffer,
-): ParsedExcelParticipant[] {
-  const workbook = XLSX.read(buffer, { type: 'buffer' });
-  const firstSheetName = workbook.SheetNames[0];
-  if (!firstSheetName) {
-    throw new BadRequestException('File Excel tidak memiliki sheet.');
+): Promise<ParsedExcelParticipant[]> {
+  let rows: SheetData;
+  try {
+    rows = await readSheet(buffer);
+  } catch {
+    throw new BadRequestException('File Excel tidak valid atau rusak.');
   }
-
-  const sheet = workbook.Sheets[firstSheetName];
-  const rows = XLSX.utils.sheet_to_json<unknown[]>(sheet, {
-    header: 1,
-    defval: '',
-  });
 
   if (rows.length < 2) {
     throw new BadRequestException('File Excel kosong atau tidak memiliki data.');
@@ -189,7 +185,7 @@ export class ExcelImportService {
     buffer: Buffer,
     batchId?: number,
   ): Promise<ExcelImportResult> {
-    const participants = parseParticipantExcelBuffer(buffer);
+    const participants = await parseParticipantExcelBuffer(buffer);
     if (participants.length === 0) {
       throw new BadRequestException('Tidak ada baris peserta yang valid.');
     }

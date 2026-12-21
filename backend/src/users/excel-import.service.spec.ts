@@ -1,5 +1,6 @@
+import { BadRequestException } from '@nestjs/common';
 import { describe, expect, it } from 'vitest';
-import * as XLSX from 'xlsx';
+import writeXlsxFile from 'write-excel-file/node';
 import {
   normalizeWhatsappNumber,
   parseParticipantExcelBuffer,
@@ -12,7 +13,26 @@ describe('excel-import.service', () => {
     expect(normalizeWhatsappNumber('08123456789')).toBe('08123456789');
   });
 
-  it('parses branching MS-Forms child name and age columns with fallback names', () => {
+  it('rejects corrupt or non-xlsx buffers as bad requests', async () => {
+    await expect(
+      parseParticipantExcelBuffer(Buffer.from('not an xlsx file')),
+    ).rejects.toBeInstanceOf(BadRequestException);
+    await expect(
+      parseParticipantExcelBuffer(Buffer.alloc(0)),
+    ).rejects.toBeInstanceOf(BadRequestException);
+  });
+
+  it('rejects workbooks without data rows', async () => {
+    const buffer = await writeXlsxFile([['NPK :', 'Nama Karyawan :']], {
+      sheet: 'Kosong',
+    }).toBuffer();
+
+    await expect(parseParticipantExcelBuffer(buffer)).rejects.toBeInstanceOf(
+      BadRequestException,
+    );
+  });
+
+  it('parses branching MS-Forms child name and age columns with fallback names', async () => {
     const headers = [
       'ID',
       'NPK :',
@@ -61,12 +81,12 @@ describe('excel-import.service', () => {
       'Sepeda Motor',
     ];
 
-    const sheet = XLSX.utils.aoa_to_sheet([headers, rowWithNames, rowWithoutNames]);
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, sheet, 'Fix Shift A');
-    const buffer = XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' }) as Buffer;
+    const buffer = await writeXlsxFile(
+      [headers, rowWithNames, rowWithoutNames],
+      { sheet: 'Fix Shift A' },
+    ).toBuffer();
 
-    const parsed = parseParticipantExcelBuffer(buffer);
+    const parsed = await parseParticipantExcelBuffer(buffer);
     expect(parsed).toHaveLength(2);
 
     expect(parsed[0].username).toBe('15528');
