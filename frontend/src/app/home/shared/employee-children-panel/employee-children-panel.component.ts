@@ -400,38 +400,34 @@ export class EmployeeChildrenPanelComponent {
 
     this.exporting.set(true);
     try {
-      const xlsxMod = await import('xlsx');
-      const XLSX = xlsxMod.default ?? xlsxMod;
-
-      const sheetData = rows.map((r, i) => ({
-        No: i + 1,
-        'Nama Anak': r.childName,
-        'Anak Ke': r.childOrder,
-        'Range Umur': r.ageRange,
-        'Kategori Porsi': r.isAdultPortion
+      const { default: writeXlsxFile } = await import('write-excel-file/browser');
+      const headerRow = [
+        'No',
+        'Nama Anak',
+        'Anak Ke',
+        'Range Umur',
+        'Kategori Porsi',
+        'NPK Karyawan',
+        'Nama Karyawan',
+        'Batch',
+      ];
+      const dataRows = rows.map((r, i) => [
+        i + 1,
+        r.childName,
+        r.childOrder,
+        r.ageRange,
+        r.isAdultPortion
           ? 'Porsi Dewasa (>10 thn)'
           : 'Paket Anak (<=10 thn)',
-        'NPK Karyawan': r.parentUsername,
-        'Nama Karyawan': r.parentName,
-        Batch: r.batchCode ?? '-',
-      }));
-
-      const worksheet = XLSX.utils.json_to_sheet(sheetData);
-      worksheet['!cols'] = [
-        { wch: 5 },
-        { wch: 28 },
-        { wch: 9 },
-        { wch: 20 },
-        { wch: 24 },
-        { wch: 14 },
-        { wch: 26 },
-        { wch: 14 },
-      ];
-
-      const workbook = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(workbook, worksheet, 'Anak Karyawan');
-      XLSX.writeFile(
-        workbook,
+        r.parentUsername,
+        r.parentName,
+        r.batchCode ?? '-',
+      ]);
+      const columnWidths = [5, 28, 9, 20, 24, 14, 26, 14];
+      await writeXlsxFile([headerRow, ...dataRows], {
+        sheet: 'Anak Karyawan',
+        columns: columnWidths.map((width) => ({ width })),
+      }).toFile(
         `anak-karyawan-${new Date().toISOString().slice(0, 10)}.xlsx`,
       );
     } finally {
