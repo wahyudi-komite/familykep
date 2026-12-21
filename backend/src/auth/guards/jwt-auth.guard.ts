@@ -52,6 +52,13 @@ export class JwtAuthGuard implements CanActivate {
       throw new UnauthorizedException('Account is inactive or no longer exists');
     }
 
+    if (
+      typeof payload.sid !== 'number' ||
+      !(await this.authService.isSessionActive(payload.sid, user.id))
+    ) {
+      throw new UnauthorizedException('Session has expired or been revoked');
+    }
+
     request.user = this.usersService.toAuthenticatedUser(user);
     return true;
   }
