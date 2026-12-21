@@ -425,6 +425,30 @@
       } @else {
       <app-mobile-card-list [items]="userCards()" emptyMessage="Tidak ada user yang cocok dengan filter."
         (actionClicked)="onUserCardAction($event)" />
+      @if (state.filteredUsers().length > 0) {
+      <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-black/10 bg-white px-3 py-2.5 text-xs text-[#5C636A]">
+        <span class="font-mono-tabular">
+          {{ state.userPageStart() }}–{{ state.userPageEnd() }} / {{ state.filteredUsers().length }}
+        </span>
+        <div class="flex items-center gap-1.5">
+          <button type="button"
+            class="inline-flex h-8 items-center rounded-lg border border-black/10 bg-[#F7F8F5] px-2.5 font-semibold text-[#14171A] disabled:opacity-40"
+            [disabled]="state.currentUserPage() <= 1"
+            (click)="state.setUserPage(state.currentUserPage() - 1)">
+            Prev
+          </button>
+          <span class="font-mono-tabular px-1.5 font-semibold text-[#14171A]">
+            {{ state.currentUserPage() }}/{{ state.totalUserPages() }}
+          </span>
+          <button type="button"
+            class="inline-flex h-8 items-center rounded-lg border border-black/10 bg-[#F7F8F5] px-2.5 font-semibold text-[#14171A] disabled:opacity-40"
+            [disabled]="state.currentUserPage() >= state.totalUserPages()"
+            (click)="state.setUserPage(state.currentUserPage() + 1)">
+            Next
+          </button>
+        </div>
+      </div>
+      }
       }
     </section>
     }
