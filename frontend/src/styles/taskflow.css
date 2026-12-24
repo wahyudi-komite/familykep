@@ -1,0 +1,1302 @@
+/* ===== TASKFLOW — recreated from wahyudi-komite.github.io/todo-list ===== */
+/* Every selector is scoped under .taskflow-root so it cannot leak into the rest of the app. */
+
+.taskflow-root {
+  --bg-primary: #0f0f1a;
+  --bg-secondary: #1a1a2e;
+  --bg-card: rgba(30, 30, 55, 0.95);
+  --bg-card-hover: rgba(40, 40, 70, 0.98);
+  --bg-input: rgba(255, 255, 255, 0.06);
+  --text-primary: #e8e8f0;
+  --text-secondary: #9898b0;
+  --text-muted: #5a5a78;
+  --accent: #7c5cfc;
+  --accent-light: #a78bfa;
+  --accent-glow: rgba(124, 92, 252, 0.3);
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --border: rgba(255, 255, 255, 0.08);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color-scheme: dark;
+}
+
+.taskflow-root *,
+.taskflow-root *::before,
+.taskflow-root *::after {
+  box-sizing: border-box;
+}
+
+.taskflow-root :where(h1, h2, p, ul, li, form) {
+  margin: 0;
+  padding: 0;
+}
+
+body:has(.taskflow-root) {
+  background-color: #0f0f1a;
+}
+
+body:has(.taskflow-root.light-mode) {
+  background-color: #f4f7fb;
+}
+
+/* ===== ANIMATED BACKGROUND ===== */
+.taskflow-root .bg-gradient {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(135deg, #0f0f1a 0%, #1a1033 40%, #0f1a2e 70%, #0f0f1a 100%);
+}
+
+.taskflow-root .bg-orbs {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.taskflow-root .orb {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.25;
+  animation: tf-float 18s ease-in-out infinite;
+}
+
+.taskflow-root .orb-1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, #7c5cfc 0%, transparent 60%);
+  top: -10%;
+  left: -10%;
+}
+
+.taskflow-root .orb-2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, #ec4899 0%, transparent 60%);
+  bottom: -10%;
+  right: -10%;
+  animation-delay: -7s;
+}
+
+.taskflow-root .orb-3 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #06b6d4 0%, transparent 60%);
+  top: 50%;
+  left: 50%;
+  animation-delay: -14s;
+}
+
+@keyframes tf-float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -40px) scale(1.05);
+  }
+  66% {
+    transform: translate(-20px, 30px) scale(0.95);
+  }
+}
+
+/* ===== FLOATING ICONS ===== */
+.taskflow-root .bg-floating-icons {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.taskflow-root .floating-icon {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.12;
+  animation: tf-floatIcon 14s ease-in-out infinite;
+}
+
+.taskflow-root .icon-1 {
+  top: 15%;
+  left: 10%;
+  animation-delay: 0s;
+  font-size: 3rem;
+}
+
+.taskflow-root .icon-2 {
+  top: 75%;
+  left: 15%;
+  animation-delay: -3s;
+}
+
+.taskflow-root .icon-3 {
+  top: 20%;
+  right: 12%;
+  animation-delay: -6s;
+  font-size: 2.5rem;
+}
+
+.taskflow-root .icon-4 {
+  top: 80%;
+  right: 20%;
+  animation-delay: -9s;
+}
+
+.taskflow-root .icon-5 {
+  top: 40%;
+  left: 5%;
+  animation-delay: -12s;
+  font-size: 1.5rem;
+}
+
+@keyframes tf-floatIcon {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(8deg);
+  }
+}
+
+/* ===== LOGIN SCREEN ===== */
+.taskflow-root .login-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.taskflow-root .login-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 48px 40px;
+  text-align: center;
+  max-width: 420px;
+  width: 100%;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.1),
+    0 20px 60px rgba(0, 0, 0, 0.4);
+  animation: tf-loginIn 0.5s ease;
+}
+
+@keyframes tf-loginIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.taskflow-root .login-logo {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.taskflow-root .login-title {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, var(--accent-light), #c4b5fd, var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.taskflow-root .login-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+
+.taskflow-root #login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.taskflow-root #login-username {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-family: inherit;
+  text-align: center;
+  outline: none;
+  transition: var(--transition);
+}
+
+.taskflow-root #login-username:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.taskflow-root #login-username::placeholder {
+  color: var(--text-muted);
+}
+
+.taskflow-root .btn-login {
+  background: linear-gradient(135deg, var(--accent), #6366f1);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.taskflow-root .btn-login:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--accent-glow);
+}
+
+.taskflow-root .btn-login:active {
+  transform: scale(0.98);
+}
+
+.taskflow-root .btn-login:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.taskflow-root .login-hint {
+  margin-top: 20px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  padding: 10px 14px;
+  background: rgba(124, 92, 252, 0.06);
+  border-radius: 8px;
+  border: 1px solid rgba(124, 92, 252, 0.1);
+}
+
+/* ===== LAYOUT ===== */
+.taskflow-root .app-container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== HEADER ===== */
+.taskflow-root .app-header {
+  margin-bottom: 24px;
+}
+
+.taskflow-root .header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.taskflow-root .logo-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.taskflow-root .logo-icon {
+  font-size: 28px;
+}
+
+.taskflow-root .app-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent-light), #c4b5fd, var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.taskflow-root .header-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.taskflow-root .user-badge {
+  font-size: 0.72rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(124, 92, 252, 0.12);
+  color: var(--accent-light);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.taskflow-root .btn-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  font-size: 14px;
+}
+
+.taskflow-root .btn-icon:hover {
+  background: var(--bg-card-hover);
+  color: var(--accent-light);
+  transform: translateY(-2px);
+}
+
+.taskflow-root .btn-logout:hover {
+  color: var(--danger);
+}
+
+/* ===== STATS ===== */
+.taskflow-root .stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.taskflow-root .stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px 12px;
+  text-align: center;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+  transition: var(--transition);
+}
+
+.taskflow-root .stat-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(124, 92, 252, 0.2);
+}
+
+.taskflow-root .stat-number {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-light);
+}
+
+.taskflow-root .stat-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.taskflow-root .stat-progress .stat-number {
+  color: var(--warning);
+}
+
+.taskflow-root .stat-progress:hover {
+  border-color: rgba(251, 191, 36, 0.3);
+}
+
+.taskflow-root .stat-done .stat-number {
+  color: var(--success);
+}
+
+.taskflow-root .stat-done:hover {
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+/* ===== ADD TASK ===== */
+.taskflow-root .add-task-section {
+  margin-bottom: 20px;
+}
+
+.taskflow-root .add-task-form {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+  transition: var(--transition);
+}
+
+.taskflow-root .add-task-form:focus-within {
+  border-color: rgba(124, 92, 252, 0.4);
+  box-shadow: 0 0 30px var(--accent-glow);
+}
+
+.taskflow-root .input-row {
+  display: flex;
+  gap: 10px;
+}
+
+.taskflow-root .main-input {
+  flex: 1;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: var(--transition);
+  outline: none;
+}
+
+.taskflow-root .main-input:focus {
+  border-color: var(--accent);
+}
+
+.taskflow-root .main-input::placeholder {
+  color: var(--text-muted);
+}
+
+.taskflow-root .secondary-row {
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.taskflow-root .secondary-row select,
+.taskflow-root .secondary-row input[type='date'] {
+  flex: 1;
+  min-width: 110px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.taskflow-root .secondary-row select:focus,
+.taskflow-root .secondary-row input[type='date']:focus {
+  border-color: var(--accent);
+}
+
+.taskflow-root .secondary-row select option {
+  background: var(--bg-secondary);
+}
+
+.taskflow-root .btn-add {
+  background: linear-gradient(135deg, var(--accent), #6366f1);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 8px 20px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.taskflow-root .btn-add:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--accent-glow);
+}
+
+.taskflow-root .btn-add:active {
+  transform: scale(0.97);
+}
+
+/* ===== FILTER ===== */
+.taskflow-root .filter-section {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.taskflow-root .search-input {
+  flex: 1;
+  min-width: 160px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-family: inherit;
+  outline: none;
+  transition: var(--transition);
+}
+
+.taskflow-root .search-input:focus {
+  border-color: var(--accent);
+}
+
+.taskflow-root .search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.taskflow-root .filter-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+  border: 1px solid var(--border);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.taskflow-root .filter-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.taskflow-root .filter-tab {
+  padding: 6px 14px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  font-family: inherit;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.taskflow-root .filter-tab:hover {
+  color: var(--text-secondary);
+}
+
+.taskflow-root .filter-tab.active {
+  background: var(--accent);
+  color: white;
+}
+
+/* ===== LOADING ===== */
+.taskflow-root .loading-spinner {
+  display: none;
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.taskflow-root .loading-spinner.visible {
+  display: block;
+}
+
+.taskflow-root .spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: tf-spin 0.8s linear infinite;
+  margin: 0 auto 12px;
+}
+
+@keyframes tf-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== TASK LIST ===== */
+.taskflow-root .task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.taskflow-root .task-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+  transition: var(--transition);
+  animation: tf-slideIn 0.3s ease;
+}
+
+.taskflow-root .task-main-row {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  align-items: center;
+}
+
+.taskflow-root .task-item:hover {
+  background: var(--bg-card-hover);
+  transform: translateX(4px);
+}
+
+.taskflow-root .task-item.completed .task-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.taskflow-root .task-item.progress {
+  border-left: 3px solid var(--warning);
+}
+
+.taskflow-root .task-item.removing {
+  animation: tf-slideOut 0.3s ease forwards;
+}
+
+@keyframes tf-slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tf-slideOut {
+  to {
+    opacity: 0;
+    transform: translateX(40px);
+    height: 0;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+  }
+}
+
+.taskflow-root .task-checkbox {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--text-muted);
+  background: transparent;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  padding: 0;
+  line-height: 1;
+}
+
+.taskflow-root .task-checkbox:hover {
+  border-color: var(--accent-light);
+}
+
+.taskflow-root .task-item.progress .task-checkbox {
+  background: var(--warning);
+  border-color: var(--warning);
+  color: #1a1a2e;
+}
+
+.taskflow-root .task-item.completed .task-checkbox {
+  background: var(--success);
+  border-color: var(--success);
+  color: white;
+}
+
+.taskflow-root .task-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.taskflow-root .task-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: var(--transition);
+  word-break: break-word;
+}
+
+.taskflow-root .task-meta {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.taskflow-root .task-tag {
+  font-size: 0.65rem;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.taskflow-root .tag-priority-high {
+  background: rgba(248, 113, 113, 0.15);
+  color: var(--danger);
+}
+
+.taskflow-root .tag-priority-medium {
+  background: rgba(251, 191, 36, 0.15);
+  color: var(--warning);
+}
+
+.taskflow-root .tag-priority-low {
+  background: rgba(52, 211, 153, 0.15);
+  color: var(--success);
+}
+
+.taskflow-root .tag-category {
+  background: rgba(124, 92, 252, 0.12);
+  color: var(--accent-light);
+}
+
+.taskflow-root .tag-date {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+}
+
+.taskflow-root .tag-overdue {
+  background: rgba(248, 113, 113, 0.2);
+  color: var(--danger);
+}
+
+.taskflow-root .tag-status-active {
+  background: rgba(124, 92, 252, 0.12);
+  color: var(--accent-light);
+}
+
+.taskflow-root .tag-status-progress {
+  background: rgba(251, 191, 36, 0.18);
+  color: var(--warning);
+}
+
+.taskflow-root .tag-status-completed {
+  background: rgba(52, 211, 153, 0.15);
+  color: var(--success);
+}
+
+.taskflow-root .task-actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.taskflow-root .task-item:hover .task-actions {
+  opacity: 1;
+}
+
+.taskflow-root .sortable-ghost,
+.taskflow-root .task-item.dragging {
+  opacity: 0.4;
+  background: var(--bg-card-hover);
+  border: 1px dashed var(--accent);
+}
+
+.taskflow-root .task-item.drop-before::before,
+.taskflow-root .task-item.drop-after::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+  pointer-events: none;
+}
+
+.taskflow-root .task-item.drop-before::before {
+  top: -5px;
+}
+
+.taskflow-root .task-item.drop-after::after {
+  bottom: -5px;
+}
+
+.taskflow-root .btn-task {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: var(--bg-input);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: var(--transition);
+}
+
+.taskflow-root .btn-task:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.taskflow-root .btn-task.btn-delete:hover {
+  color: var(--danger);
+  background: rgba(248, 113, 113, 0.1);
+}
+
+.taskflow-root .subtask-title.done {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.taskflow-root .subtask-input-wrapper .main-input {
+  min-width: 0;
+}
+
+/* Empty & Bulk */
+.taskflow-root .empty-state {
+  text-align: center;
+  padding: 48px 20px;
+  display: none;
+}
+
+.taskflow-root .empty-state.visible {
+  display: block;
+  animation: tf-fadeIn 0.4s ease;
+}
+
+.taskflow-root .empty-title {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.taskflow-root .empty-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+@keyframes tf-fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.taskflow-root .bulk-actions {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.taskflow-root .btn-bulk {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 8px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transition);
+  display: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.taskflow-root .btn-bulk.visible {
+  display: inline-flex;
+}
+
+.taskflow-root .btn-bulk:hover {
+  color: var(--danger);
+  border-color: rgba(248, 113, 113, 0.3);
+  background: rgba(248, 113, 113, 0.05);
+}
+
+/* ===== MODAL ===== */
+.taskflow-root .modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.taskflow-root .modal-overlay.active {
+  display: flex;
+  animation: tf-fadeIn 0.2s ease;
+}
+
+.taskflow-root .modal {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 780px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  box-shadow: var(--shadow);
+  animation: tf-modalIn 0.3s ease;
+}
+
+@keyframes tf-modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.taskflow-root .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.taskflow-root .modal-header h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.taskflow-root .btn-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: var(--bg-input);
+  color: var(--text-muted);
+  font-size: 20px;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.taskflow-root .btn-modal-close:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.taskflow-root .modal-body {
+  padding: 24px;
+}
+
+.taskflow-root .form-group {
+  margin-bottom: 16px;
+}
+
+.taskflow-root .form-group label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.taskflow-root .form-group input,
+.taskflow-root .form-group select,
+.taskflow-root .form-group textarea {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-family: inherit;
+  outline: none;
+  transition: var(--transition);
+  resize: vertical;
+}
+
+.taskflow-root .form-group input:focus,
+.taskflow-root .form-group select:focus,
+.taskflow-root .form-group textarea:focus {
+  border-color: var(--accent);
+}
+
+.taskflow-root .form-group select option {
+  background: var(--bg-secondary);
+}
+
+.taskflow-root .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.taskflow-root .modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.taskflow-root .btn-secondary {
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.taskflow-root .btn-secondary:hover {
+  background: var(--bg-input);
+  color: var(--text-primary);
+}
+
+.taskflow-root .btn-primary {
+  padding: 10px 24px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: linear-gradient(135deg, var(--accent), #6366f1);
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.taskflow-root .btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px var(--accent-glow);
+}
+
+/* ===== TOAST ===== */
+.taskflow-root .toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.taskflow-root .toast {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 20px;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  box-shadow: var(--shadow);
+  animation: tf-toastIn 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.taskflow-root .toast.removing {
+  animation: tf-toastOut 0.3s ease forwards;
+}
+
+.taskflow-root .toast-success {
+  border-left: 3px solid var(--success);
+}
+
+.taskflow-root .toast-error {
+  border-left: 3px solid var(--danger);
+}
+
+.taskflow-root .toast-info {
+  border-left: 3px solid var(--accent);
+}
+
+@keyframes tf-toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes tf-toastOut {
+  to {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .taskflow-root .stats-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .taskflow-root .secondary-row {
+    flex-direction: column;
+  }
+
+  .taskflow-root .secondary-row select,
+  .taskflow-root .secondary-row input[type='date'] {
+    min-width: unset;
+  }
+
+  .taskflow-root .filter-section {
+    flex-direction: column;
+  }
+
+  .taskflow-root .task-actions {
+    opacity: 1;
+  }
+
+  .taskflow-root .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .taskflow-root .login-card {
+    padding: 36px 24px;
+  }
+
+  .taskflow-root .header-content {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .taskflow-root .header-actions {
+    gap: 4px;
+    margin-left: auto;
+  }
+
+  .taskflow-root .modal-overlay {
+    padding: 12px;
+  }
+
+  .taskflow-root .modal-body {
+    padding: 18px 16px;
+  }
+
+  .taskflow-root .modal-header {
+    padding: 16px;
+  }
+
+  .taskflow-root .btn-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+}
+
+/* ===== LIGHT MODE ===== */
+.taskflow-root.light-mode {
+  --bg-primary: #f4f7fb;
+  --bg-secondary: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --bg-card-hover: rgba(255, 255, 255, 1);
+  --bg-input: rgba(0, 0, 0, 0.05);
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --border: rgba(0, 0, 0, 0.1);
+  --accent: #4f46e5;
+  --accent-light: #6366f1;
+  --accent-glow: rgba(79, 70, 229, 0.2);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+
+  color-scheme: light;
+}
+
+.taskflow-root.light-mode .bg-gradient {
+  background: linear-gradient(135deg, #f4f7fb 0%, #e2e8f0 40%, #cbd5e1 70%, #f4f7fb 100%);
+}
+
+.taskflow-root.light-mode .login-card,
+.taskflow-root.light-mode .add-task-form,
+.taskflow-root.light-mode .stat-card,
+.taskflow-root.light-mode .task-item {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.taskflow-root.light-mode .btn-task:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.taskflow-root.light-mode .btn-task.btn-delete:hover {
+  background: rgba(248, 113, 113, 0.1);
+}
+
+.taskflow-root.light-mode .secondary-row select option,
+.taskflow-root.light-mode .form-group select option {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.taskflow-root.light-mode .btn-icon:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--accent);
+}
+
+.taskflow-root.light-mode .task-item.progress .task-checkbox {
+  color: #fff;
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  .taskflow-root .orb,
+  .taskflow-root .floating-icon,
+  .taskflow-root .login-card,
+  .taskflow-root .task-item,
+  .taskflow-root .modal,
+  .taskflow-root .modal-overlay.active,
+  .taskflow-root .toast,
+  .taskflow-root .empty-state.visible {
+    animation: none !important;
+  }
+
+  .taskflow-root * {
+    scroll-behavior: auto !important;
+  }
+}

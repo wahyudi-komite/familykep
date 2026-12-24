@@ -35,6 +35,13 @@ export const routes: Routes = [
       import('./home/home.component').then((m) => m.HomeComponent),
   },
   {
+    path: 'todo-list',
+    loadComponent: () =>
+      import('./todo-list/todo-list.component').then(
+        (m) => m.TodoListComponent,
+      ),
+  },
+  {
     path: '**',
     redirectTo: '',
   },

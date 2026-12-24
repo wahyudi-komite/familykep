@@ -1,0 +1,782 @@
+<div class="taskflow-root" [class.light-mode]="theme() === 'light'">
+  <div class="bg-gradient"></div>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="bg-floating-icons">
+    <div class="floating-icon icon-1">✨</div>
+    <div class="floating-icon icon-2">🎯</div>
+    <div class="floating-icon icon-3">🚀</div>
+    <div class="floating-icon icon-4">💡</div>
+    <div class="floating-icon icon-5">📝</div>
+  </div>
+
+  <!-- LOGIN SCREEN -->
+  @if (!isLoggedIn()) {
+    <div class="login-screen" id="login-screen">
+      <div class="login-card">
+        <div class="login-logo">✅</div>
+        <h1 class="login-title">Taskflow</h1>
+        <p class="login-subtitle">
+          Masukkan username Anda untuk mengakses tugas dari perangkat manapun
+        </p>
+        <form id="login-form" (submit)="onLoginSubmit($event)">
+          <input
+            type="text"
+            id="login-username"
+            placeholder="Username Anda..."
+            autocomplete="off"
+            required
+            minlength="3"
+            maxlength="30"
+            [value]="loginName()"
+            (input)="loginName.set($any($event.target).value)"
+          />
+          <button type="submit" class="btn-login" id="btn-login">Masuk</button>
+        </form>
+        <p class="login-hint">
+          💡 Gunakan username yang sama di semua perangkat untuk sinkronisasi data
+        </p>
+      </div>
+    </div>
+  }
+
+  <!-- MAIN APP -->
+  @if (isLoggedIn()) {
+    <div class="app-container" id="app-container">
+      <header class="app-header">
+        <div class="header-content">
+          <div class="logo-section">
+            <div class="logo-icon">✅</div>
+            <h1 class="app-title">Taskflow</h1>
+          </div>
+          <div class="header-actions">
+            <button
+              type="button"
+              class="btn-icon"
+              id="btn-theme"
+              title="Toggle Theme"
+              (click)="toggleTheme()"
+            >
+              {{ theme() === 'light' ? '🌙' : '☀️' }}
+            </button>
+            <button
+              type="button"
+              class="btn-icon"
+              id="btn-users"
+              title="Daftar User"
+              (click)="openUsersModal()"
+            >
+              👥
+            </button>
+            <span class="user-badge" id="user-badge">👤 {{ username() }}</span>
+            <button
+              type="button"
+              class="btn-icon"
+              id="btn-export"
+              title="Export JSON"
+              (click)="exportJSON()"
+            >
+              ⬇️
+            </button>
+            <button
+              type="button"
+              class="btn-icon"
+              id="btn-import"
+              title="Import JSON"
+              (click)="importFile.click()"
+            >
+              ⬆️
+            </button>
+            <input
+              #importFile
+              type="file"
+              id="import-file"
+              accept=".json"
+              hidden
+              (change)="importJSON($event)"
+            />
+            <button
+              type="button"
+              class="btn-icon btn-logout"
+              id="btn-logout"
+              title="Logout"
+              (click)="logout()"
+            >
+              🚪
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <section class="stats-bar">
+        <div class="stat-card">
+          <span class="stat-number" id="stat-total">{{ stats().total }}</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="stat-active">{{ stats().active }}</span>
+          <span class="stat-label">Aktif</span>
+        </div>
+        <div class="stat-card stat-progress">
+          <span class="stat-number" id="stat-progress">{{ stats().progress }}</span>
+          <span class="stat-label">Proses</span>
+        </div>
+        <div class="stat-card stat-done">
+          <span class="stat-number" id="stat-completed">{{ stats().completed }}</span>
+          <span class="stat-label">Selesai</span>
+        </div>
+      </section>
+
+      <section class="add-task-section">
+        <form class="add-task-form" id="add-task-form" (submit)="addTask($event)">
+          <div class="input-row">
+            <input
+              #taskInput
+              type="text"
+              id="task-input"
+              class="main-input"
+              placeholder="Apa yang ingin Anda kerjakan?"
+              autocomplete="off"
+              required
+              [value]="newTitle()"
+              (input)="newTitle.set($any($event.target).value)"
+            />
+          </div>
+          <div class="input-row secondary-row">
+            <select
+              id="task-priority"
+              (change)="newPriority.set($any($event.target).value)"
+            >
+              <option value="low" [selected]="newPriority() === 'low'">🟢 Rendah</option>
+              <option value="medium" [selected]="newPriority() === 'medium'">🟡 Sedang</option>
+              <option value="high" [selected]="newPriority() === 'high'">🔴 Tinggi</option>
+            </select>
+            <select
+              id="task-category"
+              (change)="newCategory.set($any($event.target).value)"
+            >
+              <option value="personal" [selected]="newCategory() === 'personal'">👤 Personal</option>
+              <option value="work" [selected]="newCategory() === 'work'">💼 Kerja</option>
+              <option value="spadm" [selected]="newCategory() === 'spadm'">🏢 SPADM</option>
+              <option value="study" [selected]="newCategory() === 'study'">📚 Belajar</option>
+              <option value="health" [selected]="newCategory() === 'health'">💪 Kesehatan</option>
+              <option value="finance" [selected]="newCategory() === 'finance'">💰 Keuangan</option>
+              <option value="other" [selected]="newCategory() === 'other'">📌 Lainnya</option>
+            </select>
+            <input
+              type="date"
+              id="task-date"
+              [value]="taskDate()"
+              (change)="taskDate.set($any($event.target).value)"
+            />
+            <label
+              style="
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                color: var(--text-muted);
+                font-size: 0.8rem;
+                cursor: pointer;
+              "
+            >
+              <input
+                type="checkbox"
+                id="has-subtasks"
+                [checked]="addHasSubtasks()"
+                (change)="onAddHasSubtasksChange($event)"
+              />
+              +Sub-task
+            </label>
+            <label
+              style="
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                color: var(--text-muted);
+                font-size: 0.8rem;
+                cursor: pointer;
+                margin-left: 4px;
+              "
+            >
+              <input
+                type="checkbox"
+                id="has-daily"
+                [checked]="addHasDaily()"
+                (change)="addHasDaily.set($any($event.target).checked)"
+              />
+              🔄 Daily
+            </label>
+            <button type="submit" class="btn-add" id="btn-add-task">+ Tambah</button>
+          </div>
+          @if (addHasSubtasks()) {
+            <div
+              id="subtasks-container"
+              style="
+                display: block;
+                margin-top: 12px;
+                background: var(--bg-input);
+                padding: 12px;
+                border-radius: var(--radius-sm);
+                border: 1px dashed var(--border);
+              "
+            >
+              <p
+                style="
+                  font-size: 0.75rem;
+                  color: var(--text-secondary);
+                  margin-bottom: 8px;
+                "
+              >
+                Daftar Sub-task:
+              </p>
+              <div
+                id="subtasks-list"
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: 8px;
+                  margin-bottom: 10px;
+                "
+              >
+                @for (sub of addSubtasks(); track $index) {
+                  <div class="subtask-input-wrapper" style="display: flex; gap: 8px">
+                    <input
+                      type="text"
+                      class="subtask-input main-input"
+                      placeholder="Nama sub-task..."
+                      style="padding: 8px 12px; font-size: 0.85rem"
+                      [value]="sub.title"
+                      (input)="updateAddSubtaskTitle($index, $any($event.target).value)"
+                    />
+                    <button
+                      type="button"
+                      class="btn-icon btn-remove-subtask"
+                      style="width: 34px; height: 34px; flex-shrink: 0; color: var(--danger)"
+                      (click)="removeAddSubtask($index)"
+                    >
+                      &times;
+                    </button>
+                  </div>
+                }
+              </div>
+              <button
+                type="button"
+                id="btn-add-subtask"
+                class="btn-secondary"
+                style="font-size: 0.75rem; padding: 6px 12px"
+                (click)="addAddSubtaskRow()"
+              >
+                + Tambah Item
+              </button>
+            </div>
+          }
+        </form>
+      </section>
+
+      <section class="filter-section">
+        <input
+          type="text"
+          id="search-input"
+          class="search-input"
+          placeholder="🔍 Cari tugas..."
+          autocomplete="off"
+          [value]="searchQuery()"
+          (input)="searchQuery.set($any($event.target).value.toLowerCase())"
+        />
+        <input
+          type="date"
+          id="filter-date"
+          class="search-input"
+          style="max-width: 150px"
+          title="Filter task selesai per tanggal"
+          [value]="filterDate()"
+          (change)="onFilterDateChange($event)"
+        />
+        <div class="filter-tabs" id="filter-tabs">
+          @for (tab of filterTabs; track tab.value) {
+            <button
+              type="button"
+              class="filter-tab"
+              [class.active]="currentFilter() === tab.value"
+              [attr.data-filter]="tab.value"
+              (click)="setFilter(tab.value)"
+            >
+              {{ tab.label }}
+            </button>
+          }
+        </div>
+      </section>
+
+      <section class="task-list-section">
+        <ul class="task-list" id="task-list">
+          @for (view of taskViews(); track view.task.id) {
+            <li
+              class="task-item"
+              [class.completed]="view.task.status === 'completed'"
+              [class.progress]="view.task.status === 'progress'"
+              [class.removing]="removingIds().has(view.task.id)"
+              [class.dragging]="draggedId() === view.task.id"
+              [class.drop-before]="
+                dropIndicator()?.id === view.task.id &&
+                dropIndicator()?.position === 'before'
+              "
+              [class.drop-after]="
+                dropIndicator()?.id === view.task.id &&
+                dropIndicator()?.position === 'after'
+              "
+              [attr.data-id]="view.task.id"
+              draggable="true"
+              (dragstart)="onDragStart($event, view.task)"
+              (dragover)="onDragOver($event, view.task)"
+              (drop)="onDrop($event, view.task)"
+              (dragend)="onDragEnd()"
+            >
+              <div class="task-main-row">
+                <div
+                  class="drag-handle"
+                  style="
+                    cursor: grab;
+                    color: var(--text-muted);
+                    font-size: 1.2rem;
+                    padding-right: 4px;
+                    user-select: none;
+                  "
+                  title="Drag untuk mengubah urutan"
+                  (mousedown)="armDrag()"
+                  (mouseup)="disarmDrag()"
+                  (touchstart)="armDrag()"
+                >
+                  ⋮⋮
+                </div>
+                <button
+                  type="button"
+                  class="task-checkbox"
+                  aria-label="Ubah status"
+                  [title]="statusTitle(view.task.status)"
+                  (click)="cycleStatus(view.task.id)"
+                >{{ statusIcon(view.task.status) }}</button>
+                <div class="task-info">
+                  <div class="task-title">{{ view.task.title }}</div>
+                  <div class="task-meta">
+                    @if (view.parsed.isDaily) {
+                      <span
+                        class="task-tag"
+                        style="background: rgba(6, 182, 212, 0.15); color: #06b6d4"
+                      >
+                        🔄 Daily
+                      </span>
+                    }
+                    @if (view.completedLabel) {
+                      <span
+                        class="task-tag tag-status-completed"
+                        style="background: rgba(52, 211, 153, 0.15); color: var(--success)"
+                      >
+                        🏁 {{ view.completedLabel }}
+                      </span>
+                    }
+                    <span class="task-tag tag-status-{{ view.task.status }}">
+                      {{ statusLabel(view.task.status) }}
+                    </span>
+                    <span class="task-tag tag-priority-{{ view.task.priority }}">
+                      {{ priorityLabel(view.task.priority) }}
+                    </span>
+                    <span class="task-tag tag-category">
+                      {{ categoryEmoji(view.task.category) }} {{ view.task.category }}
+                    </span>
+                    @if (view.task.dueDate) {
+                      <span
+                        class="task-tag"
+                        [class.tag-overdue]="view.isOverdue"
+                        [class.tag-date]="!view.isOverdue"
+                      >
+                        {{ view.isOverdue ? '⚠️ ' : '📅 ' }}{{ view.dueDateLabel }}
+                      </span>
+                    }
+                  </div>
+                </div>
+                <div class="task-actions">
+                  <button
+                    type="button"
+                    class="btn-task"
+                    title="Edit"
+                    (click)="openEdit(view.task.id)"
+                  >
+                    ✏️
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-task btn-delete"
+                    title="Hapus"
+                    (click)="deleteTask(view.task.id)"
+                  >
+                    🗑️
+                  </button>
+                </div>
+              </div>
+              @if (view.parsed.subtasks.length > 0) {
+                <div
+                  class="subtasks-wrapper"
+                  style="
+                    margin-top: 12px;
+                    width: 100%;
+                    border-top: 1px dashed var(--border);
+                    padding-top: 10px;
+                  "
+                >
+                  <div
+                    class="subtasks-progress"
+                    style="
+                      font-size: 0.7rem;
+                      color: var(--text-muted);
+                      margin-bottom: 6px;
+                    "
+                  >
+                    Progress: {{ view.subtasksDone }}/{{ view.parsed.subtasks.length }} Selesai
+                  </div>
+                  <ul
+                    style="
+                      list-style: none;
+                      padding-left: 0;
+                      margin: 0;
+                      display: flex;
+                      flex-direction: column;
+                      gap: 6px;
+                    "
+                  >
+                    @for (sub of view.parsed.subtasks; track $index) {
+                      <li style="display: flex; align-items: center; gap: 8px">
+                        <input
+                          type="checkbox"
+                          [checked]="sub.completed"
+                          (change)="toggleSubtask(view.task.id, $index)"
+                          style="cursor: pointer; width: 16px; height: 16px; flex-shrink: 0"
+                        />
+                        <span
+                          class="subtask-title"
+                          [class.done]="sub.completed"
+                          style="font-size: 0.85rem; color: var(--text-secondary)"
+                        >
+                          {{ sub.title }}
+                        </span>
+                      </li>
+                    }
+                  </ul>
+                </div>
+              }
+            </li>
+          }
+        </ul>
+        <div
+          class="empty-state"
+          id="empty-state"
+          [class.visible]="taskViews().length === 0"
+        >
+          <p class="empty-title">📋 Belum ada tugas</p>
+          <p class="empty-subtitle">Tambahkan tugas pertama Anda di atas!</p>
+        </div>
+      </section>
+
+      <section class="bulk-actions">
+        <button
+          type="button"
+          class="btn-bulk"
+          id="btn-clear-completed"
+          [class.visible]="hasCompleted()"
+          (click)="clearCompleted()"
+        >
+          🗑️ Hapus Selesai
+        </button>
+      </section>
+    </div>
+  }
+
+  <!-- EDIT MODAL -->
+  @if (editModalOpen()) {
+    <div
+      class="modal-overlay active"
+      id="edit-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Edit Tugas"
+      (click)="onEditOverlayClick($event)"
+    >
+      <div class="modal">
+        <div class="modal-header">
+          <h2>Edit Tugas</h2>
+          <button
+            type="button"
+            class="btn-modal-close"
+            id="btn-modal-close"
+            (click)="closeEditModal()"
+          >
+            &times;
+          </button>
+        </div>
+        <form class="modal-body" id="edit-form" (submit)="saveEdit($event)">
+          <div class="form-group">
+            <label for="edit-title">Judul</label>
+            <input
+              type="text"
+              id="edit-title"
+              required
+              [value]="editTitle()"
+              (input)="editTitle.set($any($event.target).value)"
+            />
+          </div>
+          <div class="form-group">
+            <label for="edit-status">Status</label>
+            <select id="edit-status" (change)="editStatus.set($any($event.target).value)">
+              <option value="active" [selected]="editStatus() === 'active'">📝 Aktif</option>
+              <option value="progress" [selected]="editStatus() === 'progress'">🔄 On Progress</option>
+              <option value="completed" [selected]="editStatus() === 'completed'">✅ Selesai</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="edit-priority">Prioritas</label>
+              <select
+                id="edit-priority"
+                (change)="editPriority.set($any($event.target).value)"
+              >
+                <option value="low" [selected]="editPriority() === 'low'">🟢 Rendah</option>
+                <option value="medium" [selected]="editPriority() === 'medium'">🟡 Sedang</option>
+                <option value="high" [selected]="editPriority() === 'high'">🔴 Tinggi</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="edit-category">Kategori</label>
+              <select
+                id="edit-category"
+                (change)="editCategory.set($any($event.target).value)"
+              >
+                <option value="personal" [selected]="editCategory() === 'personal'">👤 Personal</option>
+                <option value="work" [selected]="editCategory() === 'work'">💼 Kerja</option>
+                <option value="spadm" [selected]="editCategory() === 'spadm'">🏢 SPADM</option>
+                <option value="study" [selected]="editCategory() === 'study'">📚 Belajar</option>
+                <option value="health" [selected]="editCategory() === 'health'">💪 Kesehatan</option>
+                <option value="finance" [selected]="editCategory() === 'finance'">💰 Keuangan</option>
+                <option value="other" [selected]="editCategory() === 'other'">📌 Lainnya</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="edit-date">Tenggat</label>
+            <input
+              type="date"
+              id="edit-date"
+              [value]="editDueDate()"
+              (change)="editDueDate.set($any($event.target).value)"
+            />
+          </div>
+
+          <div
+            class="form-group"
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 8px;
+              flex-wrap: wrap;
+              gap: 8px;
+            "
+          >
+            <label style="margin-bottom: 0">Catatan / Sub-tasks</label>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap">
+              <label
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 6px;
+                  color: var(--text-muted);
+                  font-size: 0.8rem;
+                  cursor: pointer;
+                  white-space: nowrap;
+                "
+              >
+                <input
+                  type="checkbox"
+                  id="edit-has-daily"
+                  [checked]="editHasDaily()"
+                  (change)="editHasDaily.set($any($event.target).checked)"
+                />
+                🔄 Daily
+              </label>
+              <label
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 6px;
+                  color: var(--text-muted);
+                  font-size: 0.8rem;
+                  cursor: pointer;
+                  white-space: nowrap;
+                "
+              >
+                <input
+                  type="checkbox"
+                  id="edit-has-subtasks"
+                  [checked]="editHasSubtasks()"
+                  (change)="onEditHasSubtasksChange($event)"
+                />
+                Mode Sub-task
+              </label>
+            </div>
+          </div>
+
+          @if (!editHasSubtasks()) {
+            <div class="form-group" id="edit-notes-group">
+              <textarea
+                id="edit-notes"
+                rows="3"
+                placeholder="Catatan tambahan..."
+                [value]="editNotes()"
+                (input)="editNotes.set($any($event.target).value)"
+              ></textarea>
+            </div>
+          }
+
+          @if (editHasSubtasks()) {
+            <div class="form-group" id="edit-subtasks-group">
+              <div
+                id="edit-subtasks-list"
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: 8px;
+                  margin-bottom: 10px;
+                  background: var(--bg-input);
+                  padding: 10px;
+                  border-radius: var(--radius-sm);
+                "
+              >
+                @for (sub of editSubtasks(); track $index) {
+                  <div
+                    class="subtask-input-wrapper"
+                    style="display: flex; gap: 8px; align-items: center"
+                  >
+                    <input
+                      type="checkbox"
+                      class="edit-subtask-check"
+                      [checked]="sub.completed"
+                      (change)="
+                        updateEditSubtaskCompleted($index, $any($event.target).checked)
+                      "
+                      style="cursor: pointer; width: 16px; height: 16px"
+                    />
+                    <input
+                      type="text"
+                      class="edit-subtask-input main-input"
+                      placeholder="Nama sub-task..."
+                      [value]="sub.title"
+                      (input)="updateEditSubtaskTitle($index, $any($event.target).value)"
+                      style="padding: 6px 10px; font-size: 0.85rem"
+                    />
+                    <button
+                      type="button"
+                      class="btn-icon btn-remove-subtask"
+                      (click)="removeEditSubtask($index)"
+                      style="width: 30px; height: 30px; flex-shrink: 0; color: var(--danger)"
+                    >
+                      &times;
+                    </button>
+                  </div>
+                }
+              </div>
+              <button
+                type="button"
+                id="btn-edit-add-subtask"
+                class="btn-secondary"
+                style="font-size: 0.75rem; padding: 6px 12px"
+                (click)="addEditSubtaskRow()"
+              >
+                + Tambah Item
+              </button>
+            </div>
+          }
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="btn-secondary"
+              id="btn-cancel-edit"
+              (click)="closeEditModal()"
+            >
+              Batal
+            </button>
+            <button type="submit" class="btn-primary" id="btn-save-edit">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+
+  <!-- USERS MODAL -->
+  @if (usersModalOpen()) {
+    <div
+      class="modal-overlay active"
+      id="users-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Daftar User"
+      (click)="onUsersOverlayClick($event)"
+    >
+      <div class="modal">
+        <div class="modal-header">
+          <h2>👥 Daftar User</h2>
+          <button
+            type="button"
+            class="btn-modal-close"
+            id="btn-users-close"
+            (click)="usersModalOpen.set(false)"
+          >
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          @if (usersList().length === 0) {
+            <p style="text-align: center; color: var(--text-muted); margin-top: 20px">
+              Belum ada user
+            </p>
+          } @else {
+            <ul
+              class="task-list"
+              id="users-list"
+              style="
+                max-height: 400px;
+                overflow-y: auto;
+                overflow-x: hidden;
+                padding-right: 4px;
+              "
+            >
+              @for (user of usersList(); track user.username) {
+                <li class="task-item" style="justify-content: space-between">
+                  <div class="task-info">
+                    <div class="task-title" style="font-weight: 700">
+                      👤 {{ user.username }}
+                    </div>
+                    <div class="task-meta" style="margin-top: 6px">
+                      <span class="task-tag tag-category">Total: {{ user.total }}</span>
+                      <span class="task-tag tag-status-active">Aktif: {{ user.active }}</span>
+                      <span class="task-tag tag-status-completed">Selesai: {{ user.completed }}</span>
+                    </div>
+                  </div>
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  <div class="toast-container" id="toast-container">
+    @for (toast of toasts(); track toast.id) {
+      <div class="toast toast-{{ toast.type }}" [class.removing]="toast.removing">
+        {{ toast.message }}
+      </div>
+    }
+  </div>
+</div>
